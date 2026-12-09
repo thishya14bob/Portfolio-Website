@@ -692,10 +692,14 @@
   .lw-dna .lw-brand { color: #1c1917; } .lw-dna .lw-brand b { color: #c99a3a; } .lw-dna .lw-tag { color: #9a7b3a; }
   .lw-oasys { background: linear-gradient(135deg, #e9f0e6 0%, #cfe0cb 100%); }
   .lw-oasys .lw-brand { color: #223d2a; letter-spacing: 2px; font-weight: 500; font-size: 26px; } .lw-oasys .lw-tag { color: #3f6147; }
+  .cursor-glow { position: fixed; top: 0; left: 0; width: 320px; height: 320px; border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(200,240,0,.22), rgba(200,240,0,.10) 42%, transparent 70%); opacity: 0; transition: opacity .4s ease; mix-blend-mode: multiply; }
+  .cursor-glow.on { opacity: 1; }
+  @media (max-width: 768px) { .cursor-glow { display: none; } }
 </style>
 </head>
 <body>
 
+<div class="cursor-glow" id="cursorGlow"></div>
 <div class="cursor" id="cursor"></div>
 
 <!-- ── SIDEBAR ── -->
@@ -1089,5 +1093,14 @@
 
 </script>
 <script src="assets/mobile-nav.js"></script>
+<script>
+(function(){
+  var g=document.getElementById('cursorGlow'); if(!g) return;
+  var tx=0, ty=0, gx=0, gy=0, shown=false;
+  window.addEventListener('mousemove', function(e){ tx=e.clientX; ty=e.clientY; if(!shown){ shown=true; g.classList.add('on'); } });
+  window.addEventListener('mouseout', function(e){ if(!e.relatedTarget){ g.classList.remove('on'); shown=false; } });
+  (function loop(){ gx+=(tx-gx)*0.12; gy+=(ty-gy)*0.12; g.style.transform='translate('+(gx-160)+'px,'+(gy-160)+'px)'; requestAnimationFrame(loop); })();
+})();
+</script>
 </body>
 </html>
