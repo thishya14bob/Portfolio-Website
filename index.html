@@ -728,6 +728,7 @@
   .liquid-eyes .le:nth-child(1) { left: -9px; } .liquid-eyes .le:nth-child(2) { left: 9px; }
   .liquid-eyes .le i { width: 5px; height: 5px; border-radius: 50%; background: #1c1917; transition: transform .08s linear; }
   @media (max-width: 768px) { .liquid-eyes { display: none; } }
+  body.buddy-on .cursor, body.buddy-on .cursor-glow { opacity: 0 !important; }
 </style>
 </head>
 <body>
@@ -1232,7 +1233,7 @@
   var hx=-100, hy=-100, inside=false;
   window.addEventListener('mousemove', function(e){
     var r=hero.getBoundingClientRect(), on = e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom;
-    if(on!==inside){ inside=on; layer.classList.toggle('on', on); }
+    if(on!==inside){ inside=on; layer.classList.toggle('on', on); document.body.classList.toggle('buddy-on', on); }
     if(on){ hx=e.clientX; hy=e.clientY; }
   });
   var eyes=document.getElementById('liquidEyes'), pupils=eyes?eyes.querySelectorAll('i'):[], lastX=0, lastY=0;
