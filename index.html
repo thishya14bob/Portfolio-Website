@@ -1176,7 +1176,7 @@
   window.addEventListener('resize', build);
   build(); draw();
   function go(){ sessionStorage.setItem('introSeen','1'); intro.classList.add('gone'); document.body.classList.remove('intro-open'); setTimeout(function(){ cancelAnimationFrame(raf); intro.remove(); }, 800); }
-  setTimeout(go, 1000);
+  setTimeout(go, 2000);
   intro.addEventListener('click', function(e){ if(e.target===intro||e.target===cv) go(); });
 })();
 </script>
