@@ -722,9 +722,8 @@
 <div class="intro" id="intro">
   <canvas id="eyeCanvas"></canvas>
   <div class="intro-c">
-    <h1 class="intro-title">Hi, i&rsquo;m Thishya</h1>
-    <p class="intro-sub">a little wall of eyes says hi &middot; move your mouse</p>
-    <button class="intro-enter" id="enterBtn">enter &rarr;</button>
+    <h1 class="intro-title">take a look at the work 👀</h1>
+    <p class="intro-sub">the eyes insisted. one sec…</p>
   </div>
 </div>
 
@@ -1177,7 +1176,7 @@
   window.addEventListener('resize', build);
   build(); draw();
   function go(){ sessionStorage.setItem('introSeen','1'); intro.classList.add('gone'); document.body.classList.remove('intro-open'); setTimeout(function(){ cancelAnimationFrame(raf); intro.remove(); }, 800); }
-  document.getElementById('enterBtn').addEventListener('click', go);
+  setTimeout(go, 1000);
   intro.addEventListener('click', function(e){ if(e.target===intro||e.target===cv) go(); });
 })();
 </script>
