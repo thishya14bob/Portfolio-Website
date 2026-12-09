@@ -708,6 +708,21 @@
   .ll-link { color: #f0ffcc; text-decoration: underline; text-decoration-color: rgba(240,255,204,.5); }
   .ll-link:hover { text-decoration-color: #f0ffcc; }
   .ll-sub { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .3px; color: #a8a29e; margin: 0 0 12px; }
+  /* ── Drag-to-snap puzzle ── */
+  .puz-wrap { margin-top: 10px; }
+  .puz-hint { font-family: 'Newsreader', serif; font-style: italic; font-size: 15px; color: #78716c; margin: 0 0 10px; transition: opacity .3s; }
+  .puz { position: relative; width: 480px; max-width: 100%; height: 150px; }
+  .puz-ghosts { position: absolute; top: 24px; left: 0; }
+  .pg { position: absolute; top: 0; width: 145px; height: 96px; }
+  .pp { position: absolute; top: 0; left: 0; width: 145px; height: 96px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; filter: drop-shadow(2px 4px 5px rgba(0,0,0,.18)); transition: filter .2s; }
+  .pp:active { cursor: grabbing; }
+  .pp.set { filter: drop-shadow(0 1px 2px rgba(0,0,0,.12)); cursor: default; }
+  .pp svg { width: 145px; height: 96px; display: block; pointer-events: none; }
+  .puz-done { font-family: 'Newsreader', serif; font-style: italic; font-size: 16px; color: #2f6b55; margin: 6px 0 0; opacity: 0; transform: translateY(4px); transition: opacity .4s, transform .4s; }
+  .puz.done ~ .puz-done, .puz-wrap .puz.done + .puz-done { }
+  .puz-wrap.solved .puz-done { opacity: 1; transform: none; }
+  .puz-wrap.solved .puz-hint { opacity: 0; }
+  @media (max-width: 760px) { .puz { width: 100%; transform: scale(.8); transform-origin: left top; } }
 </style>
 </head>
 <body>
@@ -777,6 +792,14 @@
   <!-- HERO (compact, left) -->
   <section id="hero">
     <h1 class="hero-title">Hi, i'm <span class="wig" aria-label="Thishya"><span style="--i:0">T</span><span style="--i:1">h</span><span style="--i:2">i</span><span style="--i:3">s</span><span style="--i:4">h</span><span style="--i:5">y</span><span style="--i:6">a</span></span></h1>
+    <div class="puz-wrap">
+      <p class="puz-hint" id="puzHint">drag the pieces together &rarr;</p>
+      <div class="puz" id="puz">
+        <div class="puz-ghosts"><svg class="pg" style="left:0px" viewBox="0 0 145 96"><path d="M0 0 H112 V32 C142 32 142 64 112 64 V96 H0 Z" fill="none" stroke="#c9c3b8" stroke-width="2" stroke-dasharray="5 5"/></svg><svg class="pg" style="left:112px" viewBox="0 0 145 96"><path d="M0 0 H112 V32 C142 32 142 64 112 64 V96 H0 V64 C30 64 30 32 0 32 Z" fill="none" stroke="#c9c3b8" stroke-width="2" stroke-dasharray="5 5"/></svg><svg class="pg" style="left:224px" viewBox="0 0 145 96"><path d="M0 0 H112 V32 C142 32 142 64 112 64 V96 H0 V64 C30 64 30 32 0 32 Z" fill="none" stroke="#c9c3b8" stroke-width="2" stroke-dasharray="5 5"/></svg><svg class="pg" style="left:336px" viewBox="0 0 145 96"><path d="M0 0 H112 V96 H0 V64 C30 64 30 32 0 32 Z" fill="none" stroke="#c9c3b8" stroke-width="2" stroke-dasharray="5 5"/></svg></div>
+        <button class="pp" data-k="0" aria-label="puzzle piece 1"><svg viewBox="0 0 145 96"><path d="M0 0 H112 V32 C142 32 142 64 112 64 V96 H0 Z" fill="#c8f000" stroke="#1c1917" stroke-width="1.6"/><text x="52" y="56" font-family="DM Sans,sans-serif" font-size="26" font-weight="600" fill="#1c1917" text-anchor="middle">de</text></svg></button><button class="pp" data-k="1" aria-label="puzzle piece 2"><svg viewBox="0 0 145 96"><path d="M0 0 H112 V32 C142 32 142 64 112 64 V96 H0 V64 C30 64 30 32 0 32 Z" fill="#2f6b55" stroke="#1c1917" stroke-width="1.6"/><text x="52" y="56" font-family="DM Sans,sans-serif" font-size="26" font-weight="600" fill="#f0ffcc" text-anchor="middle">si</text></svg></button><button class="pp" data-k="2" aria-label="puzzle piece 3"><svg viewBox="0 0 145 96"><path d="M0 0 H112 V32 C142 32 142 64 112 64 V96 H0 V64 C30 64 30 32 0 32 Z" fill="#f1ea8a" stroke="#1c1917" stroke-width="1.6"/><text x="52" y="56" font-family="DM Sans,sans-serif" font-size="26" font-weight="600" fill="#1c1917" text-anchor="middle">gn</text></svg></button><button class="pp" data-k="3" aria-label="puzzle piece 4"><svg viewBox="0 0 145 96"><path d="M0 0 H112 V96 H0 V64 C30 64 30 32 0 32 Z" fill="#e7e2d6" stroke="#1c1917" stroke-width="1.6"/><text x="52" y="56" font-family="DM Sans,sans-serif" font-size="26" font-weight="600" fill="#57534e" text-anchor="middle">!</text></svg></button>
+      </div>
+      <p class="puz-done" id="puzDone">&#10022; that&rsquo;s me &mdash; the missing piece of your team.</p>
+    </div>
     <div class="hv-ticker hv-bot"><div class="hv-track">
     <div class="hv">
       <div class="hv-frame"><img src="assets/hero/vid-10822.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false" loading="lazy"><span class="hv-sound">🔊</span></div>
@@ -1089,6 +1112,21 @@
 (function(){ var d=document.getElementById('llDate'); if(!d) return;
   var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var t=new Date(); d.textContent=m[t.getMonth()]+' '+t.getDate()+', '+t.getFullYear();
+})();
+</script>
+<script>
+(function(){
+  var wrap=document.querySelector('.puz-wrap'), puz=document.getElementById('puz'); if(!puz) return;
+  var pieces=[].slice.call(puz.querySelectorAll('.pp'));
+  var STEP=112, HY=24, scatter=[[18,10],[300,86],[96,92],[352,6]], placed=0;
+  pieces.forEach(function(p,k){ p.dataset.hx=k*STEP; p.style.left=scatter[k][0]+'px'; p.style.top=scatter[k][1]+'px'; p.style.zIndex=10-k; });
+  pieces.forEach(function(p,k){
+    var sx,sy,ox,oy,drag=false;
+    p.addEventListener('pointerdown',function(e){ if(p.classList.contains('set'))return; drag=true; p.setPointerCapture(e.pointerId); sx=e.clientX; sy=e.clientY; ox=parseFloat(p.style.left); oy=parseFloat(p.style.top); p.style.zIndex=50; });
+    p.addEventListener('pointermove',function(e){ if(!drag)return; p.style.left=(ox+e.clientX-sx)+'px'; p.style.top=(oy+e.clientY-sy)+'px'; });
+    function up(){ if(!drag)return; drag=false; var hx=+p.dataset.hx; var dx=parseFloat(p.style.left)-hx, dy=parseFloat(p.style.top)-HY; if(Math.sqrt(dx*dx+dy*dy)<48){ p.style.left=hx+'px'; p.style.top=HY+'px'; p.classList.add('set'); p.style.zIndex=10-k; placed++; if(placed===pieces.length) wrap.classList.add('solved'); } else { p.style.zIndex=10-k; } }
+    p.addEventListener('pointerup',up); p.addEventListener('pointercancel',up);
+  });
 })();
 </script>
 </body>
