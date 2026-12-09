@@ -639,10 +639,10 @@
   .hv-track { display: flex; align-items: flex-start; gap: 60px; padding-right: 60px; width: max-content; animation: hvScroll 35s linear infinite; }
   @keyframes hvScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .hv-ticker .hv { position: relative; width: auto; flex: none; }
-  .hv-ticker .hv-frame video, .hv-ticker .hv-frame img { width: 167px !important; height: 125px; aspect-ratio: 4/3; object-fit: cover; }
+  .hv-ticker .hv-frame video, .hv-ticker .hv-frame img { width: 118px !important; height: 88px; aspect-ratio: 4/3; object-fit: cover; }
   .hv-bot { margin-top: 44px; }
   #hero { min-height: 0 !important; padding-top: 90px !important; padding-bottom: 30px !important; gap: 10px !important; }
-  @media (max-width: 900px) { .hv { display: flex !important; } .hv-ticker .hv-frame video, .hv-ticker .hv-frame img { width: 120px !important; height: 90px; } }
+  @media (max-width: 900px) { .hv { display: flex !important; } .hv-ticker .hv-frame video, .hv-ticker .hv-frame img { width: 96px !important; height: 72px; } }
   @media (prefers-reduced-motion: reduce) { .hv-track { animation: none; } }
 
   .bio-mock { position: relative; }
@@ -705,6 +705,9 @@
   .hero-mission, .hero-status { text-align: left !important; }
   .hero-mission { align-self: flex-start; }
   @media (max-width: 900px) { #latest-log-wrap { padding: 20px 20px 4px; } #hero { padding: 6px 20px 24px; } .ll-msg { font-size: 16px; } }
+  .ll-link { color: #f0ffcc; text-decoration: underline; text-decoration-color: rgba(240,255,204,.5); }
+  .ll-link:hover { text-decoration-color: #f0ffcc; }
+  .ll-sub { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .3px; color: #a8a29e; margin: 0 0 12px; }
 </style>
 </head>
 <body>
@@ -760,11 +763,12 @@
   <section id="latest-log-wrap">
     <div class="latest-log" id="latestLog">
       <button class="ll-head" id="llToggle" aria-expanded="true">
-        <span class="ll-left"><span class="ll-tag">Latest Log</span><span class="ll-date">[ add date ]</span></span>
+        <span class="ll-left"><span class="ll-tag">Latest Log</span><span class="ll-date" id="llDate"></span></span>
         <span class="ll-chev">⌄</span>
       </button>
       <div class="ll-body">
-        <p class="ll-msg">[ Write your latest update here — e.g. "Building Prruf with 5 studios!" ]</p>
+        <p class="ll-msg">Right now I'm building <a href="https://prruf.com/" target="_blank" rel="noopener" class="ll-link">Prruf</a> and co-founding <a href="https://wasabie.in/" target="_blank" rel="noopener" class="ll-link">Wasabie Studios</a>.</p>
+        <p class="ll-sub">Just here to make cool things and have a good time doing it.</p>
         <a href="gallery.html" class="ll-all">ALL LOGS →</a>
       </div>
     </div>
@@ -773,8 +777,6 @@
   <!-- HERO (compact, left) -->
   <section id="hero">
     <h1 class="hero-title">Hi, i'm <span class="wig" aria-label="Thishya"><span style="--i:0">T</span><span style="--i:1">h</span><span style="--i:2">i</span><span style="--i:3">s</span><span style="--i:4">h</span><span style="--i:5">y</span><span style="--i:6">a</span></span></h1>
-    <p class="hero-mission">"Right now I'm building <a href="https://prruf.com/" target="_blank" rel="noopener" class="accent accent-link">Prruf</a> and co-founding <a href="https://wasabie.in/" target="_blank" rel="noopener" class="accent accent-link">Wasabie Studios</a>."</p>
-    <p class="hero-status" aria-label="just here to make cool things and have a good time doing it."><span id="tw"></span><span class="tw-caret">|</span></p>
     <div class="hv-ticker hv-bot"><div class="hv-track">
     <div class="hv">
       <div class="hv-frame"><img src="assets/hero/vid-10822.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false" loading="lazy"><span class="hv-sound">🔊</span></div>
@@ -1081,6 +1083,12 @@
 <script>
 (function(){ var b=document.getElementById('llToggle'), w=document.getElementById('latestLog'); if(!b||!w) return;
   b.addEventListener('click',function(){ var c=w.classList.toggle('collapsed'); b.setAttribute('aria-expanded', !c); });
+})();
+</script>
+<script>
+(function(){ var d=document.getElementById('llDate'); if(!d) return;
+  var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var t=new Date(); d.textContent=m[t.getMonth()]+' '+t.getDate()+', '+t.getFullYear();
 })();
 </script>
 </body>
