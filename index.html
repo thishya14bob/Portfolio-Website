@@ -721,6 +721,13 @@
   .liquid.on { opacity: .9; }
   .liquid b { position: absolute; top: 0; left: 0; border-radius: 50%; background: #c8f000; transform: translate(-50%,-50%); }
   @media (max-width: 768px) { .liquid { display: none; } }
+  /* ── Buddy eyes on the liquid blob ── */
+  .liquid-eyes { position: fixed; top: 0; left: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .3s ease; transform: translate(-100px,-100px); }
+  .liquid-eyes.on { opacity: 1; }
+  .liquid-eyes .le { position: absolute; top: 0; width: 11px; height: 11px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); display: grid; place-items: center; }
+  .liquid-eyes .le:nth-child(1) { left: -9px; } .liquid-eyes .le:nth-child(2) { left: 9px; }
+  .liquid-eyes .le i { width: 5px; height: 5px; border-radius: 50%; background: #1c1917; transition: transform .08s linear; }
+  @media (max-width: 768px) { .liquid-eyes { display: none; } }
 </style>
 </head>
 <body>
@@ -738,6 +745,7 @@
 <div class="cursor" id="cursor"></div>
 <svg class="goo-defs" aria-hidden="true"><defs><filter id="gooFilter"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="g"/><feBlend in="SourceGraphic" in2="g"/></filter></defs></svg>
 <div class="liquid" id="liquid"></div>
+<div class="liquid-eyes" id="liquidEyes"><span class="le"><i></i></span><span class="le"><i></i></span></div>
 
 <!-- ── SIDEBAR ── -->
 <aside id="sidebar">
@@ -1227,10 +1235,20 @@
     if(on!==inside){ inside=on; layer.classList.toggle('on', on); }
     if(on){ hx=e.clientX; hy=e.clientY; }
   });
+  var eyes=document.getElementById('liquidEyes'), pupils=eyes?eyes.querySelectorAll('i'):[], lastX=0, lastY=0;
+  function syncEyes(){ if(eyes) eyes.classList.toggle('on', inside); }
+  var moObs=new MutationObserver(syncEyes);
   (function loop(){
     pts[0].x += (hx-pts[0].x)*0.35; pts[0].y += (hy-pts[0].y)*0.35;
     for(var i=1;i<N;i++){ pts[i].x += (pts[i-1].x-pts[i].x)*0.45; pts[i].y += (pts[i-1].y-pts[i].y)*0.45; }
     for(var j=0;j<N;j++){ blobs[j].style.transform='translate('+(pts[j].x)+'px,'+(pts[j].y)+'px) translate(-50%,-50%)'; }
+    if(eyes){
+      eyes.classList.toggle('on', inside);
+      eyes.style.transform='translate('+pts[0].x+'px,'+(pts[0].y-2)+'px)';
+      var vx=pts[0].x-lastX, vy=pts[0].y-lastY, m=Math.hypot(vx,vy)||1, px=(vx/m)*2.2, py=(vy/m)*2.2;
+      for(var k=0;k<pupils.length;k++){ pupils[k].style.transform='translate('+px+'px,'+py+'px)'; }
+      lastX=pts[0].x; lastY=pts[0].y;
+    }
     requestAnimationFrame(loop);
   })();
 })();
