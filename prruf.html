@@ -655,6 +655,25 @@
   .cw-flag { flex: none; font: 600 9.5px 'JetBrains Mono', monospace; letter-spacing: 1px; text-transform: uppercase; color: #fff; background: #c2412d; padding: 3px 8px; border-radius: 99px; margin-top: 1px; }
   @media (max-width: 900px) { .cw { grid-template-columns: 1fr 1fr; gap: 14px; } .cw-step::after { display: none; } }
   @media (max-width: 520px) { .cw { grid-template-columns: 1fr; } }
+  /* research additions */
+  .why-hard { margin: 14px 0 0; }
+  .why-hard p { font: 400 14.5px/1.6 'Inter', sans-serif; color: #44403c; margin: 0 0 10px; }
+  .why-hard p b { color: #1c1917; }
+  .teardown { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 0; }
+  .td-card { background: #fff; border: 1.5px solid #1c1917; border-radius: 10px; padding: 14px 15px; box-shadow: 3px 3px 0 #1c1917; }
+  .td-what { font: 600 14px 'Inter', sans-serif; color: #1c1917; margin: 0 0 6px; display: flex; align-items: center; gap: 7px; }
+  .td-what::before { content: '✕'; font: 700 11px 'JetBrains Mono', monospace; color: #fff; background: #c2412d; width: 17px; height: 17px; border-radius: 99px; display: grid; place-items: center; flex: none; }
+  .td-why { font: 400 12.5px/1.55 'Inter', sans-serif; color: #57534e; margin: 0; }
+  .principles { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+  .principles li { font: 400 13.5px/1.55 'Inter', sans-serif; color: #44403c; background: #f4f8f2; border-left: 3px solid #2f6b55; border-radius: 0 8px 8px 0; padding: 11px 14px; }
+  .principles li b { color: #1c1917; }
+  .evo-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 0; }
+  .evo-step { margin: 0; }
+  .evo-ph { aspect-ratio: 4/3; display: grid; place-items: center; text-align: center; border: 1.5px dashed #a8a29e; border-radius: 10px; background: repeating-linear-gradient(45deg,#faf8f3,#faf8f3 10px,#f3efe7 10px,#f3efe7 20px); font: 500 11.5px 'JetBrains Mono', monospace; color: #78716c; padding: 10px; }
+  .evo-step figcaption { margin-top: 8px; display: block; }
+  .evo-step figcaption b { font: 600 12.5px 'Inter', sans-serif; color: #1c1917; display: block; }
+  .evo-step figcaption span { font: 400 11.5px/1.5 'Inter', sans-serif; color: #78716c; display: block; margin-top: 2px; }
+  @media (max-width: 760px) { .teardown { grid-template-columns: 1fr; } .evo-strip { grid-template-columns: 1fr; } }
   .content-wrap { margin-left: auto !important; margin-right: auto !important; }
 </style>
 </head>
@@ -674,12 +693,13 @@
     <p class="toc-label">Table of Contents</p>
     <ul class="toc-list">
       <li><a href="#origin" class="active">01. Where it started <span class="toc-arrow">→</span></a></li>
-      <li><a href="#product">02. What it does <span class="toc-arrow">→</span></a></li>
-      <li><a href="#features">03. Features <span class="toc-arrow">→</span></a></li>
-      <li><a href="#how">04. How it works <span class="toc-arrow">→</span></a></li>
-      <li><a href="#surveillance">05. Not surveillance <span class="toc-arrow">→</span></a></li>
-      <li><a href="#testimonials">06. What testers said <span class="toc-arrow">→</span></a></li>
-      <li><a href="#now">07. Why Prruf <span class="toc-arrow">→</span></a></li>
+      <li><a href="#approach">02. Before we built <span class="toc-arrow">→</span></a></li>
+      <li><a href="#product">03. What it does <span class="toc-arrow">→</span></a></li>
+      <li><a href="#features">04. Features <span class="toc-arrow">→</span></a></li>
+      <li><a href="#how">05. How it works <span class="toc-arrow">→</span></a></li>
+      <li><a href="#surveillance">06. Not surveillance <span class="toc-arrow">→</span></a></li>
+      <li><a href="#testimonials">07. What testers said <span class="toc-arrow">→</span></a></li>
+      <li><a href="#now">08. Why Prruf <span class="toc-arrow">→</span></a></li>
     </ul>
   </div>
   <div>
@@ -809,11 +829,75 @@
       <div class="cs-body"><p>Before Prruf, making a progress report meant doing the work twice: once for real, and once again from memory at the end of the day.</p></div>
       <ol class="cw"><li class="cw-step"><span class="cw-n">01</span><p class="cw-t">Work all day</p><p class="cw-d">Design, calls, reviews, fixes. Nothing gets written down while it happens.</p></li><li class="cw-step"><span class="cw-n">02</span><p class="cw-t">Try to remember</p><p class="cw-d">At the end of the day, rebuild everything from memory and type it out.</p></li><li class="cw-step"><span class="cw-n">03</span><p class="cw-t">Hunt for screenshots</p><p class="cw-d">Scroll through the camera roll and Desktop for proof of what was done.</p></li><li class="cw-step"><span class="cw-n">04</span><p class="cw-t">Upload to Claude</p><p class="cw-d">Paste the notes and drop in the screenshots, one by one.</p></li><li class="cw-step cw-last"><span class="cw-n">05</span><p class="cw-t">Ask for a report</p><p class="cw-d">“Make this into a progress report.” It reads well, but it guesses.</p></li></ol>
       <div class="cw-out"><span class="cw-flag">Result</span><p>A report that sounds right but probably isn't accurate. Tasks get forgotten, times are guessed, and the screenshots only show part of the day.</p></div>
+
+      <h3 class="cw-h">Why it's harder than "just write it down"</h3>
+      <div class="why-hard">
+        <p><b>Memory fades fast.</b> After a full day of designing, calls and little fixes, half the small decisions are already gone. A log written from memory is a guess dressed up as a record.</p>
+        <p><b>The habit dies quietly.</b> Manual logging survives right up until the first genuinely busy day. Then it's skipped "just this once", and it never really comes back.</p>
+        <p><b>The honest tools feel like surveillance.</b> The apps that actually <em>do</em> watch your screen were built for managers to check up on employees, not for the person doing the work to keep their own record.</p>
+      </div>
     </section>
 
-    <!-- 02 PRODUCT -->
+    <!-- 02 BEFORE WE BUILT -->
+    <section class="cs-section" id="approach">
+      <p class="cs-section-heading">02. Before we built</p>
+      <h2 class="cs-section-title">We didn't start by building.</h2>
+      <div class="cs-body">
+        <p>Forgetting to log work isn't a Prruf problem, it's an everyone problem. So before writing a line of code, we sat with the obvious question: if it's this common, why hasn't something already fixed it? We went and used the tools that already exist.</p>
+      </div>
+
+      <h3 class="cw-h">What we tried first — and why each one broke</h3>
+      <div class="teardown">
+        <div class="td-card">
+          <p class="td-what">Writing it down by hand</p>
+          <p class="td-why">Works for about two weeks. Then a busy day skips it, and a skipped day becomes a blank week. It leans on the one thing you have least of at 6pm: memory and willpower.</p>
+        </div>
+        <div class="td-card">
+          <p class="td-what">Time-trackers (RescueTime, Timely)</p>
+          <p class="td-why">They tell you <em>how long</em> an app was open, not <em>what you actually did</em>. "4 hours in Figma" isn't a progress report — and the data lives on someone else's server.</p>
+        </div>
+        <div class="td-card">
+          <p class="td-what">Your calendar</p>
+          <p class="td-why">Only holds what you planned. The unscheduled 80% — the fixes, the detours, the call that ran long — never makes it in.</p>
+        </div>
+        <div class="td-card">
+          <p class="td-what">Screenshots + Claude at end of day</p>
+          <p class="td-why">Our actual old workflow. It sounds accurate, but it guesses: tasks get missed, times are invented, and you end up doing the whole day twice.</p>
+        </div>
+      </div>
+
+      <div class="cs-callout">
+        Every option either asked the person to do extra work, or sent their screen to a stranger. So the brief wrote itself: <span class="ul">catch the work as it happens, type nothing, and keep everything on the machine.</span>
+      </div>
+
+      <h3 class="cw-h">Three rules we wouldn't break</h3>
+      <ul class="principles">
+        <li><b>Zero manual logging.</b> If it needs you to remember to use it, it has already failed. The record has to build itself.</li>
+        <li><b>Private by default.</b> Screens never leave your machine. Nothing uploaded, nothing kept as images — the notes are all that stay.</li>
+        <li><b>Works for the worker.</b> The record is yours to keep, correct and share on your terms. It's not a feed for someone above you.</li>
+      </ul>
+
+      <h3 class="cw-h">How the flow evolved</h3>
+      <div class="cs-body"><p>The early versions got the idea wrong before they got it right. <em>[Thishya — drop real early screens into the three slots below and replace the bracketed text.]</em></p></div>
+      <div class="evo-strip">
+        <figure class="evo-step">
+          <div class="evo-ph">[ early version 1<br>— screenshot —]</div>
+          <figcaption><b>v1 · [name it]</b><span>[what this version did, and why it didn't work]</span></figcaption>
+        </figure>
+        <figure class="evo-step">
+          <div class="evo-ph">[ early version 2<br>— screenshot —]</div>
+          <figcaption><b>v2 · [name it]</b><span>[what you changed, and what it taught you]</span></figcaption>
+        </figure>
+        <figure class="evo-step">
+          <div class="evo-ph">[ current version<br>— screenshot —]</div>
+          <figcaption><b>Now · [name it]</b><span>[why this is the one that stuck]</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 03 PRODUCT -->
     <section class="cs-section" id="product">
-      <p class="cs-section-heading">02. What it does</p>
+      <p class="cs-section-heading">03. What it does</p>
       <h2 class="cs-section-title">It takes your work notes for you.</h2>
       <div class="cs-body">
         <p>Prruf is a small desktop app for Mac and Windows that sits quietly in the background. While it's on, every couple of minutes it quietly looks at your screen, works out what you're doing in words, and builds a running set of notes. No timers to start. No notes to write. No end-of-day catch-up.</p>
@@ -843,7 +927,7 @@
 
     <!-- 03 FEATURES -->
     <section class="cs-section" id="features">
-      <p class="cs-section-heading">03. Features</p>
+      <p class="cs-section-heading">04. Features</p>
       <h2 class="cs-section-title">What Prruf can do.</h2>
 
       <figure class="walk-video">
@@ -921,7 +1005,7 @@
 
     <!-- 04 HOW IT WORKS -->
     <section class="cs-section" id="how">
-      <p class="cs-section-heading">04. How it works</p>
+      <p class="cs-section-heading">05. How it works</p>
       <h2 class="cs-section-title">See it in action.</h2>
       <div class="cs-body"><p>Click through a real work session in the actual Prruf app.</p></div>
 
@@ -988,7 +1072,7 @@
 
     <!-- 05 NOT SURVEILLANCE -->
     <section class="cs-section" id="surveillance">
-      <p class="cs-section-heading">05. Not surveillance</p>
+      <p class="cs-section-heading">06. Not surveillance</p>
       <h2 class="cs-section-title">Built for you, not your manager.</h2>
       <div class="cs-body">
         <p>The Hubstaffs and Time Doctors of the world are employee-monitoring software. The employer installs them. Data flows <em>up</em> to a manager: stored screenshots, keystroke counts, productivity scores. <span class="ul">The person on the keyboard is the subject.</span> They're being watched by someone else.</p>
@@ -1082,7 +1166,7 @@
 
     <!-- 06 TESTIMONIALS -->
     <section class="cs-section" id="testimonials">
-      <p class="cs-section-heading">06. What testers said</p>
+      <p class="cs-section-heading">07. What testers said</p>
       <h2 class="cs-section-title">Feedback from real testers.</h2>
       <div class="cs-body">
         <p>Five studios and a handful of freelancers have been testing Prruf for a week at a time. These are some of the things they said.</p>
@@ -1160,7 +1244,7 @@
 
     <!-- 07 WHERE WE ARE -->
     <section class="cs-section" id="now">
-      <p class="cs-section-heading">07. Why Prruf</p>
+      <p class="cs-section-heading">08. Why Prruf</p>
       <h2 class="cs-section-title">Your work, your record.</h2>
       <div class="cs-body">
         <p><span class="ul">We're not looking at what you do.</span> Prruf is built for you, not for a manager or for us. It quietly keeps notes on your work, and what you do with them is entirely up to you.</p>
