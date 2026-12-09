@@ -714,6 +714,30 @@
   .wavy path { fill: none; stroke: #2f6b55; stroke-width: 3; stroke-linecap: round; animation: waveflow 2.6s linear infinite; }
   @keyframes waveflow { to { transform: translateX(-60px); } }
   @media (prefers-reduced-motion: reduce) { .wavy path { animation: none; } }
+  /* ── heyclicky desktop hero ── */
+  #hero.clicky { position: relative; min-height: 660px; display: grid; place-items: center; padding: 50px 40px 40px; overflow: hidden; width: 100%; }
+  .clicky-center { text-align: center; z-index: 5; pointer-events: none; }
+  .clicky-center .cbtn { pointer-events: auto; }
+  .clicky-name { font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: clamp(56px, 9vw, 118px); letter-spacing: -3px; color: #1c1917; line-height: .9; margin: 0; }
+  .clicky-tag { font-family: 'DM Sans', sans-serif; font-size: clamp(16px, 2vw, 22px); color: #57534e; margin: 12px 0 0; }
+  .clicky-btns { margin-top: 26px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .cbtn { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 15px; text-decoration: none; padding: 13px 26px; border-radius: 999px; background: #1c1917; color: #f0ffcc; box-shadow: 0 4px 0 rgba(0,0,0,.18); transition: transform .15s, box-shadow .15s; }
+  .cbtn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,.18); }
+  .cbtn.ghost { background: #fff; color: #1c1917; border: 2px solid #1c1917; box-shadow: 0 4px 0 rgba(0,0,0,.12); }
+  .cbtn.ghost:hover { box-shadow: 0 6px 0 rgba(0,0,0,.12); }
+  .ci { position: absolute; transform: rotate(var(--r,0deg)); cursor: grab; touch-action: none; z-index: 2; user-select: none; }
+  .ci.dragging { cursor: grabbing; z-index: 80 !important; transform: rotate(0deg) scale(1.04); }
+  .win { width: 178px; background: #fff; border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,.14); border: 1px solid #e7e2d6; overflow: hidden; }
+  .win-bar { display: flex; gap: 5px; padding: 7px 9px; background: #f3efe9; border-bottom: 1px solid #e9e3da; }
+  .win-bar i { width: 9px; height: 9px; border-radius: 50%; background: #d9d3c8; }
+  .win-bar i:nth-child(1) { background: #ff5f57; } .win-bar i:nth-child(2) { background: #febc2e; } .win-bar i:nth-child(3) { background: #28c840; }
+  .win img { width: 100%; display: block; aspect-ratio: 4/3; object-fit: cover; pointer-events: none; }
+  .win-cap { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #a8a29e; text-align: center; padding: 6px 4px; margin: 0; }
+  .ci.ascii { font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #78716c; }
+  .ci.note { width: 158px; background: #f0ffcc; border: 1.5px solid #1c1917; padding: 12px 14px; font-family: 'Caveat', cursive; font-size: 19px; line-height: 1.2; color: #1c1917; box-shadow: 3px 3px 0 #1c1917; border-radius: 3px; }
+  .ci.mascot img { width: 56px; display: block; pointer-events: none; }
+  .ci.spark { font-size: 26px; color: #6c5ce7; } .ci.spark.two { font-size: 18px; color: #2f6b55; }
+  @media (max-width: 860px) { #hero.clicky { min-height: 480px; } .ci.win:nth-of-type(n+4), .ci.ascii, .ci.spark { display: none; } .ci.win { width: 130px; } }
 </style>
 </head>
 <body>
@@ -765,71 +789,31 @@
 <!-- ── MAIN ── -->
 <main id="main">
 
-  <!-- LATEST LOG -->
-  <section id="latest-log-wrap">
-    <div class="latest-log" id="latestLog">
-      <button class="ll-head" id="llToggle" aria-expanded="true">
-        <span class="ll-left"><span class="ll-tag">Latest Log</span><span class="ll-date" id="llDate"></span></span>
-        <span class="ll-chev">⌄</span>
-      </button>
-      <div class="ll-body">
-        <p class="ll-msg">Right now I'm building <a href="https://prruf.com/" target="_blank" rel="noopener" class="ll-link">Prruf</a> and co-founding <a href="https://wasabie.in/" target="_blank" rel="noopener" class="ll-link">Wasabie Studios</a>.</p>
-        <p class="ll-sub">Just here to make cool things and have a good time doing it.</p>
-        <p class="ll-look">✎ Looking for a <b>Summer 2027 design internship</b>.</p>
-        <a href="gallery.html" class="ll-all">ALL LOGS →</a>
+  <!-- HERO (heyclicky desktop) -->
+  <section id="hero" class="clicky">
+      <div class="ci win" style="left:2%;top:4%;--r:-6deg"><div class="win-bar"><i></i><i></i><i></i></div><img src="assets/me.webp" alt="" loading="lazy" draggable="false"><p class="win-cap">noodles.mov</p></div>
+      <div class="ci win" style="left:4%;top:60%;--r:5deg"><div class="win-bar"><i></i><i></i><i></i></div><img src="assets/hero/img-10822.webp" alt="" loading="lazy" draggable="false"><p class="win-cap">skating.mov</p></div>
+      <div class="ci win" style="left:17%;top:24%;--r:-8deg"><div class="win-bar"><i></i><i></i><i></i></div><img src="assets/ocean.webp" alt="" loading="lazy" draggable="false"><p class="win-cap">by-the-sea.mov</p></div>
+      <div class="ci win" style="left:73%;top:4%;--r:5deg"><div class="win-bar"><i></i><i></i><i></i></div><img src="assets/breakfast.webp" alt="" loading="lazy" draggable="false"><p class="win-cap">breakfast.mov</p></div>
+      <div class="ci win" style="left:82%;top:42%;--r:-5deg"><div class="win-bar"><i></i><i></i><i></i></div><img src="assets/horse.webp" alt="" loading="lazy" draggable="false"><p class="win-cap">pony.mov</p></div>
+      <div class="ci win" style="left:70%;top:64%;--r:4deg"><div class="win-bar"><i></i><i></i><i></i></div><img src="assets/hero/img-121201.webp" alt="" loading="lazy" draggable="false"><p class="win-cap">outdoors.mov</p></div>
+      <div class="ci ascii" style="left:28%;top:52%">^_^</div>
+      <div class="ci ascii" style="left:66%;top:22%">(ツ)</div>
+      <div class="ci ascii" style="left:31%;top:82%">{ ^-^ }</div>
+      <div class="ci ascii" style="left:60%;top:70%">¯\_(ツ)_/¯</div>
+      <div class="ci note" style="left:2%;top:40%;--r:-3deg">looking for a Summer 2027 design internship :)</div>
+      <div class="ci mascot" style="left:45%;top:84%;--r:4deg"><img src="assets/prruf-mascot.webp" alt="" draggable="false"></div>
+      <div class="ci spark" style="left:59%;top:14%">✳</div>
+      <div class="ci spark two" style="left:36%;top:18%">✳</div>
+      <div class="clicky-center">
+        <h1 class="clicky-name">thishya</h1>
+        <p class="clicky-tag">an interaction designer who builds &amp; tinkers</p>
+        <div class="clicky-btns">
+          <a href="#projects" class="cbtn">view my work ↓</a>
+          <a href="mailto:thishya14@gmail.com" class="cbtn ghost">say hi →</a>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- HERO (compact, left) -->
-  <section id="hero">
-    <h1 class="hero-title">Hi, i'm <span class="wig" aria-label="Thishya"><span style="--i:0">T</span><span style="--i:1">h</span><span style="--i:2">i</span><span style="--i:3">s</span><span style="--i:4">h</span><span style="--i:5">y</span><span style="--i:6">a</span></span></h1>
-    <svg class="wavy" viewBox="0 0 140 16" aria-hidden="true"><path d="M0 8 Q15 2 30 8 T60 8 T90 8 T120 8 T150 8 T180 8 T210 8 T240 8 T270 8 T300 8"/></svg>
-    <div class="hv-ticker hv-bot"><div class="hv-track">
-    <div class="hv">
-      <div class="hv-frame"><img src="assets/hero/vid-10822.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false" loading="lazy"><span class="hv-sound">🔊</span></div>
-    </div>
-    <div class="hv">
-      <div class="hv-frame"><img src="assets/hero/img-10822.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false"></div>
-    </div>
-    <div class="hv">
-      <div class="hv-frame"><img src="assets/hero/vid-11152.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false" loading="lazy"><span class="hv-sound">🔊</span></div>
-    </div>
-    <div class="hv">
-      <div class="hv-frame"><img src="assets/hero/vid-11231.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false" loading="lazy"><span class="hv-sound">🔊</span></div>
-    </div>
-    <div class="hv">
-      <div class="hv-frame"><img src="assets/hero/vid-125530.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false" loading="lazy"><span class="hv-sound">🔊</span></div>
-    </div>
-    <div class="hv">
-      <div class="hv-frame"><img src="assets/hero/vid-125136.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false" loading="lazy"><span class="hv-sound">🔊</span></div>
-    </div>
-    <div class="hv">
-      <div class="hv-frame"><img src="assets/hero/vid-125354.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false" loading="lazy"><span class="hv-sound">🔊</span></div>
-    </div>
-    <div class="hv" aria-hidden="true">
-      <div class="hv-frame"><img src="assets/hero/vid-10822.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false" loading="lazy"><span class="hv-sound">🔊</span></div>
-    </div>
-    <div class="hv" aria-hidden="true">
-      <div class="hv-frame"><img src="assets/hero/img-10822.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false"></div>
-    </div>
-    <div class="hv" aria-hidden="true">
-      <div class="hv-frame"><img src="assets/hero/vid-11152.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false" loading="lazy"><span class="hv-sound">🔊</span></div>
-    </div>
-    <div class="hv" aria-hidden="true">
-      <div class="hv-frame"><img src="assets/hero/vid-11231.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false" loading="lazy"><span class="hv-sound">🔊</span></div>
-    </div>
-    <div class="hv" aria-hidden="true">
-      <div class="hv-frame"><img src="assets/hero/vid-125530.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false" loading="lazy"><span class="hv-sound">🔊</span></div>
-    </div>
-    <div class="hv" aria-hidden="true">
-      <div class="hv-frame"><img src="assets/hero/vid-125136.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false" loading="lazy"><span class="hv-sound">🔊</span></div>
-    </div>
-    <div class="hv" aria-hidden="true">
-      <div class="hv-frame"><img src="assets/hero/vid-125354.webp" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:9px" draggable="false" loading="lazy"><span class="hv-sound">🔊</span></div>
-    </div>
-    </div></div>
-  </section>
+    </section>
 
   <!-- PROJECTS -->
   <section id="projects">
@@ -1097,6 +1081,20 @@
 (function(){ var d=document.getElementById('llDate'); if(!d) return;
   var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var t=new Date(); d.textContent=m[t.getMonth()]+' '+t.getDate()+', '+t.getFullYear();
+})();
+</script>
+<script>
+(function(){
+  var hero=document.querySelector('#hero.clicky'); if(!hero) return;
+  hero.querySelectorAll('.ci').forEach(function(el){
+    var sx,sy,ox,oy,drag=false;
+    el.addEventListener('pointerdown',function(e){ drag=true; el.setPointerCapture(e.pointerId); el.classList.add('dragging');
+      var r=el.getBoundingClientRect(), hr=hero.getBoundingClientRect(); ox=r.left-hr.left; oy=r.top-hr.top; sx=e.clientX; sy=e.clientY;
+      el.style.left=ox+'px'; el.style.top=oy+'px'; el.style.right='auto'; });
+    el.addEventListener('pointermove',function(e){ if(!drag) return; el.style.left=(ox+e.clientX-sx)+'px'; el.style.top=(oy+e.clientY-sy)+'px'; });
+    function up(){ if(!drag) return; drag=false; el.classList.remove('dragging'); }
+    el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+  });
 })();
 </script>
 </body>
