@@ -695,9 +695,29 @@
   .cursor-glow { position: fixed; top: 0; left: 0; width: 320px; height: 320px; border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(200,240,0,.22), rgba(200,240,0,.10) 42%, transparent 70%); opacity: 0; transition: opacity .4s ease; mix-blend-mode: multiply; }
   .cursor-glow.on { opacity: 1; }
   @media (max-width: 768px) { .cursor-glow { display: none; } }
+  /* ── Intro: wall of eyes ── */
+  .intro { position: fixed; inset: 0; z-index: 10000; background: #141210; display: flex; align-items: center; justify-content: center; transition: opacity .7s ease; }
+  .intro.gone { opacity: 0; pointer-events: none; }
+  #eyeCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .intro-c { position: relative; z-index: 2; text-align: center; pointer-events: none; }
+  .intro-title { font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: clamp(40px, 7vw, 86px); letter-spacing: -2px; color: #f5f3ee; margin: 0; }
+  .intro-sub { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; color: #8a847a; margin: 16px 0 26px; }
+  .intro-enter { pointer-events: auto; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 15px; color: #141210; background: #f0ffcc; border: 0; padding: 12px 28px; border-radius: 999px; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.3); transition: transform .15s; }
+  .intro-enter:hover { transform: translateY(-2px); }
+  body.intro-open { overflow: hidden; }
 </style>
 </head>
 <body>
+<!-- INTRO: wall of eyes that follow the cursor -->
+<div class="intro" id="intro">
+  <canvas id="eyeCanvas"></canvas>
+  <div class="intro-c">
+    <h1 class="intro-title">Hi, i&rsquo;m Thishya</h1>
+    <p class="intro-sub">a little wall of eyes says hi &middot; move your mouse</p>
+    <button class="intro-enter" id="enterBtn">enter &rarr;</button>
+  </div>
+</div>
+
 
 <div class="cursor-glow" id="cursorGlow"></div>
 <div class="cursor" id="cursor"></div>
@@ -1100,6 +1120,50 @@
   window.addEventListener('mousemove', function(e){ tx=e.clientX; ty=e.clientY; if(!shown){ shown=true; g.classList.add('on'); } });
   window.addEventListener('mouseout', function(e){ if(!e.relatedTarget){ g.classList.remove('on'); shown=false; } });
   (function loop(){ gx+=(tx-gx)*0.12; gy+=(ty-gy)*0.12; g.style.transform='translate('+(gx-160)+'px,'+(gy-160)+'px)'; requestAnimationFrame(loop); })();
+})();
+</script>
+<script>
+(function(){
+  var intro=document.getElementById('intro'), cv=document.getElementById('eyeCanvas');
+  if(!intro||!cv) return;
+  if(sessionStorage.getItem('introSeen')){ intro.remove(); return; }
+  document.body.classList.add('intro-open');
+  var ctx=cv.getContext('2d'), W,H,eyes=[], mx=-999, my=-999, raf;
+  var COLORS=['#c8f000','#2f6b55','#f1ea8a','#ff8fc7','#7cc7ff'];
+  function build(){
+    W=cv.width=intro.clientWidth; H=cv.height=intro.clientHeight;
+    eyes=[]; var sp=62, ox=sp/2, oy=sp/2;
+    for(var y=oy; y<H-10; y+=sp){ for(var x=ox; x<W-10; x+=sp){
+      var col = Math.random()<0.06 ? COLORS[(Math.random()*COLORS.length)|0] : null;
+      eyes.push({x:x, y:y, col:col});
+    }}
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var R=11, open=150;
+    for(var i=0;i<eyes.length;i++){
+      var e=eyes[i], dx=mx-e.x, dy=my-e.y, d=Math.hypot(dx,dy);
+      var isOpen = e.col || d<open;
+      if(!isOpen){
+        ctx.strokeStyle='rgba(180,170,158,.28)'; ctx.lineWidth=1.6; ctx.beginPath();
+        ctx.arc(e.x, e.y+2, R, 0.15*Math.PI, 0.85*Math.PI); ctx.stroke();
+      } else {
+        var k = e.col ? 1 : Math.max(0, 1-d/open);
+        ctx.fillStyle='#efe9df'; ctx.beginPath(); ctx.ellipse(e.x, e.y, R, R*(0.6+0.4*k), 0, 0, 2*Math.PI); ctx.fill();
+        var a=Math.atan2(dy,dx), pr=Math.min(d/18, R*0.5);
+        var px=e.x+Math.cos(a)*pr, py=e.y+Math.sin(a)*pr;
+        ctx.fillStyle=e.col||'#6b8caf'; ctx.beginPath(); ctx.arc(px,py,R*0.5,0,2*Math.PI); ctx.fill();
+        ctx.fillStyle='#141210'; ctx.beginPath(); ctx.arc(px,py,R*0.24,0,2*Math.PI); ctx.fill();
+      }
+    }
+    raf=requestAnimationFrame(draw);
+  }
+  window.addEventListener('mousemove', function(e){ mx=e.clientX; my=e.clientY; });
+  window.addEventListener('resize', build);
+  build(); draw();
+  function go(){ sessionStorage.setItem('introSeen','1'); intro.classList.add('gone'); document.body.classList.remove('intro-open'); setTimeout(function(){ cancelAnimationFrame(raf); intro.remove(); }, 800); }
+  document.getElementById('enterBtn').addEventListener('click', go);
+  intro.addEventListener('click', function(e){ if(e.target===intro||e.target===cv) go(); });
 })();
 </script>
 </body>
