@@ -705,6 +705,16 @@
   .intro-enter { pointer-events: auto; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 15px; color: #141210; background: #f0ffcc; border: 0; padding: 12px 28px; border-radius: 999px; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.3); transition: transform .15s; }
   .intro-enter:hover { transform: translateY(-2px); }
   body.intro-open { overflow: hidden; }
+  /* ── Project view toggle + coverflow ── */
+  .view-toggle { display: inline-flex; gap: 4px; background: #efebe4; border: 1.5px solid #1c1917; border-radius: 999px; padding: 3px; }
+  .view-toggle button { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; color: #57534e; background: none; border: 0; padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
+  .view-toggle button.on { background: #1c1917; color: #f0ffcc; }
+  .flow-nav { display: none; }
+  .projects-grid.flow { display: block; position: relative; height: 580px; perspective: 1600px; overflow: hidden; }
+  .projects-grid.flow .project-card { position: absolute; top: 10px; left: 50%; width: 460px; max-width: 86vw; margin-left: -230px; transition: transform .55s cubic-bezier(.33,1,.68,1), opacity .5s; will-change: transform; }
+  .projects-grid.flow .flow-nav { display: grid; place-items: center; position: absolute; top: 50%; transform: translateY(-50%); z-index: 40; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid #1c1917; background: #fff; font-size: 22px; color: #1c1917; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.14); }
+  .projects-grid.flow .flow-nav.prev { left: 8px; } .projects-grid.flow .flow-nav.next { right: 8px; }
+  @media (max-width: 760px) { .projects-grid.flow { height: 620px; } .projects-grid.flow .project-card { width: 300px; margin-left: -150px; } }
 </style>
 </head>
 <body>
@@ -860,10 +870,15 @@
   <section id="projects">
     <div class="section-heading reveal">
       <span class="section-title">Featured Projects</span>
-      <span class="section-subtitle">Selected Work (2024–2026)</span>
+      <div class="view-toggle" id="viewToggle">
+        <button data-mode="grid" class="on">▦ Grid</button>
+        <button data-mode="flow">◐ Flow</button>
+      </div>
     </div>
 
-    <div class="projects-grid">
+    <div class="projects-grid" id="projGrid">
+      <button class="flow-nav prev" aria-label="previous">‹</button>
+      <button class="flow-nav next" aria-label="next">›</button>
 
       <!-- Card 0: Prruf -->
       <a href="prruf.html#intro" class="project-card reveal">
@@ -1164,6 +1179,34 @@
   function go(){ sessionStorage.setItem('introSeen','1'); intro.classList.add('gone'); document.body.classList.remove('intro-open'); setTimeout(function(){ cancelAnimationFrame(raf); intro.remove(); }, 800); }
   document.getElementById('enterBtn').addEventListener('click', go);
   intro.addEventListener('click', function(e){ if(e.target===intro||e.target===cv) go(); });
+})();
+</script>
+<script>
+(function(){
+  var grid=document.getElementById('projGrid'), toggle=document.getElementById('viewToggle'); if(!grid||!toggle) return;
+  var cards=[].slice.call(grid.querySelectorAll('.project-card'));
+  var prev=grid.querySelector('.flow-nav.prev'), next=grid.querySelector('.flow-nav.next');
+  var active=0, mode='grid';
+  function layout(){
+    cards.forEach(function(c,i){
+      var o=i-active;
+      if(o===0){ c.style.transform='translateX(0) rotateY(0deg) scale(1)'; c.style.opacity='1'; c.style.zIndex=20; c.style.pointerEvents='auto'; c.style.cursor='pointer'; }
+      else { var dir=o>0?1:-1, ax=Math.abs(o);
+        c.style.transform='translateX('+(o*120 + dir*230)+'px) rotateY('+(-dir*42)+'deg) scale('+(0.82-0.05*(ax-1))+') translateZ(-180px)';
+        c.style.opacity=String(Math.max(0.3, 0.7-0.2*(ax-1))); c.style.zIndex=10-ax; c.style.pointerEvents='auto'; c.style.cursor='pointer'; }
+    });
+  }
+  function setMode(m){
+    mode=m;
+    [].forEach.call(toggle.children,function(b){ b.classList.toggle('on', b.dataset.mode===m); });
+    if(m==='flow'){ grid.classList.add('flow'); active=0; layout(); }
+    else { grid.classList.remove('flow'); cards.forEach(function(c){ c.style.transform=''; c.style.opacity=''; c.style.zIndex=''; c.style.pointerEvents=''; c.style.cursor=''; }); }
+  }
+  toggle.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) setMode(b.dataset.mode); });
+  function go(d){ active=Math.max(0,Math.min(cards.length-1,active+d)); layout(); }
+  prev.addEventListener('click',function(e){ e.preventDefault(); go(-1); });
+  next.addEventListener('click',function(e){ e.preventDefault(); go(1); });
+  cards.forEach(function(c,i){ c.addEventListener('click',function(e){ if(mode==='flow' && i!==active){ e.preventDefault(); active=i; layout(); } }); });
 })();
 </script>
 </body>
