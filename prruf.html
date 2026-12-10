@@ -658,18 +658,32 @@
   /* research additions */
   /* why-it's-hard: 3 compact icon cards */
   .wh-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 0; }
-  .wh-card { background: #fff; border: 1.5px solid #e7e2d8; border-radius: 12px; padding: 16px 15px; }
-  .wh-ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #faf5ec; font-size: 20px; margin-bottom: 11px; }
-  .wh-t { font: 600 14.5px 'Inter', sans-serif; color: #1c1917; margin: 0 0 5px; }
+  .wh-card { background: #fff; border: 1.5px solid #e7e2d8; border-radius: 12px; padding: 16px 15px; border-top: 3px solid #d8d2c6; }
+  .wh-t { font: 600 14.5px 'Inter', sans-serif; color: #1c1917; margin: 0 0 5px; position: relative; padding-left: 14px; }
+  .wh-t::before { content: ''; position: absolute; left: 0; top: 6px; width: 7px; height: 7px; border-radius: 2px; background: #c2412d; }
   .wh-d { font: 400 12.5px/1.55 'Inter', sans-serif; color: #57534e; margin: 0; }
-  /* teardown: tool card with icon tile + red verdict chip + struck name */
-  .teardown { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 0; }
-  .td-card { position: relative; background: #fff; border: 1.5px solid #1c1917; border-radius: 12px; padding: 15px; box-shadow: 3px 3px 0 #1c1917; display: flex; flex-direction: column; }
-  .td-top { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
-  .td-ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #f6f4ef; border: 1px solid #ece8e0; font-size: 17px; }
-  .td-what { font: 600 14px 'Inter', sans-serif; color: #78716c; margin: 0; text-decoration: line-through; text-decoration-color: #c2412d; text-decoration-thickness: 2px; }
-  .td-why { font: 400 12.5px/1.55 'Inter', sans-serif; color: #57534e; margin: 0 0 12px; }
-  .td-verdict { margin-top: auto; align-self: flex-start; font: 600 10px 'JetBrains Mono', monospace; letter-spacing: .5px; text-transform: uppercase; color: #c2412d; background: #fdf1ef; border: 1px solid #f3cfc7; padding: 4px 9px; border-radius: 99px; }
+  /* teardown: interactive "tried -> missed / Prruf fixes" toggle table */
+  .tried-wrap { margin: 18px 0 0; background: #fff; border: 1.5px solid #1c1917; border-radius: 12px; box-shadow: 3px 3px 0 #1c1917; overflow: hidden; }
+  .tried-toggle { display: flex; gap: 6px; padding: 10px 12px; background: #f4f1ea; border-bottom: 1px solid #e7e2d8; }
+  .tried-toggle button { font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .5px; text-transform: uppercase; border: 1.5px solid #d8d2c6; background: #fff; color: #78716c; padding: 6px 12px; border-radius: 99px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+  .tried-toggle button:hover { border-color: #b8b2a6; }
+  .tg-missed.active { background: #c2412d; border-color: #c2412d; color: #fff; }
+  .tg-fix.active { background: #2f6b55; border-color: #2f6b55; color: #fff; }
+  .tr-row { display: grid; grid-template-columns: 1fr 24px 1.35fr; align-items: center; padding: 13px 16px; }
+  .tr-row + .tr-row { border-top: 1px solid #ece8e0; }
+  .tr-head { background: #f4f1ea; }
+  .tr-head span, .tr-rhead .tr-missed, .tr-rhead .tr-fix { font: 600 10px 'JetBrains Mono', monospace; letter-spacing: 1px; text-transform: uppercase; color: #a8a29e; }
+  .tr-tool { font: 600 13.5px 'Inter', sans-serif; color: #1c1917; }
+  .tr-arr { text-align: center; font-size: 14px; transition: color .2s; }
+  .tr-right { font: 500 12.8px/1.45 'Inter', sans-serif; }
+  .tr-missed, .tr-fix { transition: opacity .2s; }
+  .tried-table[data-mode="missed"] .tr-fix { display: none; }
+  .tried-table[data-mode="fix"] .tr-missed { display: none; }
+  .tried-table[data-mode="missed"] .tr-arr, .tried-table[data-mode="missed"] .tr-right .tr-missed { color: #c2412d; }
+  .tried-table[data-mode="fix"] .tr-arr, .tried-table[data-mode="fix"] .tr-right .tr-fix { color: #2f6b55; }
+  .tried-table .tr-rhead .tr-missed, .tried-table .tr-rhead .tr-fix { color: #a8a29e !important; }
+  @keyframes trSwap { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+  .tried-table.swapped .tr-right > span { animation: trSwap .22s ease; }
   /* principles: big numbered */
   .prin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 0; }
   .prin { position: relative; background: #f4f8f2; border: 1.5px solid #dcebd7; border-radius: 12px; padding: 16px 15px 15px; overflow: hidden; }
@@ -682,7 +696,7 @@
   .evo-step figcaption { margin-top: 8px; display: block; }
   .evo-step figcaption b { font: 600 12.5px 'Inter', sans-serif; color: #1c1917; display: block; }
   .evo-step figcaption span { font: 400 11.5px/1.5 'Inter', sans-serif; color: #78716c; display: block; margin-top: 2px; }
-  @media (max-width: 760px) { .teardown { grid-template-columns: 1fr; } .evo-strip { grid-template-columns: 1fr; } .wh-grid { grid-template-columns: 1fr; } .prin-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .evo-strip { grid-template-columns: 1fr; } .wh-grid { grid-template-columns: 1fr; } .prin-grid { grid-template-columns: 1fr; } .tr-row { grid-template-columns: 1fr 18px 1.1fr; padding: 12px 13px; } .tr-right { font-size: 12px; } }
   .content-wrap { margin-left: auto !important; margin-right: auto !important; }
 </style>
 </head>
@@ -841,9 +855,9 @@
 
       <h3 class="cw-h">Why it's harder than "just write it down"</h3>
       <div class="wh-grid">
-        <div class="wh-card"><span class="wh-ic">🧠</span><p class="wh-t">Memory fades</p><p class="wh-d">By 6pm, half the small decisions of the day are already gone.</p></div>
-        <div class="wh-card"><span class="wh-ic">📉</span><p class="wh-t">The habit dies</p><p class="wh-d">One busy day skips it — and it quietly never comes back.</p></div>
-        <div class="wh-card"><span class="wh-ic">👁️</span><p class="wh-t">Trackers feel creepy</p><p class="wh-d">The apps that watch your screen were built for your boss, not you.</p></div>
+        <div class="wh-card"><p class="wh-t">Memory fades</p><p class="wh-d">By 6pm, half the small decisions of the day are already gone.</p></div>
+        <div class="wh-card"><p class="wh-t">The habit dies</p><p class="wh-d">One busy day skips it — and it quietly never comes back.</p></div>
+        <div class="wh-card"><p class="wh-t">Trackers feel creepy</p><p class="wh-d">The apps that watch your screen were built for your boss, not you.</p></div>
       </div>
     </section>
 
@@ -856,26 +870,29 @@
       </div>
 
       <h3 class="cw-h">What we tried first — and why each one broke</h3>
-      <div class="teardown">
-        <div class="td-card">
-          <div class="td-top"><span class="td-ic">✍️</span><p class="td-what">Writing it by hand</p></div>
-          <p class="td-why">Lasts about two weeks. Then a busy day skips it and the week goes blank.</p>
-          <span class="td-verdict">needs willpower</span>
+      <div class="tried-wrap">
+        <div class="tried-toggle" role="tablist">
+          <button class="tg-missed active" data-mode="missed" aria-pressed="true">What it missed</button>
+          <button class="tg-fix" data-mode="fix" aria-pressed="false">How Prruf fixes it</button>
         </div>
-        <div class="td-card">
-          <div class="td-top"><span class="td-ic">⏱️</span><p class="td-what">Time-trackers</p></div>
-          <p class="td-why">They log <em>how long</em> an app was open, not <em>what you did</em> — and it's on their server.</p>
-          <span class="td-verdict">wrong data</span>
-        </div>
-        <div class="td-card">
-          <div class="td-top"><span class="td-ic">📅</span><p class="td-what">Your calendar</p></div>
-          <p class="td-why">Only holds what you planned. The unscheduled 80% never makes it in.</p>
-          <span class="td-verdict">misses 80%</span>
-        </div>
-        <div class="td-card">
-          <div class="td-top"><span class="td-ic">🖼️</span><p class="td-what">Screenshots at EOD</p></div>
-          <p class="td-why">Our old workflow. Sounds right but guesses — and you do the day twice.</p>
-          <span class="td-verdict">guesses</span>
+        <div class="tried-table" data-mode="missed" id="triedTable">
+          <div class="tr-row tr-head"><span>What we tried</span><span></span><span class="tr-rhead"><span class="tr-missed">What it missed</span><span class="tr-fix">How Prruf fixes it</span></span></div>
+          <div class="tr-row">
+            <span class="tr-tool">Writing it by hand</span><span class="tr-arr">→</span>
+            <span class="tr-right"><span class="tr-missed">Dies on the first busy day</span><span class="tr-fix">Writes itself — nothing to remember</span></span>
+          </div>
+          <div class="tr-row">
+            <span class="tr-tool">Time-trackers</span><span class="tr-arr">→</span>
+            <span class="tr-right"><span class="tr-missed">Hours open, not what you did</span><span class="tr-fix">Captures what you actually did</span></span>
+          </div>
+          <div class="tr-row">
+            <span class="tr-tool">Your calendar</span><span class="tr-arr">→</span>
+            <span class="tr-right"><span class="tr-missed">Only the planned 20%</span><span class="tr-fix">Catches the unplanned 80% too</span></span>
+          </div>
+          <div class="tr-row">
+            <span class="tr-tool">Screenshots at EOD</span><span class="tr-arr">→</span>
+            <span class="tr-right"><span class="tr-missed">Guesses, done twice</span><span class="tr-fix">Real captures, written once</span></span>
+          </div>
         </div>
       </div>
 
@@ -1387,5 +1404,21 @@
 })();
 </script>
 <script src="assets/mobile-nav.js"></script>
+<script>
+  (function(){
+    var table = document.getElementById('triedTable');
+    if (!table) return;
+    var btns = document.querySelectorAll('.tried-toggle button');
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var mode = b.getAttribute('data-mode');
+        if (table.getAttribute('data-mode') === mode) return;
+        table.setAttribute('data-mode', mode);
+        btns.forEach(function(x){ var on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); });
+        table.classList.remove('swapped'); void table.offsetWidth; table.classList.add('swapped');
+      });
+    });
+  })();
+</script>
 </body>
 </html>
