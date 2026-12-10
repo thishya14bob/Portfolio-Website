@@ -664,11 +664,19 @@
   .wh-d { font: 400 12.5px/1.55 'Inter', sans-serif; color: #57534e; margin: 0; }
   /* teardown: interactive "tried -> missed / Prruf fixes" toggle table */
   .tried-wrap { margin: 18px 0 0; background: #fff; border: 1.5px solid #1c1917; border-radius: 12px; box-shadow: 3px 3px 0 #1c1917; overflow: hidden; }
-  .tried-toggle { display: flex; gap: 6px; padding: 10px 12px; background: #f4f1ea; border-bottom: 1px solid #e7e2d8; }
-  .tried-toggle button { font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .5px; text-transform: uppercase; border: 1.5px solid #d8d2c6; background: #fff; color: #78716c; padding: 6px 12px; border-radius: 99px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
-  .tried-toggle button:hover { border-color: #b8b2a6; }
-  .tg-missed.active { background: #c2412d; border-color: #c2412d; color: #fff; }
-  .tg-fix.active { background: #2f6b55; border-color: #2f6b55; color: #fff; }
+  .tried-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; background: #f4f1ea; border-bottom: 1px solid #e7e2d8; }
+  .tried-cue { font: 600 10px 'JetBrains Mono', monospace; letter-spacing: 1px; text-transform: uppercase; color: #a8a29e; display: flex; align-items: center; gap: 5px; }
+  .tried-cue::after { content: '→'; display: inline-block; animation: cueNudge 1.3s ease-in-out infinite; }
+  @keyframes cueNudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+  .tried-seg { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: #e5ded1; border: 1.5px solid #1c1917; border-radius: 99px; padding: 3px; box-shadow: 2px 2px 0 #1c1917; transition: transform .12s, box-shadow .12s; }
+  .tried-seg:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 #1c1917; }
+  .tried-seg:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 #1c1917; }
+  .seg-thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 99px; background: #c2412d; transition: transform .28s cubic-bezier(.34,1.35,.5,1), background .2s; z-index: 0; }
+  .tried-seg[data-mode="fix"] .seg-thumb { transform: translateX(100%); background: #2f6b55; }
+  .seg-btn { position: relative; z-index: 1; background: none; border: 0; cursor: pointer; font: 700 10.5px 'JetBrains Mono', monospace; letter-spacing: .5px; text-transform: uppercase; color: #6b645b; padding: 7px 16px; transition: color .2s; white-space: nowrap; }
+  .seg-btn.active { color: #fff; }
+  @keyframes segPeek { 0%,100% { transform: translateX(0); background:#c2412d; } 45%,55% { transform: translateX(100%); background:#2f6b55; } }
+  .tried-seg.peek .seg-thumb { animation: segPeek 1.5s ease .35s 1; }
   .tr-row { display: grid; grid-template-columns: 1fr 24px 1.35fr; align-items: center; padding: 13px 16px; }
   .tr-row + .tr-row { border-top: 1px solid #ece8e0; }
   .tr-head { background: #f4f1ea; }
@@ -853,11 +861,11 @@
       <ol class="cw"><li class="cw-step"><span class="cw-n">01</span><p class="cw-t">Work all day</p><p class="cw-d">Design, calls, reviews, fixes. Nothing gets written down while it happens.</p></li><li class="cw-step"><span class="cw-n">02</span><p class="cw-t">Try to remember</p><p class="cw-d">At the end of the day, rebuild everything from memory and type it out.</p></li><li class="cw-step"><span class="cw-n">03</span><p class="cw-t">Hunt for screenshots</p><p class="cw-d">Scroll through the camera roll and Desktop for proof of what was done.</p></li><li class="cw-step"><span class="cw-n">04</span><p class="cw-t">Upload to Claude</p><p class="cw-d">Paste the notes and drop in the screenshots, one by one.</p></li><li class="cw-step cw-last"><span class="cw-n">05</span><p class="cw-t">Ask for a report</p><p class="cw-d">“Make this into a progress report.” It reads well, but it guesses.</p></li></ol>
       <div class="cw-out"><span class="cw-flag">Result</span><p>A report that sounds right but probably isn't accurate. Tasks get forgotten, times are guessed, and the screenshots only show part of the day.</p></div>
 
-      <h3 class="cw-h">Why it's harder than "just write it down"</h3>
+      <h3 class="cw-h">Why it's harder than it sounds</h3>
       <div class="wh-grid">
-        <div class="wh-card"><p class="wh-t">Memory fades</p><p class="wh-d">By 6pm, half the small decisions of the day are already gone.</p></div>
-        <div class="wh-card"><p class="wh-t">The habit dies</p><p class="wh-d">One busy day skips it — and it quietly never comes back.</p></div>
-        <div class="wh-card"><p class="wh-t">Trackers feel creepy</p><p class="wh-d">The apps that watch your screen were built for your boss, not you.</p></div>
+        <div class="wh-card"><p class="wh-t">You forget</p><p class="wh-d">By the end of the day, half of what you did is already gone.</p></div>
+        <div class="wh-card"><p class="wh-t">You stop doing it</p><p class="wh-d">The habit breaks on the first busy day and doesn't come back.</p></div>
+        <div class="wh-card"><p class="wh-t">The tools feel creepy</p><p class="wh-d">The apps that watch your screen were made for your boss, not you.</p></div>
       </div>
     </section>
 
@@ -866,49 +874,53 @@
       <p class="cs-section-heading">02. Before we built</p>
       <h2 class="cs-section-title">We didn't start by building.</h2>
       <div class="cs-body">
-        <p>Forgetting to log work isn't a Prruf problem, it's an everyone problem. So before writing a line of code, we sat with the obvious question: if it's this common, why hasn't something already fixed it? We went and used the tools that already exist.</p>
+        <p>Forgetting to log your work isn't just our problem — it's everyone's. So before building anything, we asked one question: if it's this common, why hasn't someone fixed it already? We tried the tools that already exist.</p>
       </div>
 
-      <h3 class="cw-h">What we tried first — and why each one broke</h3>
+      <h3 class="cw-h">What we tried, and why it didn't work</h3>
       <div class="tried-wrap">
-        <div class="tried-toggle" role="tablist">
-          <button class="tg-missed active" data-mode="missed" aria-pressed="true">What it missed</button>
-          <button class="tg-fix" data-mode="fix" aria-pressed="false">How Prruf fixes it</button>
+        <div class="tried-toggle">
+          <span class="tried-cue">tap to flip</span>
+          <div class="tried-seg" data-mode="missed" role="tablist">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button class="seg-btn active" data-mode="missed" aria-pressed="true">What it missed</button>
+            <button class="seg-btn" data-mode="fix" aria-pressed="false">How Prruf fixes it</button>
+          </div>
         </div>
         <div class="tried-table" data-mode="missed" id="triedTable">
           <div class="tr-row tr-head"><span>What we tried</span><span></span><span class="tr-rhead"><span class="tr-missed">What it missed</span><span class="tr-fix">How Prruf fixes it</span></span></div>
           <div class="tr-row">
             <span class="tr-tool">Writing it by hand</span><span class="tr-arr">→</span>
-            <span class="tr-right"><span class="tr-missed">Dies on the first busy day</span><span class="tr-fix">Writes itself — nothing to remember</span></span>
+            <span class="tr-right"><span class="tr-missed">You stop after a busy day</span><span class="tr-fix">It writes itself</span></span>
           </div>
           <div class="tr-row">
             <span class="tr-tool">Time-trackers</span><span class="tr-arr">→</span>
-            <span class="tr-right"><span class="tr-missed">Hours open, not what you did</span><span class="tr-fix">Captures what you actually did</span></span>
+            <span class="tr-right"><span class="tr-missed">Shows hours, not real work</span><span class="tr-fix">Records what you did</span></span>
           </div>
           <div class="tr-row">
             <span class="tr-tool">Your calendar</span><span class="tr-arr">→</span>
-            <span class="tr-right"><span class="tr-missed">Only the planned 20%</span><span class="tr-fix">Catches the unplanned 80% too</span></span>
+            <span class="tr-right"><span class="tr-missed">Only shows what you planned</span><span class="tr-fix">Catches unplanned work too</span></span>
           </div>
           <div class="tr-row">
             <span class="tr-tool">Screenshots at EOD</span><span class="tr-arr">→</span>
-            <span class="tr-right"><span class="tr-missed">Guesses, done twice</span><span class="tr-fix">Real captures, written once</span></span>
+            <span class="tr-right"><span class="tr-missed">Guesses, and you do it twice</span><span class="tr-fix">Records it as it happens</span></span>
           </div>
         </div>
       </div>
 
       <div class="cs-callout">
-        Every option either asked the person to do extra work, or sent their screen to a stranger. So the brief wrote itself: <span class="ul">catch the work as it happens, type nothing, and keep everything on the machine.</span>
+        Every tool either made you do extra work, or sent your screen to someone else. So the goal was simple: <span class="ul">record the work as it happens, type nothing, and keep it all on your own computer.</span>
       </div>
 
-      <h3 class="cw-h">Three rules we wouldn't break</h3>
+      <h3 class="cw-h">Three rules we stuck to</h3>
       <div class="prin-grid">
-        <div class="prin"><span class="prin-n">01</span><p class="prin-t">Zero manual logging</p><p class="prin-d">If you must remember to use it, it's already failed. The record builds itself.</p></div>
-        <div class="prin"><span class="prin-n">02</span><p class="prin-t">Private by default</p><p class="prin-d">Screens never leave your machine. Nothing uploaded, nothing kept as images.</p></div>
-        <div class="prin"><span class="prin-n">03</span><p class="prin-t">Works for the worker</p><p class="prin-d">The record is yours to keep, correct and share. Not a feed for your boss.</p></div>
+        <div class="prin"><span class="prin-n">01</span><p class="prin-t">No typing</p><p class="prin-d">If you have to remember to use it, you won't. It writes itself.</p></div>
+        <div class="prin"><span class="prin-n">02</span><p class="prin-t">Private</p><p class="prin-d">Your screen never leaves your computer. Nothing is uploaded or saved as images.</p></div>
+        <div class="prin"><span class="prin-n">03</span><p class="prin-t">Made for you</p><p class="prin-d">The record is yours to keep, fix and share. Not something your boss sees.</p></div>
       </div>
 
-      <h3 class="cw-h">How the flow evolved</h3>
-      <div class="cs-body"><p>The early versions got the idea wrong before they got it right. <em>[Thishya — drop real early screens into the three slots below and replace the bracketed text.]</em></p></div>
+      <h3 class="cw-h">How it changed over time</h3>
+      <div class="cs-body"><p>The first versions got it wrong before they got it right. <em>[Thishya — add real early screens in the three slots below and replace the bracketed text.]</em></p></div>
       <div class="evo-strip">
         <figure class="evo-step">
           <div class="evo-ph">[ early version 1<br>— screenshot —]</div>
@@ -1408,16 +1420,27 @@
   (function(){
     var table = document.getElementById('triedTable');
     if (!table) return;
-    var btns = document.querySelectorAll('.tried-toggle button');
+    var seg = table.previousElementSibling ? document.querySelector('.tried-seg') : null;
+    seg = document.querySelector('.tried-seg');
+    var btns = document.querySelectorAll('.seg-btn');
     btns.forEach(function(b){
       b.addEventListener('click', function(){
+        if (seg) seg.classList.remove('peek');
         var mode = b.getAttribute('data-mode');
         if (table.getAttribute('data-mode') === mode) return;
+        if (seg) seg.setAttribute('data-mode', mode);
         table.setAttribute('data-mode', mode);
         btns.forEach(function(x){ var on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); });
         table.classList.remove('swapped'); void table.offsetWidth; table.classList.add('swapped');
       });
     });
+    // one-time "peek" so it's obvious the switch moves
+    if (seg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var seen = false;
+      new IntersectionObserver(function(e, o){
+        if (e[0].isIntersecting && !seen) { seen = true; seg.classList.add('peek'); o.disconnect(); }
+      }, { threshold: .6 }).observe(seg);
+    }
   })();
 </script>
 </body>
