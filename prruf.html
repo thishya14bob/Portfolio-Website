@@ -656,24 +656,33 @@
   @media (max-width: 900px) { .cw { grid-template-columns: 1fr 1fr; gap: 14px; } .cw-step::after { display: none; } }
   @media (max-width: 520px) { .cw { grid-template-columns: 1fr; } }
   /* research additions */
-  .why-hard { margin: 14px 0 0; }
-  .why-hard p { font: 400 14.5px/1.6 'Inter', sans-serif; color: #44403c; margin: 0 0 10px; }
-  .why-hard p b { color: #1c1917; }
+  /* why-it's-hard: 3 compact icon cards */
+  .wh-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 0; }
+  .wh-card { background: #fff; border: 1.5px solid #e7e2d8; border-radius: 12px; padding: 16px 15px; }
+  .wh-ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #faf5ec; font-size: 20px; margin-bottom: 11px; }
+  .wh-t { font: 600 14.5px 'Inter', sans-serif; color: #1c1917; margin: 0 0 5px; }
+  .wh-d { font: 400 12.5px/1.55 'Inter', sans-serif; color: #57534e; margin: 0; }
+  /* teardown: tool card with icon tile + red verdict chip + struck name */
   .teardown { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 0; }
-  .td-card { background: #fff; border: 1.5px solid #1c1917; border-radius: 10px; padding: 14px 15px; box-shadow: 3px 3px 0 #1c1917; }
-  .td-what { font: 600 14px 'Inter', sans-serif; color: #1c1917; margin: 0 0 6px; display: flex; align-items: center; gap: 7px; }
-  .td-what::before { content: '✕'; font: 700 11px 'JetBrains Mono', monospace; color: #fff; background: #c2412d; width: 17px; height: 17px; border-radius: 99px; display: grid; place-items: center; flex: none; }
-  .td-why { font: 400 12.5px/1.55 'Inter', sans-serif; color: #57534e; margin: 0; }
-  .principles { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
-  .principles li { font: 400 13.5px/1.55 'Inter', sans-serif; color: #44403c; background: #f4f8f2; border-left: 3px solid #2f6b55; border-radius: 0 8px 8px 0; padding: 11px 14px; }
-  .principles li b { color: #1c1917; }
+  .td-card { position: relative; background: #fff; border: 1.5px solid #1c1917; border-radius: 12px; padding: 15px; box-shadow: 3px 3px 0 #1c1917; display: flex; flex-direction: column; }
+  .td-top { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+  .td-ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #f6f4ef; border: 1px solid #ece8e0; font-size: 17px; }
+  .td-what { font: 600 14px 'Inter', sans-serif; color: #78716c; margin: 0; text-decoration: line-through; text-decoration-color: #c2412d; text-decoration-thickness: 2px; }
+  .td-why { font: 400 12.5px/1.55 'Inter', sans-serif; color: #57534e; margin: 0 0 12px; }
+  .td-verdict { margin-top: auto; align-self: flex-start; font: 600 10px 'JetBrains Mono', monospace; letter-spacing: .5px; text-transform: uppercase; color: #c2412d; background: #fdf1ef; border: 1px solid #f3cfc7; padding: 4px 9px; border-radius: 99px; }
+  /* principles: big numbered */
+  .prin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 0; }
+  .prin { position: relative; background: #f4f8f2; border: 1.5px solid #dcebd7; border-radius: 12px; padding: 16px 15px 15px; overflow: hidden; }
+  .prin-n { font: 700 34px 'JetBrains Mono', monospace; color: #2f6b55; opacity: .22; line-height: 1; position: absolute; top: 8px; right: 12px; }
+  .prin-t { font: 600 14.5px 'Inter', sans-serif; color: #1c1917; margin: 0 0 5px; }
+  .prin-d { font: 400 12.5px/1.55 'Inter', sans-serif; color: #44624f; margin: 0; }
   .evo-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 0; }
   .evo-step { margin: 0; }
   .evo-ph { aspect-ratio: 4/3; display: grid; place-items: center; text-align: center; border: 1.5px dashed #a8a29e; border-radius: 10px; background: repeating-linear-gradient(45deg,#faf8f3,#faf8f3 10px,#f3efe7 10px,#f3efe7 20px); font: 500 11.5px 'JetBrains Mono', monospace; color: #78716c; padding: 10px; }
   .evo-step figcaption { margin-top: 8px; display: block; }
   .evo-step figcaption b { font: 600 12.5px 'Inter', sans-serif; color: #1c1917; display: block; }
   .evo-step figcaption span { font: 400 11.5px/1.5 'Inter', sans-serif; color: #78716c; display: block; margin-top: 2px; }
-  @media (max-width: 760px) { .teardown { grid-template-columns: 1fr; } .evo-strip { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .teardown { grid-template-columns: 1fr; } .evo-strip { grid-template-columns: 1fr; } .wh-grid { grid-template-columns: 1fr; } .prin-grid { grid-template-columns: 1fr; } }
   .content-wrap { margin-left: auto !important; margin-right: auto !important; }
 </style>
 </head>
@@ -831,10 +840,10 @@
       <div class="cw-out"><span class="cw-flag">Result</span><p>A report that sounds right but probably isn't accurate. Tasks get forgotten, times are guessed, and the screenshots only show part of the day.</p></div>
 
       <h3 class="cw-h">Why it's harder than "just write it down"</h3>
-      <div class="why-hard">
-        <p><b>Memory fades fast.</b> After a full day of designing, calls and little fixes, half the small decisions are already gone. A log written from memory is a guess dressed up as a record.</p>
-        <p><b>The habit dies quietly.</b> Manual logging survives right up until the first genuinely busy day. Then it's skipped "just this once", and it never really comes back.</p>
-        <p><b>The honest tools feel like surveillance.</b> The apps that actually <em>do</em> watch your screen were built for managers to check up on employees, not for the person doing the work to keep their own record.</p>
+      <div class="wh-grid">
+        <div class="wh-card"><span class="wh-ic">🧠</span><p class="wh-t">Memory fades</p><p class="wh-d">By 6pm, half the small decisions of the day are already gone.</p></div>
+        <div class="wh-card"><span class="wh-ic">📉</span><p class="wh-t">The habit dies</p><p class="wh-d">One busy day skips it — and it quietly never comes back.</p></div>
+        <div class="wh-card"><span class="wh-ic">👁️</span><p class="wh-t">Trackers feel creepy</p><p class="wh-d">The apps that watch your screen were built for your boss, not you.</p></div>
       </div>
     </section>
 
@@ -849,20 +858,24 @@
       <h3 class="cw-h">What we tried first — and why each one broke</h3>
       <div class="teardown">
         <div class="td-card">
-          <p class="td-what">Writing it down by hand</p>
-          <p class="td-why">Works for about two weeks. Then a busy day skips it, and a skipped day becomes a blank week. It leans on the one thing you have least of at 6pm: memory and willpower.</p>
+          <div class="td-top"><span class="td-ic">✍️</span><p class="td-what">Writing it by hand</p></div>
+          <p class="td-why">Lasts about two weeks. Then a busy day skips it and the week goes blank.</p>
+          <span class="td-verdict">needs willpower</span>
         </div>
         <div class="td-card">
-          <p class="td-what">Time-trackers (RescueTime, Timely)</p>
-          <p class="td-why">They tell you <em>how long</em> an app was open, not <em>what you actually did</em>. "4 hours in Figma" isn't a progress report — and the data lives on someone else's server.</p>
+          <div class="td-top"><span class="td-ic">⏱️</span><p class="td-what">Time-trackers</p></div>
+          <p class="td-why">They log <em>how long</em> an app was open, not <em>what you did</em> — and it's on their server.</p>
+          <span class="td-verdict">wrong data</span>
         </div>
         <div class="td-card">
-          <p class="td-what">Your calendar</p>
-          <p class="td-why">Only holds what you planned. The unscheduled 80% — the fixes, the detours, the call that ran long — never makes it in.</p>
+          <div class="td-top"><span class="td-ic">📅</span><p class="td-what">Your calendar</p></div>
+          <p class="td-why">Only holds what you planned. The unscheduled 80% never makes it in.</p>
+          <span class="td-verdict">misses 80%</span>
         </div>
         <div class="td-card">
-          <p class="td-what">Screenshots + Claude at end of day</p>
-          <p class="td-why">Our actual old workflow. It sounds accurate, but it guesses: tasks get missed, times are invented, and you end up doing the whole day twice.</p>
+          <div class="td-top"><span class="td-ic">🖼️</span><p class="td-what">Screenshots at EOD</p></div>
+          <p class="td-why">Our old workflow. Sounds right but guesses — and you do the day twice.</p>
+          <span class="td-verdict">guesses</span>
         </div>
       </div>
 
@@ -871,11 +884,11 @@
       </div>
 
       <h3 class="cw-h">Three rules we wouldn't break</h3>
-      <ul class="principles">
-        <li><b>Zero manual logging.</b> If it needs you to remember to use it, it has already failed. The record has to build itself.</li>
-        <li><b>Private by default.</b> Screens never leave your machine. Nothing uploaded, nothing kept as images — the notes are all that stay.</li>
-        <li><b>Works for the worker.</b> The record is yours to keep, correct and share on your terms. It's not a feed for someone above you.</li>
-      </ul>
+      <div class="prin-grid">
+        <div class="prin"><span class="prin-n">01</span><p class="prin-t">Zero manual logging</p><p class="prin-d">If you must remember to use it, it's already failed. The record builds itself.</p></div>
+        <div class="prin"><span class="prin-n">02</span><p class="prin-t">Private by default</p><p class="prin-d">Screens never leave your machine. Nothing uploaded, nothing kept as images.</p></div>
+        <div class="prin"><span class="prin-n">03</span><p class="prin-t">Works for the worker</p><p class="prin-d">The record is yours to keep, correct and share. Not a feed for your boss.</p></div>
+      </div>
 
       <h3 class="cw-h">How the flow evolved</h3>
       <div class="cs-body"><p>The early versions got the idea wrong before they got it right. <em>[Thishya — drop real early screens into the three slots below and replace the bracketed text.]</em></p></div>
