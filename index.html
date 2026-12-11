@@ -717,12 +717,12 @@
   @media (max-width: 760px) { .projects-grid.flow { height: 620px; } .projects-grid.flow .project-card { width: 300px; margin-left: -150px; } }
   /* ── Liquid (gooey) cursor trail in the hero ── */
   .goo-defs { position: absolute; width: 0; height: 0; }
-  .liquid { position: fixed; inset: 0; pointer-events: none; z-index: 1; filter: url(#gooFilter); mix-blend-mode: multiply; opacity: 0; transition: opacity .35s ease; }
+  .liquid { position: fixed; inset: 0; pointer-events: none; z-index: 9996; filter: url(#gooFilter); mix-blend-mode: multiply; opacity: 0; transition: opacity .35s ease; }
   .liquid.on { opacity: .9; }
   .liquid b { position: absolute; top: 0; left: 0; border-radius: 50%; background: #c8f000; transform: translate(-50%,-50%); }
   @media (max-width: 768px) { .liquid { display: none; } }
   /* ── Buddy eyes on the liquid blob ── */
-  .liquid-eyes { position: fixed; top: 0; left: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .3s ease; transform: translate(-100px,-100px); }
+  .liquid-eyes { position: fixed; top: 0; left: 0; z-index: 9997; pointer-events: none; opacity: 0; transition: opacity .3s ease; transform: translate(-100px,-100px); }
   .liquid-eyes.on { opacity: 1; }
   .liquid-eyes .le { position: absolute; top: 0; width: 11px; height: 11px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); display: grid; place-items: center; }
   .liquid-eyes .le:nth-child(1) { left: -9px; } .liquid-eyes .le:nth-child(2) { left: 9px; }
@@ -1227,14 +1227,14 @@
 </script>
 <script>
 (function(){
-  var layer=document.getElementById('liquid'), hero=document.getElementById('hero'); if(!layer||!hero) return;
+  var layer=document.getElementById('liquid'); if(!layer) return;
   var N=11, blobs=[], pts=[];
   for(var i=0;i<N;i++){ var b=document.createElement('b'); var sz=34-i*1.8; b.style.width=sz+'px'; b.style.height=sz+'px'; layer.appendChild(b); blobs.push(b); pts.push({x:-100,y:-100}); }
   var hx=-100, hy=-100, inside=false;
+  // buddy follows the cursor everywhere on the page, not just the hero
   window.addEventListener('mousemove', function(e){
-    var r=hero.getBoundingClientRect(), on = e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom;
-    if(on!==inside){ inside=on; layer.classList.toggle('on', on); document.body.classList.toggle('buddy-on', on); }
-    if(on){ hx=e.clientX; hy=e.clientY; }
+    if(!inside){ inside=true; layer.classList.add('on'); document.body.classList.add('buddy-on'); }
+    hx=e.clientX; hy=e.clientY;
   });
   var eyes=document.getElementById('liquidEyes'), pupils=eyes?eyes.querySelectorAll('i'):[], lastX=0, lastY=0;
   function syncEyes(){ if(eyes) eyes.classList.toggle('on', inside); }
