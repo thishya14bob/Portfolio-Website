@@ -1230,11 +1230,15 @@
   var layer=document.getElementById('liquid'); if(!layer) return;
   var N=11, blobs=[], pts=[];
   for(var i=0;i<N;i++){ var b=document.createElement('b'); var sz=34-i*1.8; b.style.width=sz+'px'; b.style.height=sz+'px'; layer.appendChild(b); blobs.push(b); pts.push({x:-100,y:-100}); }
-  var hx=-100, hy=-100, inside=false;
-  // buddy follows the cursor everywhere on the page, not just the hero
+  var hx=-100, hy=-100, inside=false, idleT=null;
+  function showBuddy(){ if(!inside){ inside=true; layer.classList.add('on'); document.body.classList.add('buddy-on'); } }
+  function hideBuddy(){ if(inside){ inside=false; layer.classList.remove('on'); document.body.classList.remove('buddy-on'); } }
+  // buddy lives across the whole home page; it fades out when the cursor stops
   window.addEventListener('mousemove', function(e){
-    if(!inside){ inside=true; layer.classList.add('on'); document.body.classList.add('buddy-on'); }
     hx=e.clientX; hy=e.clientY;
+    showBuddy();
+    clearTimeout(idleT);
+    idleT=setTimeout(hideBuddy, 450);   // fade out when the cursor stops moving
   });
   var eyes=document.getElementById('liquidEyes'), pupils=eyes?eyes.querySelectorAll('i'):[], lastX=0, lastY=0;
   function syncEyes(){ if(eyes) eyes.classList.toggle('on', inside); }
