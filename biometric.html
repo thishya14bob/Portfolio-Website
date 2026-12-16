@@ -40,8 +40,8 @@
     top: 0;
     height: 100vh;
     width: 280px; min-width: 280px;
-    background: #f0ffcc;
-    border-right: 1px solid rgba(0,0,0,.06);
+    background: transparent;
+    border-right: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -61,22 +61,19 @@
   .back-link svg { transition: transform .2s; }
   .back-link:hover svg { transform: translateX(-3px); }
 
-  .toc-label {
-    font-family: 'DM Sans', sans-serif; font-weight: 500;
-    font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase;
-    color: #78716c; padding-bottom: 6px; margin-bottom: 6px;
-  }
-  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .toc-label { font-family: 'Inter', sans-serif; font-size: 13px; color: #78716c; margin: 0 0 12px; }
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; }
   .toc-list a {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 14px; border-radius: 12px;
-    font-size: 12px; font-weight: 400; color: #1c1917;
-    text-decoration: none; transition: background .2s;
+    display: grid; grid-template-columns: 28px 1fr;
+    padding: 6px 0;
+    font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.4; font-weight: 400; color: #78716c;
+    text-decoration: none; transition: color .15s;
   }
-  .toc-list a .toc-arrow { font-size: 12px; color: #a8a29e; font-family: 'JetBrains Mono', monospace; }
-  .toc-list a:not(.active):hover { background: rgba(0,0,0,.06); }
-  .toc-list a.active { background: #1c1917; color: #fff; }
-  .toc-list a.active .toc-arrow { color: #fff; }
+  .toc-list a .toc-n { font-size: 12px; padding-top: 1px; color: #78716c; }
+  .toc-list a .toc-arrow { display: none; }
+  .toc-list a:hover { color: #1c1917; }
+  .toc-list a.active { color: #1c1917; font-weight: 500; background: none; }
+  .toc-list a.active .toc-n { color: #e8590c; font-weight: 600; }
 
   .sidebar-bottom {
     border-top: 1px solid rgba(0,0,0,.1);
@@ -704,6 +701,7 @@
   .wf-try { font-family: 'Inter', sans-serif; font-size: 12px; color: #a8a29e; align-self: center; margin-right: 2px; }
   .wf-ctrl .k-btns button.main { background: #fff !important; color: #1c1917 !important; }
   .content-wrap { margin-left: auto !important; margin-right: auto !important; }
+  @media (min-width: 769px) { #main { padding-left: 40px !important; padding-right: 40px !important; } .content-wrap { max-width: 1160px !important; } }
 </style>
 </head>
 <body>
@@ -719,15 +717,15 @@
       </svg>
       Home
     </a>
-    <p class="toc-label">Table of Contents</p>
+    <p class="toc-label">On this page</p>
     <ul class="toc-list">
-      <li><a href="#origin" class="active">01. Where it started <span class="toc-arrow">→</span></a></li>
-      <li><a href="#research" class="">02. Research <span class="toc-arrow">→</span></a></li>
-      <li><a href="#mapping">03. Mapping the pain <span class="toc-arrow">→</span></a></li>
-      <li><a href="#journey">04. The journey <span class="toc-arrow">→</span></a></li>
-      <li><a href="#solution">05. The solution <span class="toc-arrow">→</span></a></li>
-      <li><a href="#feedback">06. Feedback <span class="toc-arrow">→</span></a></li>
-      <li><a href="#next">07. What's next <span class="toc-arrow">→</span></a></li>
+      <li><a href="#origin" class="active"><span class="toc-n">01</span>Where it started</a></li>
+      <li><a href="#research" class=""><span class="toc-n">02</span>Research</a></li>
+      <li><a href="#mapping"><span class="toc-n">03</span>Mapping the pain</a></li>
+      <li><a href="#journey"><span class="toc-n">04</span>The journey</a></li>
+      <li><a href="#solution"><span class="toc-n">05</span>The solution</a></li>
+      <li><a href="#feedback"><span class="toc-n">06</span>Feedback</a></li>
+      <li><a href="#next"><span class="toc-n">07</span>What's next</a></li>
     </ul>
   </div>
   <div class="sidebar-bottom">
