@@ -28,18 +28,18 @@ p{margin:0}
 figure{margin:0}
 :focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:2px}
 .page{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
-.top{display:flex;justify-content:space-between;align-items:center;padding:28px 0;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:15px}
 .top a{text-decoration:none;color:var(--mute)}
 .top a:hover{color:var(--ink)}
 
 /* intro */
-.intro{padding:clamp(48px,8vw,104px) 0 40px}
+.intro{padding:40px 0 24px}
 .sub{font-size:14px;line-height:1.75;color:var(--mute);max-width:34ch;margin-top:20px}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:56px 0 0;padding-top:24px;border-top:1px solid var(--line);font-size:15px}
 .meta dt{color:var(--mute);font-size:13px;margin-bottom:4px}
 .meta dd{margin:0}
 .todo{border-bottom:1px dashed var(--or);color:var(--mute)}
-.cover{background:var(--soft);border-radius:20px;display:grid;place-items:center;padding:clamp(32px,6vw,72px) 20px}
+.cover{background:var(--soft);border-radius:20px;display:grid;place-items:center;padding:clamp(20px,3vw,36px);margin:4px 0 0}
 .cover img{width:100%;max-width:1040px;border-radius:12px;display:block}
 .cover .cap{text-align:center}
 
@@ -275,6 +275,8 @@ td:first-child{color:var(--mute)}
 
 <header class="top"><a href="index.html#projects">← All work</a><a href="https://tanzolo96.github.io/Studio-3/">Live app ↗</a></header>
 
+<figure class="cover"><img src="assets/qc/scr-d-overview.webp" alt="QC Alert dashboard for the QC manager: time to I'm fixing, alerts per frame and the open alert on frame 12"><figcaption class="cap">QC manager's dashboard</figcaption></figure>
+
 <section class="intro">
   <h1>QC Alert</h1>
   <p class="sub">A phone app and a dashboard that give every failed yarn test one owner, a timer and a record.</p>
@@ -285,8 +287,6 @@ td:first-child{color:var(--mute)}
     <div><dt>Built with</dt><dd>Figma, React and TypeScript</dd></div>
   </dl>
 </section>
-
-<figure class="cover"><img src="assets/qc/scr-d-overview.webp" alt="QC Alert dashboard for the QC manager: time to I'm fixing, alerts per frame and the open alert on frame 12"><figcaption class="cap">QC manager's dashboard</figcaption></figure>
 
 <div class="layout">
   <nav class="nav" aria-label="Sections">
