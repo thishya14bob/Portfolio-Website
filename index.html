@@ -665,19 +665,18 @@
 
   /* ── Live Work ── */
   #livework { max-width: 1200px; margin: 0 auto; padding: 20px 48px 40px; }
-  .lw-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 28px; }
-  @media (max-width: 1280px) { .lw-grid { grid-template-columns: repeat(2, 1fr); } }
+  .lw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 32px; margin-top: 28px; align-items: start; }
   .lw-card { display: block; text-decoration: none; color: inherit; }
-  .lw-shot { aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; background: #efebe4; border: 0; display: grid; place-items: center; transition: transform .3s ease, box-shadow .3s ease; }
+  .lw-shot { aspect-ratio: 16/10; border-radius: 12px; overflow: hidden; background: #efebe4; border: 0; display: grid; place-items: center; transition: transform .3s ease, box-shadow .3s ease; }
   .lw-card:hover .lw-shot { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(0,0,0,.12); }
   .lw-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .lw-ph { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #a8a29e; }
-  .lw-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 16px 0 6px; }
-  .lw-title { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 22px; letter-spacing: -.4px; color: #1c1917; }
-  .lw-live { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #57534e; white-space: nowrap; }
+  .lw-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 4px; }
+  .lw-title { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 20px; letter-spacing: -.3px; color: #1c1917; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lw-live { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; color: #57534e; white-space: nowrap; padding: 3px 10px; border-radius: 999px; background: #efebe4; }
   .lw-live span { display: inline-block; transition: transform .25s ease; }
   .lw-card:hover .lw-live { color: #1c1917; } .lw-card:hover .lw-live span { transform: translate(2px,-2px); }
-  .lw-cat { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: #a8a29e; margin-bottom: 8px; }
+  .lw-cat { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: #a8a29e; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lw-desc { font-family: 'Inter', sans-serif; font-size: 15px; color: #57534e; line-height: 1.5; }
   @media (max-width: 900px) { #livework { padding: 16px 20px 30px; } .lw-grid { grid-template-columns: 1fr; gap: 28px; } }
   /* ── Live Work branded mock previews ── */
