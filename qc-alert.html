@@ -268,6 +268,20 @@ td:first-child{color:var(--mute)}
   table{font-size:14px}
   td,th{padding-right:10px}
 }
+/* left sidebar nav, same as Prruf */
+.nav .back,.nav .sb-foot{display:none}
+.nav .back::before{content:none}
+@media(min-width:961px){
+  .page{max-width:none;margin:0 0 0 280px;padding:0 64px 0 24px}
+  .page>*{max-width:920px}
+  .top a:first-child{visibility:hidden}
+  .layout{display:block;margin-top:0}
+  .nav{position:fixed;left:0;top:0;width:280px;height:100vh;box-sizing:border-box;padding:32px;display:flex;flex-direction:column;background:var(--bg);z-index:10;overflow-y:auto}
+  .nav .back{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);text-decoration:none;margin-bottom:32px;transition:color .2s}
+  .nav .back:hover{color:var(--ink)}
+  .nav .sb-foot{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--body)}
+  .nav .sb-foot span+span{font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:var(--mute)}
+}
 </style>
 </head>
 <body>
@@ -290,6 +304,7 @@ td:first-child{color:var(--mute)}
 
 <div class="layout">
   <nav class="nav" aria-label="Sections">
+    <a class="back" href="index.html#projects"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M9 11L5 7l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</a>
     <p>On this page</p>
     <ol id="nav">
       <li><a href="#overview">In short</a></li>
@@ -306,6 +321,7 @@ td:first-child{color:var(--mute)}
       <li><a href="#impact">The result</a></li>
       <li><a href="#lessons">What’s next</a></li>
     </ol>
+    <div class="sb-foot"><span id="sbClock"></span><span>Hyderabad, IN</span></div>
   </nav>
 
   <main class="content">
@@ -548,6 +564,9 @@ td:first-child{color:var(--mute)}
   }
   window.addEventListener('scroll',spy,{passive:true});spy();
 })();
+</script>
+<script>
+(function(){var el=document.getElementById('sbClock');if(!el)return;function t(){el.textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).toUpperCase()}t();setInterval(t,30000)})();
 </script>
 </body>
 </html>
