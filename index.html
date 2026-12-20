@@ -667,20 +667,29 @@
   .hero-title { position: relative; }
   .ht-text { position: relative; }
   .ht-ch { position: relative; display: inline-block; }
-  .ht-ch::after {
-    content: ''; position: absolute; left: -.04em; right: -.04em; top: .02em; bottom: .06em;
+  /* brick body (covers the letter) */
+  .ht-cap {
+    position: absolute; left: -.05em; right: -.05em; top: .04em; bottom: .05em;
     background-color: var(--c, #ff8fc7);
-    background-image: radial-gradient(circle at 6px 6px, rgba(255,255,255,.6) 0 2.4px, rgba(0,0,0,.14) 2.4px 3.1px, transparent 3.1px);
-    background-size: 12px 100%; background-repeat: repeat-x; background-position: top left;
     border-radius: 3px 3px 4px 4px;
-    box-shadow: inset 0 3px 0 -1px rgba(255,255,255,.45), inset 0 -4px 0 -1px rgba(0,0,0,.24), inset 2px 0 0 -1px rgba(255,255,255,.22), inset -2px 0 0 -1px rgba(0,0,0,.14);
+    box-shadow: inset 0 -4px 0 -1px rgba(0,0,0,.2), inset 0 2px 1px rgba(255,255,255,.22), inset 3px 0 3px -2px rgba(255,255,255,.3), inset -3px 0 3px -2px rgba(0,0,0,.16);
     transform: scaleY(0); transform-origin: 50% 100%; opacity: 0; pointer-events: none;
   }
-  .hero-title.flash .ht-ch::after { animation: htBlock .8s cubic-bezier(.4,0,.2,1) both; animation-delay: calc(var(--i) * .05s); }
+  /* raised studs sticking up above the brick top */
+  .ht-cap::before {
+    content: ''; position: absolute; left: 5%; right: 5%; top: -6px; height: 8px;
+    background-image:
+      radial-gradient(circle at 6px 2.6px, rgba(255,255,255,.55) 0 1.6px, transparent 2.1px),
+      radial-gradient(circle at 6px 4px, var(--c, #ff8fc7) 0 3px, rgba(0,0,0,.18) 3px 3.5px, transparent 3.6px);
+    background-size: 12px 8px, 12px 8px;
+    background-repeat: repeat-x, repeat-x;
+    background-position: left top, left top;
+  }
+  .hero-title.flash .ht-cap { animation: htBlock .8s cubic-bezier(.4,0,.2,1) both; animation-delay: calc(var(--i) * .05s); }
   @keyframes htBlock { 0% { transform: scaleY(0); opacity: 0; } 20% { transform: scaleY(1); opacity: 1; } 58% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(0); opacity: 0; } }
   .ht-particles { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 2; }
   .ht-dot { position: absolute; width: 11px; height: 11px; border-radius: 2px; will-change: transform, opacity; }
-  @media (prefers-reduced-motion: reduce) { .hero-title.flash .ht-ch::after { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .hero-title.flash .ht-cap { animation: none; } }
 
   /* ── Live Work ── */
   #livework { max-width: 1200px; margin: 0 auto; padding: 20px 48px 40px; }
@@ -1182,7 +1191,7 @@
     if(ch===' '){ out+='<span class="ht-sp">&nbsp;</span>'; }
     else {
       var safe = ch==='<'?'&lt;':ch==='>'?'&gt;':ch==='&'?'&amp;':ch;
-      out+='<span class="ht-ch" style="--i:'+idx+';--c:'+COLORS[idx%COLORS.length]+'">'+safe+'</span>';
+      out+='<span class="ht-ch" style="--i:'+idx+';--c:'+COLORS[idx%COLORS.length]+'">'+safe+'<span class="ht-cap" aria-hidden="true"></span></span>';
       idx++;
     }
   }
