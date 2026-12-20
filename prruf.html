@@ -6,7 +6,7 @@
 <title>Prruf | Thishya Mannur</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -450,7 +450,7 @@
   .pr-spot.show { opacity: 1; }
   .pr-coach { position: absolute; z-index: 4; width: 280px; background: #fff; border-radius: 14px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.55); padding: 16px 16px 14px; transition: top .42s cubic-bezier(.4,0,.2,1), left .42s cubic-bezier(.4,0,.2,1); }
   .pr-coach .st { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #8a90a0; letter-spacing: .1em; }
-  .pr-coach h3 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: #1a1d24; margin: 2px 0 6px; }
+  .pr-coach h3 { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 600; color: #1a1d24; margin: 2px 0 6px; }
   .pr-coach p { font-size: 13px; line-height: 1.55; color: #5b6474; margin-bottom: 14px; }
   .pr-ctrl { display: flex; align-items: center; gap: 8px; }
   .pr-dots { display: flex; gap: 5px; flex: 1; }
@@ -465,7 +465,7 @@
   .pr-done { position: absolute; inset: 0; z-index: 6; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(8,8,12,.45); backdrop-filter: blur(3px); }
   .pr-done.show { display: flex; animation: prPop .4s ease both; }
   .pr-done .card { background: #fff; border-radius: 16px; padding: 26px 24px; max-width: 340px; text-align: center; }
-  .pr-done h3 { font-family: 'Space Grotesk', sans-serif; font-size: 19px; color: #1a1d24; margin-bottom: 8px; }
+  .pr-done h3 { font-family: 'DM Sans', sans-serif; font-size: 19px; color: #1a1d24; margin-bottom: 8px; }
   .pr-done p { font-size: 13.5px; line-height: 1.55; color: #5b6474; margin-bottom: 18px; }
   .pr-hint { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: #a8a29e; margin-top: 10px; text-align: center; }
   @media (max-width: 900px) {
@@ -585,7 +585,7 @@
   .lg-head { font: 600 10px 'JetBrains Mono', monospace; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 8px; }
   .lg-head span { color: #a8a29e; font-weight: 400; }
   .lg-page ul { list-style: none; }
-  .lg-row { display: flex; gap: 10px; height: 26px; align-items: center; font-family: 'Caveat', cursive; font-size: 17px; line-height: 1; white-space: nowrap; overflow: hidden; min-width: 0; }
+  .lg-row { display: flex; gap: 10px; height: 26px; align-items: center; font-family: 'Newsreader', serif; font-size: 17px; line-height: 1; white-space: nowrap; overflow: hidden; min-width: 0; }
   .lg-d { flex: none; width: 46px; font: 500 9px 'JetBrains Mono', monospace; color: #a8a29e; letter-spacing: .4px; }
   .lg-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #2b2622; }
   .lg-row:nth-child(n+5) .lg-t { opacity: .75; } .lg-row:nth-child(n+7) .lg-t { opacity: .55; }
@@ -593,7 +593,7 @@
   .lg-stamp { position: absolute; right: 14px; bottom: 26px; font: 600 10px 'JetBrains Mono', monospace; letter-spacing: 1.4px; text-transform: uppercase; color: #c2412d; border: 1.5px solid #c2412d; padding: 4px 8px; border-radius: 4px; transform: rotate(-8deg); background: rgba(255,253,247,.85); }
   .lg-arrow { display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .lg-arrow svg { width: 56px; height: 22px; }
-  .lg-arrow span { font-family: 'Caveat', cursive; font-size: 18px; color: #2f6b55; white-space: nowrap; }
+  .lg-arrow span { font-family: 'Newsreader', serif; font-size: 18px; color: #2f6b55; white-space: nowrap; }
   .lg-app { border: 1.5px solid #1c1917; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 4px 4px 0 #2f6b55; }
   .lg-app-in { padding: 12px 14px; }
   .lg-app-h { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; margin-bottom: 10px; }
