@@ -670,24 +670,9 @@
   .ht-bricks { position: absolute; left: -.04em; right: -.04em; top: .06em; bottom: .05em; display: flex; gap: 4px; pointer-events: none; z-index: 1; }
   .ht-brick {
     position: relative; flex: 1 1 0;
-    background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,0) 22%, rgba(0,0,0,0) 72%, rgba(0,0,0,.14));
     background-color: var(--c, #ff8fc7);
-    border-radius: 3px;
-    box-shadow: inset 0 -4px 7px -3px rgba(0,0,0,.28), inset 0 2px 2px -1px rgba(255,255,255,.3);
+    border-radius: 4px;
     transform: scaleY(0); transform-origin: 50% 100%; opacity: 0;
-  }
-  /* 4 glossy cylinder studs sitting on top of the brick */
-  .ht-studs { position: absolute; left: 8%; right: 8%; top: -10px; height: 12px; display: flex; justify-content: space-between; align-items: flex-end; }
-  .ht-studs i {
-    flex: 0 0 20%; height: 12px; position: relative;
-    background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(0,0,0,.12) 85%);
-    background-color: var(--c, #ff8fc7);
-    border-radius: 50% 50% 46% 46% / 72% 72% 28% 28%;
-    box-shadow: inset 0 -1.5px 2px rgba(0,0,0,.2), inset 0 1px 1px rgba(255,255,255,.4);
-  }
-  .ht-studs i::after {
-    content: ''; position: absolute; top: 1.5px; left: 24%; width: 36%; height: 42%;
-    background: rgba(255,255,255,.8); border-radius: 50%; filter: blur(.4px);
   }
   .hero-title.flash .ht-brick { animation: htBlock .85s cubic-bezier(.4,0,.2,1) both; animation-delay: calc(var(--i) * .08s); }
   @keyframes htBlock { 0% { transform: scaleY(0); opacity: 0; } 18% { transform: scaleY(1); opacity: 1; } 62% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(0); opacity: 0; } }
@@ -1190,7 +1175,7 @@
   if(!title||!txt) return;
   var COLORS=['#ff8fc7','#7bc96f','#ffe14d','#5aa9ff','#ff9e2c'];
   var NB=5; // a few wide bricks across the title
-  if(br){ var bout=''; for(var n=0;n<NB;n++){ bout+='<span class="ht-brick" style="--i:'+n+';--c:'+COLORS[n%COLORS.length]+'"><span class="ht-studs"><i></i><i></i><i></i><i></i></span></span>'; } br.innerHTML=bout; }
+  if(br){ var bout=''; for(var n=0;n<NB;n++){ bout+='<span class="ht-brick" style="--i:'+n+';--c:'+COLORS[n%COLORS.length]+'"></span>'; } br.innerHTML=bout; }
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function spawnDot(px,py,color,round){
     var d=document.createElement('span');
