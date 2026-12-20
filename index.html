@@ -663,6 +663,17 @@
 
   .wig { position: relative; }
 
+  /* ── Hero title: colored-block reveal + particle burst on hover ── */
+  .hero-title { position: relative; }
+  .ht-text { position: relative; }
+  .ht-ch { position: relative; display: inline-block; }
+  .ht-ch::after { content: ''; position: absolute; left: -.03em; right: -.03em; top: .1em; bottom: .08em; background: var(--c, #ff8fc7); border-radius: 4px; transform: scaleY(0); transform-origin: 50% 100%; opacity: 0; pointer-events: none; }
+  .hero-title.flash .ht-ch::after { animation: htBlock .8s cubic-bezier(.4,0,.2,1) both; animation-delay: calc(var(--i) * .05s); }
+  @keyframes htBlock { 0% { transform: scaleY(0); opacity: 0; } 20% { transform: scaleY(1); opacity: 1; } 58% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(0); opacity: 0; } }
+  .ht-particles { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 2; }
+  .ht-dot { position: absolute; width: 11px; height: 11px; border-radius: 2px; will-change: transform, opacity; }
+  @media (prefers-reduced-motion: reduce) { .hero-title.flash .ht-ch::after { animation: none; } }
+
   /* ── Live Work ── */
   #livework { max-width: 1200px; margin: 0 auto; padding: 20px 48px 40px; }
   .lw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 32px; margin-top: 28px; align-items: start; }
@@ -816,7 +827,7 @@
 
 
     <!-- content -->
-    <h1 class="hero-title">Hi, I'm <span class="wig" aria-label="Thishya"><span style="--i:0">T</span><span style="--i:1">h</span><span style="--i:2">i</span><span style="--i:3">s</span><span style="--i:4">h</span><span style="--i:5">y</span><span style="--i:6">a</span></span></h1>
+    <h1 class="hero-title" id="heroTitle" aria-label="Hi, I'm Thishya"><span class="ht-text" id="htText">Hi, I'm Thishya</span><span class="ht-particles" id="htParticles" aria-hidden="true"></span></h1>
     <p class="hero-mission">
       "Right now I'm building <a href="https://prruf.com/" target="_blank" rel="noopener" class="accent accent-link">Prruf</a> and co-founding <a href="https://wasabie.in/" target="_blank" rel="noopener" class="accent accent-link">Wasabie Studios</a>."
     </p>
@@ -1150,6 +1161,58 @@
   });
 
 
+</script>
+<script>
+/* Hero title: colored-block reveal + particle burst on hover */
+(function(){
+  var title=document.getElementById('heroTitle'), txt=document.getElementById('htText'), pl=document.getElementById('htParticles');
+  if(!title||!txt) return;
+  var COLORS=['#ff8fc7','#7bc96f','#ffe14d','#5aa9ff','#ff9e2c'];
+  var s=txt.textContent, out='', idx=0;
+  for(var i=0;i<s.length;i++){
+    var ch=s[i];
+    if(ch===' '){ out+='<span class="ht-sp">&nbsp;</span>'; }
+    else {
+      var safe = ch==='<'?'&lt;':ch==='>'?'&gt;':ch==='&'?'&amp;':ch;
+      out+='<span class="ht-ch" style="--i:'+idx+';--c:'+COLORS[idx%COLORS.length]+'">'+safe+'</span>';
+      idx++;
+    }
+  }
+  txt.innerHTML=out;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function spawnDot(px,py,color,round){
+    var d=document.createElement('span');
+    d.className='ht-dot';
+    d.style.background=color;
+    if(round) d.style.borderRadius='50%';
+    d.style.left=px+'px'; d.style.top=py+'px';
+    pl.appendChild(d);
+    var ang=-Math.PI/2 + (Math.random()-0.5)*Math.PI*1.2;
+    var dist=46+Math.random()*95;
+    var dx=Math.cos(ang)*dist, dy=Math.sin(ang)*dist;
+    var sc=0.5+Math.random()*0.8, rot=(Math.random()-0.5)*180;
+    var a=d.animate([
+      {transform:'translate(0,0) scale('+sc+') rotate(0deg)', opacity:1},
+      {transform:'translate('+dx+'px,'+(dy+46)+'px) scale(0) rotate('+rot+'deg)', opacity:0}
+    ], {duration:620+Math.random()*420, easing:'cubic-bezier(.2,.6,.3,1)'});
+    a.onfinish=function(){ d.remove(); };
+  }
+  function burst(){
+    if(reduce||!pl) return;
+    var r=txt.getBoundingClientRect(), tr=title.getBoundingClientRect();
+    for(var k=0;k<34;k++){
+      var px=(r.left-tr.left)+Math.random()*r.width;
+      var py=(r.top-tr.top)+Math.random()*r.height;
+      spawnDot(px,py,COLORS[k%COLORS.length], k%2===0);
+    }
+  }
+  var cd=false;
+  title.addEventListener('mouseenter', function(){
+    if(cd) return; cd=true; setTimeout(function(){ cd=false; }, 300);
+    title.classList.remove('flash'); void title.offsetWidth; title.classList.add('flash');
+    burst();
+  });
+})();
 </script>
 <script src="assets/mobile-nav.js"></script>
 <script>
