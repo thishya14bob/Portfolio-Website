@@ -666,19 +666,18 @@
   /* ── Hero title: colored-block reveal + particle burst on hover ── */
   .hero-title { position: relative; }
   .ht-text { position: relative; }
-  /* a few WIDE Lego bricks laid across the whole title */
-  .ht-bricks { position: absolute; left: -.04em; right: -.04em; top: .06em; bottom: .05em; display: flex; gap: 4px; pointer-events: none; z-index: 1; }
-  .ht-brick {
-    position: relative; flex: 1 1 0;
-    background-color: var(--c, #ff8fc7);
-    border-radius: 4px;
-    transform: scaleY(0); transform-origin: 50% 100%; opacity: 0;
+  /* per-letter colored block that wipes in left-to-right, like the reference video */
+  .ht-ch { position: relative; display: inline-block; }
+  .ht-ch::after {
+    content: ''; position: absolute; left: -.04em; right: -.04em; top: .06em; bottom: .05em;
+    background: var(--c, #ff8fc7); border-radius: 4px;
+    transform: scaleX(0); transform-origin: left center; opacity: 0; pointer-events: none;
   }
-  .hero-title.flash .ht-brick { animation: htBlock .85s cubic-bezier(.4,0,.2,1) both; animation-delay: calc(var(--i) * .08s); }
-  @keyframes htBlock { 0% { transform: scaleY(0); opacity: 0; } 18% { transform: scaleY(1); opacity: 1; } 62% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(0); opacity: 0; } }
+  .hero-title.flash .ht-ch::after { animation: htBlock .8s cubic-bezier(.4,0,.2,1) both; animation-delay: calc(var(--i) * .045s); }
+  @keyframes htBlock { 0% { transform: scaleX(0); opacity: 1; } 22% { transform: scaleX(1); opacity: 1; } 58% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
   .ht-particles { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 2; }
   .ht-dot { position: absolute; width: 11px; height: 11px; border-radius: 2px; will-change: transform, opacity; }
-  @media (prefers-reduced-motion: reduce) { .hero-title.flash .ht-brick { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .hero-title.flash .ht-ch::after { animation: none; } }
 
   /* ── Live Work ── */
   #livework { max-width: 1200px; margin: 0 auto; padding: 20px 48px 40px; }
@@ -833,7 +832,7 @@
 
 
     <!-- content -->
-    <h1 class="hero-title" id="heroTitle" aria-label="Hi, I'm Thishya"><span class="ht-text" id="htText">Hi, I'm Thishya</span><span class="ht-bricks" id="htBricks" aria-hidden="true"></span><span class="ht-particles" id="htParticles" aria-hidden="true"></span></h1>
+    <h1 class="hero-title" id="heroTitle" aria-label="Hi, I'm Thishya"><span class="ht-text" id="htText">Hi, I'm Thishya</span><span class="ht-particles" id="htParticles" aria-hidden="true"></span></h1>
     <p class="hero-mission">
       "Right now I'm building <a href="https://prruf.com/" target="_blank" rel="noopener" class="accent accent-link">Prruf</a> and co-founding <a href="https://wasabie.in/" target="_blank" rel="noopener" class="accent accent-link">Wasabie Studios</a>."
     </p>
@@ -906,11 +905,6 @@
           </div>
           <p class="card-desc">A private note-taker for Mac and Windows that watches your work, writes it down for you, and turns your day into a report.</p>
         </div>
-        <div class="metrics-bar">
-          <div class="metric"><div class="metric-value">5+</div><div class="metric-label">Studios Testing</div></div>
-          <div class="metric"><div class="metric-value">~2.5 min</div><div class="metric-label">Per Capture</div></div>
-          <div class="metric"><div class="metric-value">1-click</div><div class="metric-label">Reports</div></div>
-        </div>
       </a>
 
       <!-- Card: QC Alert -->
@@ -925,11 +919,6 @@
           </div>
           <p class="card-desc">A phone app and dashboard for a yarn mill, so a failed test reaches the right person, gets one owner, and is proven fixed.</p>
         </div>
-        <div class="metrics-bar">
-          <div class="metric"><div class="metric-value">4</div><div class="metric-label">Roles</div></div>
-          <div class="metric"><div class="metric-value">3 taps</div><div class="metric-label">To Report</div></div>
-          <div class="metric"><div class="metric-value">1</div><div class="metric-label">Owner Per Fault</div></div>
-        </div>
       </a>
 
       <!-- Card: Biometric -->
@@ -943,11 +932,6 @@
             <span class="card-tag">UX Research</span>
           </div>
           <p class="card-desc">How clearer feedback and guided interactions can help pensioners verify their fingerprint without depending on an operator.</p>
-        </div>
-        <div class="metrics-bar">
-          <div class="metric"><div class="metric-value">10–15%</div><div class="metric-label">Scans Fail</div></div>
-          <div class="metric"><div class="metric-value">2</div><div class="metric-label">User Groups</div></div>
-          <div class="metric"><div class="metric-value">Kiosk</div><div class="metric-label">Self-Service</div></div>
         </div>
       </a>
 
@@ -1171,11 +1155,20 @@
 <script>
 /* Hero title: colored-block reveal + particle burst on hover */
 (function(){
-  var title=document.getElementById('heroTitle'), txt=document.getElementById('htText'), pl=document.getElementById('htParticles'), br=document.getElementById('htBricks');
+  var title=document.getElementById('heroTitle'), txt=document.getElementById('htText'), pl=document.getElementById('htParticles');
   if(!title||!txt) return;
   var COLORS=['#ff8fc7','#7bc96f','#ffe14d','#5aa9ff','#ff9e2c'];
-  var NB=5; // a few wide bricks across the title
-  if(br){ var bout=''; for(var n=0;n<NB;n++){ bout+='<span class="ht-brick" style="--i:'+n+';--c:'+COLORS[n%COLORS.length]+'"></span>'; } br.innerHTML=bout; }
+  var s=txt.textContent, out='', idx=0;
+  for(var i=0;i<s.length;i++){
+    var ch=s[i];
+    if(ch===' '){ out+='<span class="ht-sp">&nbsp;</span>'; }
+    else {
+      var safe = ch==='<'?'&lt;':ch==='>'?'&gt;':ch==='&'?'&amp;':ch;
+      out+='<span class="ht-ch" style="--i:'+idx+';--c:'+COLORS[idx%COLORS.length]+'">'+safe+'</span>';
+      idx++;
+    }
+  }
+  txt.innerHTML=out;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function spawnDot(px,py,color,round){
     var d=document.createElement('span');
