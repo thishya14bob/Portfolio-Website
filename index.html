@@ -673,18 +673,9 @@
 
   .wig { position: relative; }
 
-  /* ── Hero title: scatter-like-dust-then-reassemble on hover ── */
-  .hero-title .ht-ch { display: inline-block; will-change: transform, opacity, filter; }
-  .hero-title.scatter .ht-ch {
-    animation: htScatter .95s cubic-bezier(.33,0,.2,1) both;
-    animation-delay: calc(var(--i) * .03s);
-  }
-  @keyframes htScatter {
-    0%   { transform: translate(0,0) rotate(0) scale(1); opacity: 1; filter: blur(0); }
-    42%  { transform: translate(var(--dx,0), var(--dy,0)) rotate(var(--rot,0)) scale(var(--ds,1)); opacity: .1; filter: blur(2.5px); }
-    100% { transform: translate(0,0) rotate(0) scale(1); opacity: 1; filter: blur(0); }
-  }
-  @media (prefers-reduced-motion: reduce) { .hero-title.scatter .ht-ch { animation: none; } }
+  /* ── Hero title: particle dust scatter + reassemble on hover ── */
+  .hero-title { position: relative; }
+  .ht-canvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
 
   /* ── Live Work ── */
   #livework { max-width: 1200px; margin: 0 auto; padding: 20px 48px 40px; }
@@ -840,7 +831,7 @@
 
     <!-- content -->
     <p class="hero-eyebrow">Product Designer</p>
-    <h1 class="hero-title" id="heroTitle" aria-label="Hi, I'm Thishya"><span class="ht-text" id="htText">Hi, I'm Thishya</span></h1>
+    <h1 class="hero-title" id="heroTitle" aria-label="Hi, I'm Thishya"><span class="ht-text" id="htText">Hi, I'm Thishya</span><canvas class="ht-canvas" id="htCanvas" aria-hidden="true"></canvas></h1>
     <p class="hero-mission">
       "Right now I'm building <a href="https://prruf.com/" target="_blank" rel="noopener" class="accent accent-link">Prruf</a> and co-founding <a href="https://wasabie.in/" target="_blank" rel="noopener" class="accent accent-link">Wasabie Studios</a>."
     </p>
@@ -1161,38 +1152,79 @@
 
 </script>
 <script>
-/* Hero title: scatter like dust, then reassemble, on hover */
+/* Hero title: break into particles that scatter like dust, then reassemble */
 (function(){
-  var title=document.getElementById('heroTitle'), txt=document.getElementById('htText');
-  if(!title||!txt) return;
-  var s=txt.textContent, out='', idx=0;
-  for(var i=0;i<s.length;i++){
-    var ch=s[i];
-    if(ch===' '){ out+='<span class="ht-sp">&nbsp;</span>'; }
+  var h1=document.getElementById('heroTitle'), txt=document.getElementById('htText'), cv=document.getElementById('htCanvas');
+  if(!h1||!txt||!cv) return;
+  var ctx=cv.getContext('2d');
+  var dpr=Math.min(window.devicePixelRatio||1, 2);
+  var particles=[], color='#1c1917', running=false, raf=null;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function build(){
+    var cs=getComputedStyle(txt);
+    var fs=parseFloat(cs.fontSize);
+    var font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;
+    color=cs.color;
+    var text=txt.textContent;
+    var off=document.createElement('canvas'), octx=off.getContext('2d');
+    octx.font=font; if('letterSpacing' in octx){ octx.letterSpacing=cs.letterSpacing; }
+    var tw=Math.ceil(octx.measureText(text).width)+10, th=Math.ceil(fs*1.25);
+    off.width=Math.round(tw*dpr); off.height=Math.round(th*dpr);
+    octx.scale(dpr,dpr); octx.font=font; if('letterSpacing' in octx){ octx.letterSpacing=cs.letterSpacing; }
+    octx.textBaseline='middle'; octx.fillStyle='#000'; octx.fillText(text, 5, th/2);
+    var data=octx.getImageData(0,0,off.width,off.height).data;
+
+    cv.width=Math.round(tw*dpr); cv.height=Math.round(th*dpr);
+    cv.style.width=tw+'px'; cv.style.height=th+'px';
+    ctx.setTransform(1,0,0,1,0,0); ctx.scale(dpr,dpr);
+
+    txt.style.visibility='hidden'; // the title now lives as particles
+    particles=[];
+    var step=1.5;
+    for(var y=0;y<th;y+=step){
+      for(var x=0;x<tw;x+=step){
+        var px=Math.min(off.width-1, Math.round(x*dpr)), py=Math.min(off.height-1, Math.round(y*dpr));
+        if(data[(py*off.width+px)*4+3]>130){ particles.push({hx:x,hy:y,x:x,y:y,vx:0,vy:0}); }
+      }
+    }
+    drawRest();
+  }
+  function drawRest(){
+    ctx.clearRect(0,0,cv.width,cv.height); ctx.fillStyle=color;
+    for(var i=0;i<particles.length;i++){ var p=particles[i]; ctx.fillRect(p.hx,p.hy,2,2); }
+  }
+  function frame(){
+    ctx.clearRect(0,0,cv.width,cv.height); ctx.fillStyle=color;
+    var moving=false;
+    for(var i=0;i<particles.length;i++){
+      var p=particles[i];
+      p.vx += (p.hx-p.x)*0.045; p.vy += (p.hy-p.y)*0.045;
+      p.vx *= 0.9; p.vy *= 0.9;
+      p.x += p.vx; p.y += p.vy;
+      ctx.fillRect(p.x, p.y, 2, 2);
+      if(Math.abs(p.x-p.hx)>0.4 || Math.abs(p.y-p.hy)>0.4 || Math.abs(p.vx)>0.4 || Math.abs(p.vy)>0.4){ moving=true; }
+    }
+    if(moving){ raf=requestAnimationFrame(frame); }
     else {
-      var safe = ch==='<'?'&lt;':ch==='>'?'&gt;':ch==='&'?'&amp;':ch;
-      var dx=((Math.random()*2-1)*70).toFixed(1);
-      var dy=((Math.random()*2-1)*55).toFixed(1);
-      var rot=((Math.random()*2-1)*70).toFixed(1);
-      var ds=(0.35+Math.random()*0.5).toFixed(2);
-      out+='<span class="ht-ch" style="--i:'+idx+';--dx:'+dx+'px;--dy:'+dy+'px;--rot:'+rot+'deg;--ds:'+ds+'">'+safe+'</span>';
-      idx++;
+      running=false;
+      for(var j=0;j<particles.length;j++){ var q=particles[j]; q.x=q.hx; q.y=q.hy; q.vx=q.vy=0; }
+      drawRest();
     }
   }
-  txt.innerHTML=out;
-  var cd=false;
-  title.addEventListener('mouseenter', function(){
-    if(cd) return; cd=true;
-    // re-randomise each time so it scatters differently
-    [].forEach.call(txt.querySelectorAll('.ht-ch'), function(el){
-      el.style.setProperty('--dx', ((Math.random()*2-1)*70).toFixed(1)+'px');
-      el.style.setProperty('--dy', ((Math.random()*2-1)*55).toFixed(1)+'px');
-      el.style.setProperty('--rot', ((Math.random()*2-1)*70).toFixed(1)+'deg');
-      el.style.setProperty('--ds', (0.35+Math.random()*0.5).toFixed(2));
-    });
-    title.classList.remove('scatter'); void title.offsetWidth; title.classList.add('scatter');
-    setTimeout(function(){ cd=false; }, 1150);
+  function scatter(){
+    for(var i=0;i<particles.length;i++){
+      var p=particles[i], ang=Math.random()*Math.PI*2, sp=5+Math.random()*12;
+      p.vx += Math.cos(ang)*sp; p.vy += Math.sin(ang)*sp - 3;
+    }
+    if(!running){ running=true; raf=requestAnimationFrame(frame); }
+  }
+  h1.addEventListener('mouseenter', function(){
+    if(reduce || !particles.length) return;
+    scatter();
   });
+  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt=setTimeout(build, 200); });
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(build); } else { window.addEventListener('load', build); }
 })();
 </script>
 <script src="assets/mobile-nav.js"></script>
