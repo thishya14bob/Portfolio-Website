@@ -673,10 +673,6 @@
 
   .wig { position: relative; }
 
-  /* ── Hero title: particle dust scatter + reassemble on hover ── */
-  .hero-title { position: relative; }
-  .ht-canvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
-
   /* ── Live Work ── */
   #livework { max-width: 1200px; margin: 0 auto; padding: 20px 48px 40px; }
   .lw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 32px; margin-top: 28px; align-items: start; }
@@ -831,7 +827,7 @@
 
     <!-- content -->
     <p class="hero-eyebrow">Product Designer</p>
-    <h1 class="hero-title" id="heroTitle" aria-label="Hi, I'm Thishya"><span class="ht-text" id="htText">Hi, I'm Thishya</span><canvas class="ht-canvas" id="htCanvas" aria-hidden="true"></canvas></h1>
+    <h1 class="hero-title">Hi, I'm Thishya</h1>
     <p class="hero-mission">
       "Right now I'm building <a href="https://prruf.com/" target="_blank" rel="noopener" class="accent accent-link">Prruf</a> and co-founding <a href="https://wasabie.in/" target="_blank" rel="noopener" class="accent accent-link">Wasabie Studios</a>."
     </p>
@@ -1150,91 +1146,6 @@
   });
 
 
-</script>
-<script>
-/* Hero title: particle text; only the hovered letter's particles scatter */
-(function(){
-  var h1=document.getElementById('heroTitle'), txt=document.getElementById('htText'), cv=document.getElementById('htCanvas');
-  if(!h1||!txt||!cv) return;
-  var ctx=cv.getContext('2d');
-  var dpr=Math.min(window.devicePixelRatio||1, 2);
-  var particles=[], bounds=[], tw=0, color='#1c1917', running=false, raf=null;
-  var RAD=1.5, reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function build(){
-    var cs=getComputedStyle(txt);
-    var fs=parseFloat(cs.fontSize);
-    var font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;
-    color=cs.color;
-    var text=txt.textContent, pad=5;
-    var off=document.createElement('canvas'), octx=off.getContext('2d');
-    octx.font=font; if('letterSpacing' in octx){ octx.letterSpacing=cs.letterSpacing; }
-    tw=Math.ceil(octx.measureText(text).width)+pad*2; var th=Math.ceil(fs*1.25);
-    off.width=Math.round(tw*dpr); off.height=Math.round(th*dpr);
-    octx.scale(dpr,dpr); octx.font=font; if('letterSpacing' in octx){ octx.letterSpacing=cs.letterSpacing; }
-    octx.textBaseline='middle'; octx.fillStyle='#000'; octx.fillText(text, pad, th/2);
-    var data=octx.getImageData(0,0,off.width,off.height).data;
-
-    bounds=[]; for(var ci=0; ci<=text.length; ci++){ bounds.push(pad + octx.measureText(text.slice(0,ci)).width); }
-
-    cv.width=Math.round(tw*dpr); cv.height=Math.round(th*dpr);
-    cv.style.width=tw+'px'; cv.style.height=th+'px';
-    ctx.setTransform(1,0,0,1,0,0); ctx.scale(dpr,dpr);
-
-    txt.style.visibility='hidden';
-    particles=[];
-    var step=1.5;
-    for(var y=0;y<th;y+=step){
-      for(var x=0;x<tw;x+=step){
-        var qx=Math.min(off.width-1, Math.round(x*dpr)), qy=Math.min(off.height-1, Math.round(y*dpr));
-        if(data[(qy*off.width+qx)*4+3]>128){
-          var li=0; for(var k=0;k<bounds.length-1;k++){ if(x>=bounds[k] && x<bounds[k+1]){ li=k; break; } }
-          particles.push({hx:x,hy:y,x:x,y:y,vx:0,vy:0,li:li});
-        }
-      }
-    }
-    drawRest();
-  }
-  function drawRest(){
-    ctx.clearRect(0,0,cv.width,cv.height); ctx.fillStyle=color;
-    for(var i=0;i<particles.length;i++){ var p=particles[i]; ctx.beginPath(); ctx.arc(p.hx,p.hy,RAD,0,6.2832); ctx.fill(); }
-  }
-  function frame(){
-    ctx.clearRect(0,0,cv.width,cv.height); ctx.fillStyle=color;
-    var moving=false;
-    for(var i=0;i<particles.length;i++){
-      var p=particles[i];
-      if(p.vx||p.vy||p.x!==p.hx||p.y!==p.hy){
-        p.vx += (p.hx-p.x)*0.05; p.vy += (p.hy-p.y)*0.05;
-        p.vx *= 0.88; p.vy *= 0.88;
-        p.x += p.vx; p.y += p.vy;
-        if(Math.abs(p.x-p.hx)>0.4 || Math.abs(p.y-p.hy)>0.4 || Math.abs(p.vx)>0.4 || Math.abs(p.vy)>0.4){ moving=true; }
-        else { p.x=p.hx; p.y=p.hy; p.vx=p.vy=0; }
-      }
-      ctx.beginPath(); ctx.arc(p.x,p.y,RAD,0,6.2832); ctx.fill();
-    }
-    if(moving){ raf=requestAnimationFrame(frame); } else { running=false; drawRest(); }
-  }
-  function scatterLetter(li){
-    var any=false;
-    for(var i=0;i<particles.length;i++){
-      var p=particles[i];
-      if(p.li===li){ var ang=Math.random()*6.2832, sp=3+Math.random()*7; p.vx+=Math.cos(ang)*sp; p.vy+=Math.sin(ang)*sp-2; any=true; }
-    }
-    if(any && !running){ running=true; raf=requestAnimationFrame(frame); }
-  }
-  var lastLi=-1;
-  h1.addEventListener('mousemove', function(e){
-    if(reduce || !particles.length) return;
-    var r=cv.getBoundingClientRect();
-    var x=(e.clientX-r.left)*(tw/r.width);
-    var li=-1; for(var k=0;k<bounds.length-1;k++){ if(x>=bounds[k] && x<bounds[k+1]){ li=k; break; } }
-    if(li!==-1 && li!==lastLi){ lastLi=li; scatterLetter(li); }
-  });
-  h1.addEventListener('mouseleave', function(){ lastLi=-1; });
-  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt=setTimeout(build, 200); });
-  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(build); } else { window.addEventListener('load', build); }
-})();
 </script>
 <script src="assets/mobile-nav.js"></script>
 <script>
