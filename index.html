@@ -673,6 +673,19 @@
 
   .wig { position: relative; }
 
+  /* ── Hero title: scatter-like-dust-then-reassemble on hover ── */
+  .hero-title .ht-ch { display: inline-block; will-change: transform, opacity, filter; }
+  .hero-title.scatter .ht-ch {
+    animation: htScatter .95s cubic-bezier(.33,0,.2,1) both;
+    animation-delay: calc(var(--i) * .03s);
+  }
+  @keyframes htScatter {
+    0%   { transform: translate(0,0) rotate(0) scale(1); opacity: 1; filter: blur(0); }
+    42%  { transform: translate(var(--dx,0), var(--dy,0)) rotate(var(--rot,0)) scale(var(--ds,1)); opacity: .1; filter: blur(2.5px); }
+    100% { transform: translate(0,0) rotate(0) scale(1); opacity: 1; filter: blur(0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-title.scatter .ht-ch { animation: none; } }
+
   /* ── Live Work ── */
   #livework { max-width: 1200px; margin: 0 auto; padding: 20px 48px 40px; }
   .lw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 32px; margin-top: 28px; align-items: start; }
@@ -827,7 +840,7 @@
 
     <!-- content -->
     <p class="hero-eyebrow">Product Designer</p>
-    <h1 class="hero-title">Hi, I'm Thishya</h1>
+    <h1 class="hero-title" id="heroTitle" aria-label="Hi, I'm Thishya"><span class="ht-text" id="htText">Hi, I'm Thishya</span></h1>
     <p class="hero-mission">
       "Right now I'm building <a href="https://prruf.com/" target="_blank" rel="noopener" class="accent accent-link">Prruf</a> and co-founding <a href="https://wasabie.in/" target="_blank" rel="noopener" class="accent accent-link">Wasabie Studios</a>."
     </p>
@@ -1146,6 +1159,41 @@
   });
 
 
+</script>
+<script>
+/* Hero title: scatter like dust, then reassemble, on hover */
+(function(){
+  var title=document.getElementById('heroTitle'), txt=document.getElementById('htText');
+  if(!title||!txt) return;
+  var s=txt.textContent, out='', idx=0;
+  for(var i=0;i<s.length;i++){
+    var ch=s[i];
+    if(ch===' '){ out+='<span class="ht-sp">&nbsp;</span>'; }
+    else {
+      var safe = ch==='<'?'&lt;':ch==='>'?'&gt;':ch==='&'?'&amp;':ch;
+      var dx=((Math.random()*2-1)*70).toFixed(1);
+      var dy=((Math.random()*2-1)*55).toFixed(1);
+      var rot=((Math.random()*2-1)*70).toFixed(1);
+      var ds=(0.35+Math.random()*0.5).toFixed(2);
+      out+='<span class="ht-ch" style="--i:'+idx+';--dx:'+dx+'px;--dy:'+dy+'px;--rot:'+rot+'deg;--ds:'+ds+'">'+safe+'</span>';
+      idx++;
+    }
+  }
+  txt.innerHTML=out;
+  var cd=false;
+  title.addEventListener('mouseenter', function(){
+    if(cd) return; cd=true;
+    // re-randomise each time so it scatters differently
+    [].forEach.call(txt.querySelectorAll('.ht-ch'), function(el){
+      el.style.setProperty('--dx', ((Math.random()*2-1)*70).toFixed(1)+'px');
+      el.style.setProperty('--dy', ((Math.random()*2-1)*55).toFixed(1)+'px');
+      el.style.setProperty('--rot', ((Math.random()*2-1)*70).toFixed(1)+'deg');
+      el.style.setProperty('--ds', (0.35+Math.random()*0.5).toFixed(2));
+    });
+    title.classList.remove('scatter'); void title.offsetWidth; title.classList.add('scatter');
+    setTimeout(function(){ cd=false; }, 1150);
+  });
+})();
 </script>
 <script src="assets/mobile-nav.js"></script>
 <script>
