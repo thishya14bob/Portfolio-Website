@@ -1,609 +1,1758 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>QC Alert | Thishya Mannur</title>
+<meta name="description" content="QC Alert: making sure a failed yarn test reaches the right person in a spinning mill, before more bad yarn is made. A UX research and service design case study.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
-<meta name="claude:search" content="QC Alert case study in a minimal portfolio format with a sticky side navigation: overview, challenge, research, people, findings, workflow friction, solution, role views, wireframe to final, second iteration, interaction details, impact, next and lessons.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QC Alert — Case Study · Thishya Mannur">
+<meta property="og:description" content="Making sure a failed yarn test reaches the right person in a spinning mill. A UX research and service design case study.">
+<meta property="og:url" content="https://thishya14bob.github.io/Portfolio-Website/qc-alert.html">
+<meta property="og:image" content="https://thishya14bob.github.io/Portfolio-Website/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thishya14bob.github.io/Portfolio-Website/assets/og-image.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
 <style>
-/* Same look as the portfolio case study: white, near-black, grey, small orange marks.
-   Type matches the Prruf case study: DM Sans Light titles, Inter 14px body, small caps labels, Newsreader italic callouts.
-   Laptop: sticky section nav on the left, one reading column. Phone: nav becomes a sticky strip. */
-:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#6e6e6e;--line:#e8e8e8;--soft:#f4f4f2;--or:#ff5a1f;--body:#57534e}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.8 Inter,system-ui,sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
-a{color:inherit}
-h1,h2{font-family:"DM Sans",Inter,sans-serif;font-weight:300;margin:0;text-wrap:balance}
-h3{font-family:Inter,sans-serif;font-weight:500;margin:0;line-height:1.35}
-h1{font-size:clamp(32px,4vw,52px);letter-spacing:-1.2px;line-height:1.08}
-h2{font-size:26px;letter-spacing:-.5px;line-height:1.3}
-h3{font-size:14px}
-p{margin:0}
-figure{margin:0}
-:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:2px}
-.page{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
-.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:15px}
-.top a{text-decoration:none;color:var(--mute)}
-.top a:hover{color:var(--ink)}
+  :root{
+    --ground:#FBFBFA; --ink:#2B2A28; --body:#3A3A34; --sub:#6A6A62; --faint:#A3A29B;
+    --line:#E6E5E0; --panel:#F1F0EC; --accent:#0040ff;
+    --display:"DM Sans","Inter","Helvetica Neue",Arial,sans-serif;
+    --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--ground);color:var(--body);font-family:var(--sans);font-size:16px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  h1,h2,h3,p,figure,figcaption{margin:0}
+  h1,h2,h3,.side__title,.stat,.hook__h,.sec__h,.sub__h,.viz__h{font-family:var(--display)}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:#fff}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 
-/* intro */
-.intro{padding:24px 0 40px}
-.sub{font-size:14px;line-height:1.75;color:var(--mute);max-width:60ch;margin-top:20px}
-.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:40px 0 0;padding-top:24px;border-top:1px solid var(--line);font-size:15px}
-.meta dt{color:var(--mute);font-size:13px;margin-bottom:4px}
-.meta dd{margin:0}
-.todo{border-bottom:1px dashed var(--or);color:var(--mute)}
-.cover{background:transparent;display:grid;place-items:center;padding:0;margin:8px 0 0;gap:14px}
-.cover img{width:100%;max-width:1040px;border-radius:14px;display:block;border:1px solid var(--line)}
-.cover .cap{text-align:center}
+  .page{max-width:1360px;margin:0 auto;padding:0 clamp(20px,3vw,44px)}
+  .layout{display:grid;grid-template-columns:minmax(240px,290px) minmax(0,1fr);gap:clamp(40px,6vw,84px);
+    align-items:start;padding-top:clamp(40px,6vw,72px)}
 
-/* layout with side nav */
-.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 64px;align-items:start;margin-top:24px}
-.nav{position:sticky;top:28px;padding-top:88px}
-.nav p{font-size:13px;color:var(--mute);margin-bottom:12px}
-.nav ol{list-style:none;margin:0;padding:0;counter-reset:n}
-.nav li{counter-increment:n}
-.nav a{display:grid;grid-template-columns:28px 1fr;padding:5px 0;font-size:14px;line-height:1.4;color:var(--mute);text-decoration:none;transition:color .15s}
-.nav a::before{content:counter(n,decimal-leading-zero);font-size:12px;padding-top:1px}
-.nav a:hover{color:var(--ink)}
-.nav a[aria-current=true]{color:var(--ink);font-weight:500}
-.nav a[aria-current=true]::before{color:var(--or);font-weight:600}
-.content{max-width:none}
+  /* ---------- side nav ---------- */
+  .side{position:sticky;top:32px;align-self:start}
+  .side__title{font-size:clamp(30px,3.4vw,40px);font-weight:700;letter-spacing:-0.03em;line-height:1;color:var(--ink)}
+  .side__rt{margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--sub)}
+  .side__tags{margin-top:22px;display:flex;flex-direction:column;gap:5px}
+  .side__tags span{font-family:var(--mono);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sub)}
+  .side__sum{margin-top:22px;font-size:14.5px;line-height:1.5;color:var(--body);max-width:30ch}
+  .side__navlabel{margin-top:30px;font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--faint)}
+  .side__nav{margin-top:12px;display:flex;flex-direction:column;gap:2px}
+  .side__nav a{display:flex;align-items:center;gap:11px;padding:6px 0;font-family:var(--mono);font-size:13px;
+    letter-spacing:0.04em;text-transform:uppercase;color:var(--ink);transition:color .2s ease}
+  .side__nav a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;opacity:.35;transition:opacity .2s ease,transform .2s ease}
+  .side__nav a:hover{color:var(--accent)}
+  .side__nav a[aria-current="true"]{color:var(--accent)}
+  .side__nav a[aria-current="true"]::before{opacity:1;transform:scale(1.25)}
+  .side__back{margin-top:30px;font-family:var(--mono);font-size:12px;letter-spacing:0.06em;color:var(--sub);display:inline-block}
+  .side__back:hover{color:var(--ink)}
 
-/* sections */
-.sec{padding-top:88px;scroll-margin-top:24px}
-.label{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#78716c;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.label b{color:var(--or);font-weight:600;margin-right:8px}
-.sec h2{margin-bottom:20px}
-.sec>p{color:var(--body);max-width:820px}
-.sec>p+p{margin-top:14px}
-.cap{font-size:14px;color:var(--mute);margin-top:12px}
-.k{font-size:13px;color:var(--mute)}
-.mt{margin-top:40px}
-mark{background:none;color:inherit;box-shadow:inset 0 -.38em 0 rgba(255,90,31,.22)}
+  /* ---------- content ---------- */
+  .content{min-width:0}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--sub)}
+  .prose{font-size:16.5px;line-height:1.62;color:var(--body)}
+  .prose + .prose{margin-top:14px}
 
-.meta2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line);font-size:15px}
-.meta2 dt{color:var(--mute);font-size:13px;margin-bottom:4px}
-.meta2 dd{margin:0}
+  /* highlighter - draws across as the line enters view */
+  .hl{color:var(--ink);padding:0.08em 3px;border-radius:2px;background-color:transparent;
+    background-image:linear-gradient(rgba(0,64,255,.16),rgba(0,64,255,.16));
+    background-repeat:no-repeat;background-position:0 50%;background-size:0% 92%;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+    transition:background-size 1.5s cubic-bezier(.22,.61,.36,1)}
+  .hl.is-lit{background-size:100% 92%}
+  @media (prefers-reduced-motion:reduce){ .hl{transition:none;background-size:100% 92%} }
 
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}
-.nums b{display:block;font:300 clamp(32px,4vw,44px)/1 "DM Sans",sans-serif;letter-spacing:-.8px}
-.nums b small{font-size:.38em;letter-spacing:0}
-.nums p{color:var(--mute);margin-top:8px;font-size:13px;line-height:1.6}
+  .hook__h{margin-top:14px;font-size:clamp(26px,3.4vw,40px);font-weight:700;letter-spacing:-0.028em;line-height:1.08;
+    color:var(--ink);text-wrap:balance}
+  .hook .prose{margin-top:22px}
+  .team{margin-top:24px;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--sub);
+    border-left:2px solid var(--line);padding-left:15px}
 
-.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px}
-.photos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:var(--soft)}
-.photos .cap{font-size:13px;margin-top:8px}
+  /* placeholders - all share the content column width */
+  .ph{border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:center;border-radius:4px;overflow:hidden}
+  .ph span{font-family:var(--mono);font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:var(--faint);text-align:center;padding:8px}
+  .ph--wide{aspect-ratio:16/7}
+  .ph--sol{aspect-ratio:16/9;margin-top:18px}
+  .ph--web{aspect-ratio:4/3}
+  .ph--reel{aspect-ratio:9/16}
+  .hero{margin-top:34px}
+  .cap{margin-top:11px;font-family:var(--mono);font-size:11px;letter-spacing:0.04em;color:var(--sub)}
+  /* real image frames */
+  .shot{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--panel);display:block}
+  .shot img{display:block;width:100%;height:100%;object-fit:cover}
+  .shot--wide{aspect-ratio:16/7}
+  .shot--sol{aspect-ratio:3/2;margin-top:18px}
+  .shot--web{aspect-ratio:16/10}
+  .shot--collab{aspect-ratio:16/10}
+  .grid--2wide{max-width:none;grid-template-columns:repeat(2,1fr)}
 
-.rows{list-style:none;margin:28px 0 0;padding:0}
-.rows li{padding:16px 0;border-top:1px solid var(--line)}
-.rows li:last-child{border-bottom:1px solid var(--line)}
-.rows b{font-weight:600}
-.rows p{color:var(--mute);font-size:13px;line-height:1.7;margin-top:4px}
-ol.rows{counter-reset:r}
-ol.rows li{counter-increment:r;display:grid;grid-template-columns:36px 1fr}
-ol.rows li::before{content:"0" counter(r);color:var(--mute);font-size:14px;padding-top:2px}
+  section[id]{scroll-margin-top:28px}
+  .sec{margin-top:clamp(52px,8vw,92px);padding-top:clamp(26px,3.5vw,40px);border-top:1px solid var(--line)}
+  .sec__h{margin-top:12px;font-size:clamp(22px,2.6vw,29px);font-weight:700;letter-spacing:-0.022em;line-height:1.1;color:var(--ink);text-wrap:balance}
+  .sub__h{margin-top:38px;font-size:19px;font-weight:600;letter-spacing:-0.015em;color:var(--ink)}
+  .sub__h:first-of-type{margin-top:24px}
+  .sec .prose{margin-top:13px}
 
-.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
-.people img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;filter:grayscale(1);background:var(--soft)}
-.people h3{font-size:16px;margin-top:14px}
-.people .k{display:block;margin-top:2px}
-.people q{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font:400 17px/1.5 Newsreader,serif;font-style:italic}
-.people p{color:var(--mute);font-size:14px;margin-top:8px;line-height:1.5}
+  /* stats */
+  .stats{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,36px);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0}
+  .stat{display:block;font-size:clamp(34px,4.5vw,52px);font-weight:700;letter-spacing:-0.04em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+  .stat__l{display:block;margin-top:11px;font-size:13px;line-height:1.45;color:var(--sub)}
+  .tlink{display:inline-block;margin-top:20px;font-family:var(--mono);font-size:13px;color:var(--accent);border-bottom:1px solid transparent}
+  .tlink:hover{border-color:var(--accent)}
+  /* survey bar charts */
+  .viz{margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
+  .viz__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,52px)}
+  @media (max-width:720px){ .viz__grid{grid-template-columns:1fr;gap:34px} }
+  .viz__h{font-size:15.5px;font-weight:600;letter-spacing:-0.01em;color:var(--ink);text-wrap:balance;min-height:2.7em}
+  .viz__sub{margin-top:5px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .bars{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+  .bar__head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+  .bar__l{font-size:13.5px;color:var(--body)}
+  .bar__v{font-family:var(--mono);font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .bar__track{display:block;height:11px;background:var(--panel);border-radius:6px;overflow:hidden}
+  .bar__fill{display:block;height:100%;background:var(--faint);border-radius:6px}
+  .bar.is-key .bar__l{color:var(--ink);font-weight:600}
+  .bar.is-key .bar__v{color:var(--accent)}
+  .bar.is-key .bar__fill{background:var(--accent)}
+  .viz__take{margin-top:20px;font-size:15px;line-height:1.55;color:var(--body)}
 
-.insight{font:400 17px/1.6 Newsreader,serif;font-style:italic;margin-top:32px;padding:18px 22px;background:var(--soft);border-left:3px solid var(--or);border-radius:0 12px 12px 0;color:var(--body)}
+  /* chat transcript */
+  .chat{margin-top:22px;border:1px solid var(--line);background:var(--panel);border-radius:12px;
+    padding:clamp(16px,3vw,24px);display:flex;flex-direction:column;gap:11px}
+  .chat__meta{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:8px;margin-bottom:2px}
+  .chat__meta::before{content:"";width:8px;height:8px;border-radius:50%;background:#e5484d}
+  .row{display:flex}
+  .row.them{justify-content:flex-start}
+  .row.me{justify-content:flex-end}
+  .bubble{max-width:84%;padding:10px 14px;border-radius:14px;font-size:14.5px;line-height:1.5}
+  .bubble .who{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:4px;opacity:.7}
+  .them .bubble{background:#fff;border:1px solid var(--line);color:var(--body);border-bottom-left-radius:4px}
+  .me .bubble{background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+  .me .bubble .who{color:#cdd9ff}
+  .chat__cut{margin-top:5px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sub)}
+  code{font-family:var(--mono);font-size:0.86em;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--ink)}
 
-.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
-.ba>div{padding:20px 22px;background:var(--soft);border-radius:12px}
-.ba h3{font-size:15px;margin-top:6px}
-.ba h3 small{font:400 14px Inter,sans-serif;color:var(--mute);letter-spacing:0}
-.ba ol{margin:12px 0 0;padding-left:20px;font-size:15px;line-height:1.7}
-.ba .new .k{color:var(--or);font-weight:600}
+  .grid{margin-top:22px;display:grid;gap:13px}
+  .grid--3{grid-template-columns:repeat(3,1fr)}
+  .grid--2{grid-template-columns:repeat(2,1fr);max-width:440px}
 
-.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
-.roles .shot{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#0b0b0c;border:1px solid var(--line)}
-.roles .shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
-.roles h3{font-size:16px;margin-top:14px}
-.roles .k{display:block}
-.roles p{color:var(--mute);font-size:14px;margin-top:6px;line-height:1.5}
+  /* ---------- title cover ---------- */
+  .cover{margin-top:clamp(20px,4vw,40px);border-radius:16px;overflow:hidden;aspect-ratio:5/2;background:#FF6F62}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block}
+  @media (max-width:840px){ .cover{aspect-ratio:2/1;border-radius:12px} }
+  /* the-fix visuals */
+  .shot--tag{aspect-ratio:3/4}
+  .shot--sheet{margin-top:16px;background:#fff}
+  .shot--sheet img{height:auto;object-fit:contain}
+  .shot--stock{aspect-ratio:4/5}
+  /* horizontal scrollers */
+  .scroller{margin-top:22px}
+  .hscroll{display:flex;gap:13px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .hscroll::-webkit-scrollbar{display:none}
+  .hscroll > *{scroll-snap-align:start;flex:0 0 auto}
+  .hscroll .shot--web{width:clamp(360px,46%,440px)}
+  .sbar{margin-top:14px;height:3px;background:var(--line);border-radius:3px;position:relative;overflow:hidden}
+  .sbar__thumb{position:absolute;top:0;left:0;height:100%;width:30%;background:var(--accent);border-radius:3px;transition:width .1s linear,left .1s linear}
+  .reel{width:clamp(190px,27%,232px);aspect-ratio:9/16;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
+  .reel video{width:100%;height:100%;object-fit:cover;display:block}
 
-.fig{margin-top:32px}
-.fig img{width:100%;height:auto;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
-h3.subh{margin-top:56px}
-.screens{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px;padding:0;list-style:none}
-.screens img{border-radius:14px;border:1px solid var(--line);background:#000}
-.screens b{display:block;font-size:14px;font-weight:600;margin-top:10px}
-.screens span{display:block;font-size:13px;color:var(--mute);line-height:1.4}
 
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
-.pair img{border-radius:12px;border:1px solid var(--line);background:var(--soft)}
-.pair .cap{font-size:13px}
+  /* features - interactive select -> preview */
+  .feat{margin-top:28px;display:grid;grid-template-columns:1fr minmax(210px,250px);gap:clamp(24px,4vw,44px);align-items:start}
+  .feat__list{display:flex;flex-direction:column;gap:11px}
+  .feat__item{text-align:left;background:none;border:1px solid var(--line);border-radius:10px;padding:15px 17px;cursor:pointer;font:inherit;color:var(--body);transition:border-color .2s ease,background .2s ease}
+  .feat__item b{display:block;font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-0.01em}
+  .feat__item span{display:block;margin-top:4px;font-size:14px;color:var(--sub)}
+  .feat__item:hover{border-color:var(--faint)}
+  .feat__item[aria-current="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 5%,transparent)}
+  .feat__item[aria-current="true"] b{color:var(--accent)}
+  .feat__preview{position:sticky;top:32px}
+  .phone{border:2px solid var(--ink);border-radius:24px;background:var(--panel);padding:7px;aspect-ratio:9/19;max-width:240px;margin:0 auto}
+  .screen{width:100%;height:100%;border-radius:17px;background:var(--ground);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  #featScreen{font-family:var(--mono);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sub);text-align:center;padding:16px;transition:opacity .25s ease}
+  .screen .tag{position:absolute;top:11px;left:11px;font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint)}
 
-table{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
-th{text-align:left;font-weight:500;font-size:13px;color:var(--mute);padding:0 16px 10px 0;border-bottom:1px solid var(--line)}
-td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
-td:first-child{color:var(--mute)}
-.res td:last-child{font-weight:600}
-.res th:last-child{color:var(--or)}
+  .sec--close .prose{font-size:18px;line-height:1.6;color:var(--ink)}
 
-.det{display:grid;grid-template-columns:160px minmax(0,1fr);gap:32px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
-.det:last-of-type{border-bottom:1px solid var(--line)}
-.det img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--line)}
-.det h3{margin-top:4px}
-.det p{color:var(--mute);font-size:13px;line-height:1.7;margin-top:8px}
+  @media (max-width:840px){
+    .layout{grid-template-columns:1fr;gap:8px}
+    .side{position:static}
+    .side__tags{flex-flow:row wrap;gap:6px 14px}
+    .side__sum{max-width:none}
+    .side__nav{flex-flow:row wrap;gap:4px 18px}
+    .side__navlabel{margin-top:22px}
+    .content{margin-top:34px}
+    .stats{grid-template-columns:1fr}
+    .grid--3{grid-template-columns:1fr 1fr}
+    .feat{grid-template-columns:1fr}
+    .feat__preview{position:static;order:-1}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.topbar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--ground) 88%,transparent);-webkit-backdrop-filter:saturate(1.2) blur(8px);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.topbar__inner{max-width:1360px;margin:0 auto;padding:0 clamp(20px,3vw,44px);display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+.topbar__mark{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar__links{display:flex;align-items:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+.topbar__links a{color:var(--sub);padding:6px 0;transition:color .18s ease;text-decoration:none}
+.topbar__links a:hover{color:var(--ink)}
+.topbar__links .dot{color:var(--faint);padding:0 11px}
+@media (max-width:600px){.topbar__links{font-size:10.5px}.topbar__links .dot{padding:0 7px}.topbar__mark{font-size:11px}}
+@media (max-width:430px){.topbar__links a[href$="#capabilities"],.topbar__links a[href$="#capabilities"]+.dot{display:none}}
 
-.callout{margin-top:24px;padding:20px 24px;background:var(--soft);border-radius:12px;font-size:15px}
-.callout b{font-weight:600}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px;margin-top:28px}
-.two p{color:var(--mute);font-size:13px;line-height:1.7;margin-top:6px}
-.two .k{display:block;margin-bottom:4px}
+/* ---- "Let's build something" footer (shared with home/About) ---- */
+.site-foot{border-top:1px solid var(--ink);margin-top:clamp(60px,8vw,104px);padding:clamp(40px,6vw,68px) 0 30px;scroll-margin-top:58px}
+.site-foot__in{max-width:1360px;margin:0 auto;padding:0 clamp(20px,3vw,44px)}
+.site-foot .contact{display:flex;justify-content:flex-start;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.site-foot .contact__lead{margin:0;font-family:var(--display);font-size:clamp(28px,4.2vw,50px);font-weight:700;letter-spacing:-0.03em;line-height:1.0;color:var(--ink);text-wrap:balance}
+.site-foot .contact__media{align-self:center;flex:0 0 auto;margin-left:auto;width:clamp(120px,13vw,150px);aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:var(--panel)}
+.site-foot .contact__media video{width:100%;height:100%;object-fit:cover;display:block}
+.site-foot .contact__links{display:flex;flex-direction:column;text-align:right;font-family:var(--mono);font-size:13.5px}
+.site-foot .contact__links a{padding:5px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s ease}
+.site-foot .contact__links a:hover{border-color:var(--ink)}
+.site-foot .contact__links a .ar{color:var(--sub);padding-left:8px}
+.site-foot .colophon{margin-top:clamp(38px,5vw,60px);padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:0.05em;text-transform:uppercase;color:var(--sub)}
+@media (max-width:640px){.site-foot .contact{align-items:flex-start}.site-foot .contact__links{text-align:left}}
 
-.end{margin-top:120px;padding:40px 0 56px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
-.end .cap{max-width:62ch;margin:0}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
 
-/* people chain: four columns, a bubble over each head, a dashed line from face to face */
-.chain{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.chain li{display:flex;flex-direction:column}
-.bub{position:relative;flex:1;padding:12px 14px;border-radius:14px 14px 14px 4px;background:var(--soft);font:400 14px/1.45 Inter,sans-serif;margin:0 0 14px}
-.bub::after{content:"";position:absolute;left:16px;bottom:-8px;border:8px solid transparent;border-top-color:var(--soft);border-bottom:0;border-left:0}
-.who{position:relative;display:flex;align-items:flex-start;gap:10px}
-.duty{display:block;font-style:normal;font-size:11px;line-height:1.4;color:var(--mute);margin-top:4px;max-width:21ch}
-.who img{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--soft);border:3px solid var(--bg);box-sizing:content-box}
-.chain li:not(:last-child) .who::after{content:"";position:absolute;left:50px;right:-16px;top:25px;border-top:2px dashed var(--or)}
-.who div{position:relative;z-index:1;background:var(--bg);padding-right:8px}
-.who b{display:block;font-weight:500;font-size:14px;line-height:1.2}
-.who span{font-size:12px;color:var(--mute)}
-.next{margin-top:10px;font-size:12px;line-height:1.5;color:var(--or);font-weight:500;min-height:3em}
-/* escalation tint per stage: calm → warm → red */
-.chain li:nth-child(1) .bub{background:#eaf2fb}
-.chain li:nth-child(1) .bub::after{border-top-color:#eaf2fb}
-.chain li:nth-child(1) .who img{box-shadow:0 0 0 2px #a9c6e8}
-.chain li:nth-child(2) .bub{background:#fdf2e0}
-.chain li:nth-child(2) .bub::after{border-top-color:#fdf2e0}
-.chain li:nth-child(2) .who img{box-shadow:0 0 0 2px #f0c784}
-.chain li:nth-child(3) .bub{background:#fce7d8}
-.chain li:nth-child(3) .bub::after{border-top-color:#fce7d8}
-.chain li:nth-child(3) .who img{box-shadow:0 0 0 2px #f2a775}
-.chain li:nth-child(4) .bub{background:#fbe2df}
-.chain li:nth-child(4) .bub::after{border-top-color:#fbe2df}
-.chain li:nth-child(4) .who img{box-shadow:0 0 0 2px #e79b92}
 
-/* three findings, each with a tiny picture */
-.finds{display:grid;gap:14px;margin-top:28px}
-.fd{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:center;padding:22px;border:1px solid var(--line);border-radius:16px}
-.fd h3{font-size:15px}
-.fd p{color:var(--mute);font-size:13px;line-height:1.7;margin-top:8px;max-width:44ch}
-/* findings: real paper artifacts on a desk */
-.fd .viz{background:#ece5d6;background-image:radial-gradient(#ddd4bf 1px,transparent 1.3px);background-size:11px 11px;border-radius:12px;padding:18px;min-height:152px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.paper{position:relative;background:#fdfaf0;box-shadow:0 8px 18px -6px rgba(0,0,0,.3),0 1px 0 rgba(0,0,0,.05);color:#2a2622}
-/* 1 · QC register slip */
-.reg-slip{width:190px;padding:10px 13px 11px;transform:rotate(-2deg);border-radius:2px;border:1px solid #ece3cc}
-.rs-head{font:700 7.5px 'JetBrains Mono',monospace;letter-spacing:1.2px;color:#a79c80;border-bottom:1.5px solid #1a1a1a;padding-bottom:4px;margin-bottom:2px}
-.rs-row{display:flex;justify-content:space-between;align-items:baseline;height:23px;border-bottom:1px solid #eadfc4}
-.rs-row:last-child{border-bottom:none}
-.rs-row span{font:600 8.5px 'JetBrains Mono',monospace;letter-spacing:.3px;text-transform:uppercase;color:#8a8068}
-.rs-row .hand{font-family:'Caveat',cursive;font-weight:700;font-size:18px;color:#143a86}
-.rs-fail .stamp{font-family:'Caveat',cursive;font-weight:700;font-size:17px;color:#c0271d;border:2px solid #c0271d;border-radius:4px;padding:0 7px;transform:rotate(-5deg);display:inline-block}
-.rs-open .hand{color:#c0271d;letter-spacing:3px}
-/* 2 · phone message slip */
-.memo{width:182px;background:#ffeef0;border:1px solid #f2c9cf;border-radius:2px;padding:10px 12px 11px;transform:rotate(-1.5deg);box-shadow:0 8px 16px -6px rgba(0,0,0,.25)}
-.memo-h{font:700 8px 'JetBrains Mono',monospace;letter-spacing:1px;color:#b76b74;border-bottom:1px dashed #e4a9b1;padding-bottom:5px;margin-bottom:7px}
-.memo-row{display:flex;gap:8px;align-items:center;font-size:11px;color:#5b4a4c;font-weight:500}
-.memo-row .box{width:14px;height:14px;border:1.5px solid #b76b74;border-radius:3px;flex:none}
-.memo .hand{font-family:'Caveat',cursive;font-weight:700;font-size:16px;color:#2a2622;display:block;margin-top:8px;line-height:1.2}
-/* 3 · repair tag */
-.tag{width:152px;background:#f1e4c6;border:1px solid #dac8a0;border-radius:7px;padding:17px 13px 12px;transform:rotate(2deg);position:relative;box-shadow:0 8px 16px -6px rgba(0,0,0,.3)}
-.tag::before{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;border:2px solid #b7a177;background:#ece5d6}
-.tag-l{font:700 7.5px 'JetBrains Mono',monospace;letter-spacing:1px;color:#9a8a60;text-transform:uppercase}
-.tag-t{font-family:'Caveat',cursive;font-weight:700;font-size:23px;color:#1a1a1a;line-height:1;margin-top:1px}
-.tag-gap{font-family:'Caveat',cursive;font-weight:700;font-size:13px;color:#c0271d;border-top:1px dashed #c6b588;border-bottom:1px dashed #c6b588;padding:5px 0;margin:7px 0}
-.tag-next{font-family:'Caveat',cursive;font-weight:700;font-size:17px;color:#143a86;line-height:1;margin-top:1px}
+/* ---------- QC Alert · violet from the dashboard, lime = good, red = alerts only ---------- */
+:root{--accent:#6A46FF;--v-soft:#EFEAFF;--lime:#C6F432;--alert:#C9261B;--alert-soft:#FDF1F0;
+  --dk:#000;--dk-card:#19191c;--dk-2:#242428;--dk-ink:#F5F5F7;--dk-sub:#9B9BA5;--dk-v:#7B5CFF;--dk-v5:#B9A8FF;--dk-lime:#D4FF3A;--dk-red:#EF6B63}
+.hl{background-image:linear-gradient(rgba(106,70,255,.16),rgba(106,70,255,.16))}
+.qc-k{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+.qc-t{margin-top:6px;font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)}
+.qc-gap{margin-top:22px}
 
-/* where it gets stuck: two paths, gaps in orange */
-.flows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
-.flow{padding:22px;border-radius:16px;background:var(--soft)}
-.flow .k{display:block;margin-bottom:14px;font-weight:600}
-.flow.new .k{color:var(--or)}
-.flow ol{list-style:none;margin:0;padding:0}
-.flow li{position:relative;padding:0 0 16px 26px;font-size:15px;line-height:1.4}
-.flow li::before{content:"";position:absolute;left:4px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
-.flow li::after{content:"";position:absolute;left:8px;top:17px;bottom:-1px;border-left:2px solid var(--line)}
-.flow li:last-child::after{display:none}
-.flow li:last-child{padding-bottom:0}
-.flow li.gap::before{background:none;border:2px solid var(--or);width:6px;height:6px}
-.flow li.gap::after{border-left:2px dashed var(--or)}
-.flow li.gap em{font-style:normal;color:var(--or);font-size:13px;font-weight:600}
-.flow.new li::before{background:var(--or)}
+/* cover: the dashboard's black canvas */
+.qc-cover{position:relative;margin-top:clamp(20px,4vw,40px);border-radius:24px;overflow:hidden;background:var(--dk);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px;
+  padding:clamp(32px,5vw,64px) clamp(24px,5vw,72px) 0;min-height:clamp(360px,40vw,500px)}
+.qc-cover::before{content:"";position:absolute;right:-10%;top:-30%;width:70%;height:130%;background:radial-gradient(closest-side,rgba(123,92,255,.38),transparent 70%);pointer-events:none}
+.qc-cover__txt{position:relative;align-self:center;padding-bottom:clamp(32px,5vw,64px)}
+.qc-cover__eye{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dk-sub)}
+.qc-cover__eye i{width:8px;height:8px;border-radius:50%;background:var(--dk-lime);box-shadow:0 0 0 4px rgba(212,255,58,.15)}
+.qc-cover__title{margin-top:18px;font-family:var(--display);font-weight:700;font-size:clamp(52px,8.6vw,120px);letter-spacing:-0.045em;line-height:.9;color:var(--dk-ink)}
+.qc-cover__pitch{margin-top:22px;max-width:28ch;font-family:var(--display);font-weight:500;font-size:clamp(19px,2vw,26px);line-height:1.25;letter-spacing:-0.015em;color:var(--dk-ink)}
+.qc-cover__pitch span{color:var(--dk-sub)}
+.qc-cover__vis{position:relative;width:clamp(200px,22vw,270px)}
+.qc-cover__phone{margin:0;border-radius:34px 34px 0 0;background:#1c1c1f;padding:10px 10px 0;box-shadow:0 -10px 60px rgba(123,92,255,.25)}
+.qc-cover__phone img{display:block;width:100%;height:auto;border-radius:26px 26px 0 0;aspect-ratio:600/1000;object-fit:cover;object-position:top}
+.qc-cover__chip{position:absolute;left:-46px;top:46%;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:18px;background:var(--dk-card);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.qc-cover__chip b{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-0.03em;color:var(--dk-ink);line-height:1}
+.qc-cover__chip span{font-size:12px;color:var(--dk-sub)}
 
-/* what we made: steps with small product pieces */
-.sol{list-style:none;margin:32px 0 0;padding:0}
-.sol>li{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:center;padding:28px 0;border-top:1px solid var(--line)}
-.sol>li:last-child{border-bottom:1px solid var(--line)}
-.sol .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--or);color:#fff;font-size:14px;font-weight:600;margin-bottom:10px}
-.sol h3{font-size:15px}
-.sol p{color:var(--mute);font-size:13px;line-height:1.7;margin-top:8px}
-.ui{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:16px;background:var(--soft)}
-.mini{background:#16171a;color:#f2f2f0;border-radius:12px;padding:12px 14px;font-size:13px}
-.mrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.mrow b{font:500 22px "DM Sans",sans-serif}
-.hot{color:#ff7a4a}
-.pill{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(255,90,31,.18)}
-.toast{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;background:var(--bg);font-size:13px;font-weight:500;border:1px solid var(--line)}
-.toast i.ok{width:16px;height:16px;border-radius:50%;background:#2e9d5b;flex:none;position:relative}
-.toast i.ok::after{content:"";position:absolute;left:5px;top:3px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.alert{border-radius:12px;overflow:hidden;background:#16171a;color:#f2f2f0}
-.ah{background:#ef6b63;color:#16171a;padding:10px 14px;font:500 16px "DM Sans",sans-serif}
-.ah small{display:block;font:500 12px Inter,sans-serif}
-.ab{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
-.ab .t{font:500 20px "DM Sans",sans-serif}
-.btn2{background:#ef6b63;color:#16171a;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600}
-.climb{font-size:12px;color:var(--mute);line-height:1.8}
-.climb span{color:var(--ink);font-weight:600;margin-right:4px}
-.climb b{color:var(--or);font-weight:600}
-.climb i{font-style:normal;white-space:nowrap;margin-right:6px}
-.mq{font-weight:600;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{padding:4px 9px;border-radius:8px;border:1px solid #3a3b40;font-size:12px}
-.chips .on{border-color:#ff7a4a;color:#ff7a4a}
+/* 01 */
+.qc-chain{margin:26px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;font-family:var(--display);font-weight:700;font-size:clamp(18px,1.9vw,22px);letter-spacing:-0.015em;color:var(--faint)}
+.qc-chain li{display:flex;align-items:center;gap:6px}
+.qc-chain li + li::before{content:"→";font-weight:400;color:var(--line)}
+.qc-chain li.is-on{color:var(--ink)}
+.qc-chain li.is-on::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:2px}
+.hook .stat{font-size:clamp(34px,4vw,50px);white-space:nowrap}
+.hook .stat small{font-size:.42em;letter-spacing:-0.01em;color:var(--sub);font-weight:500}
 
-/* what changed */
-.imp{margin-top:28px;display:grid;gap:10px}
-.ir{display:grid;grid-template-columns:minmax(0,1.2fr) auto auto minmax(0,1.3fr);gap:14px;align-items:center;padding:14px 18px;border-radius:12px;background:var(--soft);font-size:15px}
-.il{color:var(--mute);font-size:14px}
-.old{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--or)}
-.arr{color:var(--or)}
-.nw{font-weight:600}
-.yarn{margin-top:28px}
-.bar{position:relative;height:44px;margin-top:10px;border-radius:10px;background:var(--soft);overflow:hidden;display:flex;align-items:center;gap:10px;padding:0 14px}
-.bar span{position:absolute;left:0;top:0;bottom:0;background:light-dark(#d9d9d6,#333)}
-.bar.new span{background:var(--or)}
-.bar b,.bar em{position:relative;font-size:14px}
-.bar em{font-style:normal;color:var(--mute);margin-left:auto}
-.bar.new b{color:#fff}
-@media(max-width:700px){
-  .chain{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
-  .chain li:nth-child(2) .who::after{display:none}
-  .fd,.sol>li{grid-template-columns:1fr;gap:16px}
-  .flows{grid-template-columns:1fr}
-  .ir{grid-template-columns:1fr auto auto;row-gap:4px}
-  .il{grid-column:1/-1}
+/* 02 field */
+.qc-field{margin-top:24px;display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:12px}
+.qc-ph{margin:0;position:relative;border-radius:14px;overflow:hidden;background:var(--panel)}
+.qc-ph img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.qc-ph--gate{grid-row:span 2}
+.qc-ph--gate img{aspect-ratio:auto}
+.qc-ph figcaption{position:absolute;left:12px;bottom:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;padding:5px 10px}
+.qc-field .qc-ph:nth-child(4){grid-column:2/span 2}
+.qc-field .qc-ph:nth-child(4) img{aspect-ratio:21/9}
+.qc-four{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px)}
+.qc-four li{border-top:1px solid var(--ink);padding-top:12px;font-size:14px;line-height:1.5;color:var(--sub)}
+.qc-four b{display:block;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-0.01em;color:var(--ink);margin-bottom:4px}
+
+/* 03 */
+.qc-rounds{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px)}
+.qc-round{border-top:1px solid var(--ink);padding-top:14px}
+.qc-round .qc-k{color:var(--accent)}
+.qc-round ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:q}
+.qc-round li{counter-increment:q;display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--body)}
+.qc-round li::before{content:counter(q,decimal-leading-zero);font-family:var(--mono);font-size:11.5px;color:var(--faint);padding-top:2px}
+.qc-map{margin:48px 0 0;padding:clamp(18px,3vw,30px);border-radius:16px;background:var(--panel)}
+.qc-map__hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 24px;padding-bottom:18px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.qc-map__key{font-size:13.5px;color:var(--sub)}
+.qc-map__g{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr) 76px minmax(0,1fr);grid-template-areas:"a ab b bc c" ". . bd . ." ". . d de e";align-items:center}
+.qc-map__n{min-width:0;border-radius:12px;background:#fff;border:1px solid var(--line);padding:12px 14px}
+.qc-map__n b{display:block;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-0.01em;color:var(--ink)}
+.qc-map__n small{display:block;margin-top:2px;font-size:13px;color:var(--sub)}
+.qc-map__n.is-hub{border-color:var(--accent);background:var(--v-soft)}
+.qc-map__n.is-hub b{color:var(--accent)}
+.qc-map__a{position:relative;height:1px;margin:0 8px;background:var(--faint)}
+.qc-map__a::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid var(--faint);border-right:1px solid var(--faint);transform:rotate(45deg)}
+.qc-map__a em{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.qc-map__a.is-v{justify-self:center;width:1px;height:40px;margin:8px 0}
+.qc-map__a.is-v::after{right:-3px;top:auto;bottom:0;transform:rotate(135deg)}
+.qc-map__a.is-v em{left:12px;right:auto;bottom:auto;top:50%;transform:translateY(-50%)}
+@media (max-width:620px){.qc-map__g{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr)}.qc-map__a{margin:0 3px}.qc-map__a:not(.is-v) em{display:none}.qc-map__n{padding:9px 8px}.qc-map__n b{font-size:13px}.qc-map__n small{font-size:11px}}
+
+/* 04 people */
+.qc-ppl{margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.qc-p{display:block;padding:0;border:0;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.qc-p__img{position:relative;display:block;border-radius:14px;overflow:hidden;background:var(--panel)}
+.qc-p__img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.02);transition:filter .35s ease,transform .5s ease}
+.qc-p__img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 58%);opacity:0;transition:opacity .3s ease}
+.qc-p__q{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;font-family:var(--display);font-weight:700;font-size:clamp(16px,1.6vw,19px);line-height:1.2;letter-spacing:-0.015em;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease}
+.qc-p__n{display:block;margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+.qc-p.is-on .qc-p__img img{filter:none;transform:scale(1.03)}
+.qc-p.is-on .qc-p__img::after,.qc-p.is-on .qc-p__q{opacity:1}
+.qc-p.is-on .qc-p__q{transform:none}
+.qc-p.is-on .qc-p__n{color:var(--ink)}
+.qc-depts{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
+.qc-depts div{border-top:1px solid var(--line);padding-top:12px;font-size:14.5px;line-height:1.5;color:var(--body)}
+.qc-depts .qc-k{margin-bottom:5px}
+
+/* segmented control (light) */
+.qc-seg{display:inline-flex;gap:4px;padding:4px;background:var(--panel);border-radius:999px}
+.qc-seg button{border:0;background:none;font:500 14px var(--sans);color:var(--sub);padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .2s ease,color .2s ease}
+.qc-seg button[aria-selected="true"]{background:var(--ink);color:#fff}
+
+/* 05 journey */
+.qc-jt{margin-top:24px}
+.qc-steps{margin:16px 0 0;padding:0;list-style:none;counter-reset:st}
+.qc-steps li{counter-increment:st;display:grid;grid-template-columns:28px 62px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--body);animation:qcin .35s ease both}
+.qc-steps li:last-child{border-bottom:1px solid var(--line)}
+.qc-steps li::before{content:counter(st,decimal-leading-zero);font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+.qc-steps .ln{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+.qc-steps .tx b{font-weight:500;color:var(--ink)}
+.qc-steps em{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--alert);background:var(--alert-soft);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.qc-steps li.good em,.qc-steps li.good::after{display:none}
+.qc-steps li.good .tx::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:2px}
+.qc-steps li:nth-child(2){animation-delay:.04s}.qc-steps li:nth-child(3){animation-delay:.08s}.qc-steps li:nth-child(4){animation-delay:.12s}.qc-steps li:nth-child(5){animation-delay:.16s}.qc-steps li:nth-child(6){animation-delay:.2s}.qc-steps li:nth-child(7){animation-delay:.24s}.qc-steps li:nth-child(8){animation-delay:.28s}
+.qc-steps[hidden]{display:none}
+@keyframes qcin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* 06 */
+.qc-dfi{margin-top:24px;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:clamp(14px,2vw,24px);align-items:stretch}
+.qc-dfi > div{border-top:1px solid var(--ink);padding-top:12px}
+.qc-dfi p{margin-top:8px;font-size:15px;line-height:1.55;color:var(--body)}
+.qc-dfi .is-key{border-top:0;padding:16px 18px;border-radius:16px;background:var(--accent)}
+.qc-dfi .is-key .qc-k{color:rgba(255,255,255,.7)}
+.qc-dfi .is-key p{color:#fff;font-family:var(--display);font-weight:700;font-size:clamp(20px,2vw,24px);line-height:1.2;letter-spacing:-0.02em}
+.qc-aff{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.qc-aff > div{border-radius:14px;background:var(--panel);padding:14px 16px}
+.qc-aff ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.qc-aff li{font-size:13px;line-height:1.3;color:var(--ink);background:#fff;border-radius:999px;padding:6px 11px}
+
+/* 07 isometric dominoes */
+.qc-dom{position:relative;margin:24px 0 0;border-radius:16px;background:var(--panel);overflow:hidden}
+.qc-dom__stage{height:clamp(260px,30vw,330px);display:flex;align-items:center;justify-content:center}
+.qc-dom__floor{--W:16px;--D:72px;--H:128px;--gap:92px;position:relative;width:calc(var(--gap)*3 + var(--W) + 120px);height:180px;transform-style:preserve-3d;transform:translate(-10px,30px) rotateX(58deg) rotateZ(-38deg)}
+.qc-dom__floor::before{content:"";position:absolute;left:-40px;top:20px;right:-60px;height:120px;border-radius:60px;background:rgba(0,0,0,.05)}
+.qc-db{position:absolute;left:calc(var(--i) * var(--gap));top:40px;width:var(--W);height:var(--D);transform-style:preserve-3d;transform-origin:100% 50% 0;
+  transition:transform .42s cubic-bezier(.55,0,.8,.45);transition-delay:calc(var(--i) * .36s);
+  --fc:#fff;--sc:#D9D8D2;--tc:#ECEBE6;--pip:#2B2A28}
+.qc-db i{position:absolute;left:0;top:0;display:block;border:1px solid rgba(43,42,40,.18);backface-visibility:visible}
+.qc-db .f{width:var(--H);height:var(--D);background:var(--fc);transform-origin:0 0;transform:rotateY(-90deg)}
+.qc-db .f::before,.qc-db .f::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--pip)}
+.qc-db .f::before{left:26%}.qc-db .f::after{left:68%}
+.qc-db .s{width:var(--W);height:var(--H);background:var(--sc);top:var(--D);transform-origin:0 0;transform:rotateX(90deg)}
+.qc-db .t{width:var(--W);height:var(--D);background:var(--tc);transform:translateZ(var(--H))}
+.qc-db:nth-child(1){--fc:#6A46FF;--sc:#4F2FD6;--tc:#8A6EFF;--pip:#fff}
+.qc-db:nth-child(4){--fc:#F7D9D6;--sc:#E7B5B0;--tc:#FBE8E6;--pip:#C9261B}
+.qc-dom.is-fall .qc-db{transform:rotateY(36deg)}
+.qc-dom.is-fall .qc-db:nth-child(4){transform:rotateY(90deg)}
+.qc-dom__labels{margin:0;padding:0 clamp(16px,3vw,28px) 22px;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:dl}
+.qc-dom__labels li{counter-increment:dl;font-size:13.5px;line-height:1.4;color:var(--sub)}
+.qc-dom__labels b{display:block;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-0.01em;color:var(--ink)}
+.qc-dom__labels b::before{content:counter(dl,decimal-leading-zero) " ";font-family:var(--mono);font-weight:400;font-size:11px;color:var(--faint)}
+.qc-dom__labels li:first-child b{color:var(--accent)}
+.qc-dom__labels li.is-end b{color:var(--alert)}
+.qc-dom__re{position:absolute;right:14px;top:14px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:500 12.5px var(--sans);padding:7px 12px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+
+/* 08 */
+.qc-mx{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+.qc-mx__plot{position:relative;aspect-ratio:4/3;border-left:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 0 28px 22px}
+.qc-mx__q{position:absolute;z-index:1;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:10px 12px}
+.qc-mx__q.is-hot{color:var(--accent)}
+.qc-mx__y{position:absolute;z-index:1;left:-22px;top:0;transform:rotate(-90deg) translateX(-100%);transform-origin:0 0;white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.qc-mx__x{position:absolute;z-index:1;right:0;bottom:-24px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.qc-pt{position:absolute;z-index:2;left:var(--x);top:var(--y);transform:translate(-6px,-50%);display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 0;cursor:pointer;font:500 15px var(--sans);color:var(--sub)}
+.qc-pt::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--faint);flex:none}
+.qc-pt:hover,.qc-pt.is-on{color:var(--ink)}
+.qc-pt.is-pick{color:var(--accent);font-weight:600}
+.qc-pt.is-pick::before{background:var(--accent);box-shadow:0 0 0 5px rgba(106,70,255,.16)}
+.qc-mx__tip{font-family:var(--display);font-weight:700;font-size:clamp(18px,1.9vw,22px);line-height:1.3;letter-spacing:-0.015em;color:var(--ink)}
+.qc-pull{margin-top:clamp(36px,5vw,52px);border-top:1px solid var(--ink);padding-top:18px}
+.qc-strike{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-family:var(--display);font-weight:700;font-size:clamp(22px,2.8vw,32px);color:var(--ink);letter-spacing:-0.025em}
+.qc-strike i{font-style:normal;font-weight:500;color:var(--faint)}
+.qc-strike s{color:var(--alert);text-decoration-thickness:3px}
+.qc-pull p{margin-top:14px;font-size:16.5px;line-height:1.6;color:var(--body);max-width:60ch}
+.qc-pull p b{font-weight:500;color:var(--ink)}
+
+/* 09 */
+.qc-hmw{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
+.qc-hmw li{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.5vw,29px);line-height:1.12;letter-spacing:-0.025em;color:var(--ink);border-top:2px solid var(--accent);padding-top:14px}
+.qc-hmw span{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.1em;color:var(--accent);margin-bottom:10px}
+
+/* 10 */
+.qc-ba{margin-top:24px;border-top:1px solid var(--line)}
+.qc-ba__row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.qc-ba ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;align-items:center}
+.qc-ba li{font-size:14.5px;color:var(--sub)}
+.qc-ba li + li::before{content:"→";margin:0 10px;color:var(--faint)}
+.qc-ba__row.is-after .qc-k{color:var(--accent)}
+.qc-ba__row.is-after li{color:var(--ink);font-weight:500}
+.qc-ba__row.is-after li:last-child{color:var(--accent)}
+
+/* ---------- product sections: dashboard dark ---------- */
+.qc-dk{margin-top:24px;border-radius:26px;background:var(--dk);color:var(--dk-ink);padding:clamp(14px,2.4vw,26px)}
+.qc-loop{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.qc-loop li{border-radius:20px;background:var(--dk-card);padding:14px 14px 16px;font-size:12.5px;color:var(--dk-sub);line-height:1.35}
+.qc-loop span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--dk-sub);opacity:.7}
+.qc-loop b{display:block;margin:18px 0 3px;font-family:var(--display);font-weight:700;font-size:16.5px;letter-spacing:-0.01em;color:var(--dk-ink)}
+.qc-loop li.is-alert b{color:var(--dk-red)}
+.qc-loop li.is-own{background:var(--dk-v)}
+.qc-loop li.is-own,.qc-loop li.is-own span{color:rgba(255,255,255,.75)}
+.qc-loop li.is-own b{color:#fff}
+.qc-loop li.is-ok b{color:var(--dk-lime)}
+.qc-dk__note{margin:12px 4px 0;font-size:13px;color:var(--dk-sub)}
+.qc-dk__vid{margin-top:14px;aspect-ratio:16/7;border-radius:20px;background:var(--dk-card);display:flex;align-items:center;justify-content:center;padding:16px;text-align:center}
+.qc-dk__vid span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5d5d66}
+.qc-live{margin-top:14px;border-radius:20px;overflow:hidden;background:var(--dk-card)}
+.qc-live__bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;font-size:13px;color:var(--dk-sub)}
+.qc-live__bar span{display:flex;align-items:center;gap:9px;color:var(--dk-ink)}
+.qc-live__bar i{width:8px;height:8px;border-radius:50%;background:var(--dk-lime);box-shadow:0 0 0 4px rgba(212,255,58,.14)}
+.qc-live__bar a{color:var(--dk-v5)}
+.qc-live__frame{position:relative;aspect-ratio:16/10;background:#000}
+.qc-live__frame > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:.45}
+.qc-live__frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.qc-live__go{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.25));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit;padding:20px;text-align:center}
+.qc-live__go span{font-family:var(--display);font-weight:700;font-size:clamp(17px,1.8vw,20px);color:#000;background:var(--dk-ink);border-radius:999px;padding:12px 22px;transition:transform .2s ease}
+.qc-live__go small{max-width:42ch;font-size:13.5px;line-height:1.45;color:#c9c9d1}
+.qc-live__go:hover span{transform:scale(1.04)}
+
+/* dark pills (dashboard nav) */
+.qc-pills{display:inline-flex;flex-wrap:wrap;gap:6px}
+.qc-pills button{border:0;cursor:pointer;font:500 14px var(--sans);color:var(--dk-sub);background:var(--dk-card);border-radius:999px;padding:10px 18px;transition:background .2s ease,color .2s ease}
+.qc-pills button:hover{color:var(--dk-ink)}
+.qc-pills button[aria-selected="true"],.qc-pills button[aria-pressed="true"]{background:var(--dk-ink);color:#000}
+.qc-pills--sm{margin-top:18px}.qc-pills--sm button{padding:8px 15px;font-size:13.5px}
+.qc-pair{margin-top:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center;padding:0 clamp(4px,1vw,12px) clamp(4px,1vw,12px);animation:qcin .3s ease}
+.qc-pair[hidden]{display:none}
+.qc-pair--wide{grid-template-columns:1fr;align-items:start}
+.qc-pf{font-family:var(--display);font-weight:700;font-size:clamp(19px,2vw,23px);line-height:1.25;letter-spacing:-0.015em;color:var(--dk-sub)}
+.qc-pf + .qc-pf{margin-top:18px}
+.qc-pf span{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#6c6c76;margin-bottom:6px}
+.qc-pf.is-fix{color:var(--dk-ink)}
+.qc-pf.is-fix span{color:var(--dk-lime)}
+.qc-co{margin:20px 0 0;padding:0;list-style:none;counter-reset:co;display:grid;gap:10px}
+.qc-co li{counter-increment:co;display:flex;gap:10px;align-items:baseline;font-size:14.5px;color:var(--dk-sub)}
+.qc-co li::before{content:counter(co);flex:none;width:20px;height:20px;border-radius:50%;background:var(--dk-v);color:#fff;font:500 11px/20px var(--sans);text-align:center}
+.qc-pair__dev{margin:0}
+.dev{position:relative;max-width:250px;margin:0 auto;border-radius:34px;background:#1c1c1f;padding:9px;box-shadow:0 0 0 1px #2a2a30}
+.dev img{display:block;width:100%;height:auto;border-radius:26px}
+.qc-n{position:absolute;right:calc(100% + 14px);top:var(--y);transform:translateY(-50%);width:22px;height:22px;border-radius:50%;
+  background:var(--dk-v);color:#fff;font:500 11.5px/22px var(--sans);font-style:normal;text-align:center}
+.qc-n::after{content:"";position:absolute;left:100%;top:50%;width:14px;height:1px;background:var(--dk-v)}
+.qc-shot{display:block;width:100%;height:auto;border-radius:18px}
+.qc-ds{margin-top:16px;font-size:14px;color:var(--sub)}
+.qc-ds a{color:var(--accent)}
+
+/* escalation */
+.qc-esc{border-radius:22px;background:var(--dk-card);padding:clamp(16px,2.4vw,22px)}
+.qc-esc__clock b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(48px,5vw,64px);letter-spacing:-0.04em;line-height:1;color:var(--dk-ink);font-variant-numeric:tabular-nums}
+.qc-esc__clock b span{color:#5d5d66}
+.qc-esc__clock p{margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--dk-sub);min-height:2.9em}
+.qc-esc.is-owned .qc-esc__clock p{color:var(--dk-lime)}
+.qc-esc input{width:100%;margin:12px 0 4px;accent-color:var(--dk-v)}
+.qc-esc__chain{margin:10px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.qc-esc__chain li{border-radius:14px;background:var(--dk-2);padding:10px;font-size:12.5px;font-weight:500;line-height:1.3;color:#6c6c76;transition:background .25s ease,color .25s ease}
+.qc-esc__chain span{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;margin-bottom:6px}
+.qc-esc__chain li.is-on{background:#2a1c1b;color:var(--dk-ink)}
+.qc-esc__chain li.is-on span{color:var(--dk-red)}
+.qc-esc.is-owned .qc-esc__chain li.is-on{background:#232b0c}
+.qc-esc.is-owned .qc-esc__chain li.is-on span{color:var(--dk-lime)}
+.qc-esc__own{margin-top:12px;width:100%;border:0;border-radius:999px;background:var(--dk-red);color:#000;font:500 15px var(--sans);padding:13px;cursor:pointer}
+.qc-esc.is-owned .qc-esc__own{background:var(--dk-lime)}
+
+/* 13 kpis */
+.qc-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qc-kpis > div{position:relative;border-radius:22px;background:var(--dk-card);padding:18px 20px 20px}
+.qc-kpi__l{display:block;font-size:13px;color:var(--dk-sub)}
+.qc-kpis b{display:block;margin-top:18px;font-family:var(--display);font-weight:700;font-size:clamp(40px,4.4vw,56px);letter-spacing:-0.04em;line-height:1;color:var(--dk-ink)}
+.qc-kpis b small{font-size:.5em;color:#6c6c76;letter-spacing:-0.02em}
+.qc-kpis p{margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--dk-sub)}
+.qc-kpis p i{display:inline-block;margin-left:8px;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6c6c76;border:1px solid #2e2e34;border-radius:999px;padding:1px 7px}
+.qc-kpi__bar{display:block;margin-top:14px;height:6px;border-radius:6px;background:var(--dk-2);overflow:hidden}
+.qc-kpi__bar i{display:block;height:100%;border-radius:6px;background:var(--dk-lime)}
+.qc-shot--dash{margin-top:10px;border-radius:22px}
+
+/* close */
+.qc-lessons{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:22px clamp(20px,3vw,36px)}
+.qc-lessons li{font-size:15.5px;line-height:1.55;color:var(--sub);border-top:1px solid var(--ink);padding-top:12px}
+.qc-lessons b{display:block;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-0.015em;color:var(--ink);margin-bottom:4px}
+
+@media (max-width:980px){
+  .qc-pair{grid-template-columns:1fr}
+  .qc-pair__dev{order:-1}
+  .qc-loop{grid-template-columns:repeat(3,1fr)}
+  .qc-kpis{grid-template-columns:1fr}
+}
+@media (max-width:840px){
+  .qc-cover{grid-template-columns:1fr;min-height:0}
+  .qc-cover__txt{padding-bottom:0}
+  .qc-cover__vis{justify-self:center;width:220px;margin-top:6px}
+  .qc-cover__chip{left:-70px}
+  .qc-field{grid-template-columns:1fr 1fr}
+  .qc-ph--gate{grid-row:auto;grid-column:1/-1}
+  .qc-ph--gate img{aspect-ratio:16/9}
+  .qc-field .qc-ph:nth-child(4){grid-column:1/-1}
+  .qc-four,.qc-esc__chain{grid-template-columns:1fr 1fr}
+  .qc-rounds,.qc-dfi,.qc-aff,.qc-hmw,.qc-mx,.qc-lessons{grid-template-columns:1fr}
+  .qc-ppl{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .qc-steps li{grid-template-columns:24px minmax(0,1fr);row-gap:4px}
+  .qc-steps li::before{grid-row:1/span 3}
+  .qc-steps .ln,.qc-steps .tx,.qc-steps em{grid-column:2;justify-self:start}
+  .qc-depts{grid-template-columns:1fr}
+  .qc-loop{grid-template-columns:1fr 1fr}
+  .qc-loop li:last-child{grid-column:1/-1}
+  .qc-four{grid-template-columns:1fr}
+  .qc-live__frame{aspect-ratio:4/5}
+  .qc-dom__labels{grid-template-columns:1fr 1fr;row-gap:14px}
+  .qc-dom__floor{transform:translate(-6px,20px) scale(.72) rotateX(58deg) rotateZ(-38deg)}
+  .qc-ba__row{grid-template-columns:1fr;gap:8px}
+  .qc-pills button{padding:9px 14px;font-size:13.5px}
+  .qc-n{right:calc(100% + 8px)}
+  .qc-n::after{width:8px}
+  .dev{max-width:210px}
+}
+@media (hover:none){.qc-p .qc-p__img img{filter:none}}
+@media (prefers-reduced-motion:reduce){
+  .qc-steps li,.qc-pair{animation:none}
+  .qc-db,.qc-p__img img,.qc-p__q{transition:none}
 }
 
-@media(max-width:960px){
-  .layout{grid-template-columns:1fr;margin-top:0}
-  .nav{position:sticky;top:0;z-index:5;padding:10px 0;margin:0 calc(-1*max(5vw,20px));padding-inline:max(5vw,20px);background:var(--bg);border-bottom:1px solid var(--line)}
-  .nav p{display:none}
-  .nav ol{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
-  .nav ol::-webkit-scrollbar{display:none}
-  .nav li{flex:0 0 auto;scroll-snap-align:start}
-  .nav a{display:flex;gap:6px;white-space:nowrap;padding:6px 0}
-  .sec{padding-top:64px;scroll-margin-top:64px}
-  .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .people,.roles,.photos{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .screens{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-  .screens li{flex:0 0 min(180px,46vw);scroll-snap-align:start}
+/* ---------- v3: Prruf-style product sections (light) ---------- */
+.stat small{font-size:.42em;letter-spacing:-0.01em;color:var(--sub);font-weight:500}
+.qc-link{color:var(--accent);border-bottom:1px solid transparent}
+.qc-link:hover{border-color:var(--accent)}
+.qc-video{display:block;width:100%;aspect-ratio:16/9;margin-top:26px;border-radius:16px;background:#0b0b0c;object-fit:cover;box-shadow:0 24px 50px -30px rgba(0,0,0,.45)}
+.qc-strip{margin:34px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.6vw,18px);counter-reset:sp}
+.qc-strip li{counter-increment:sp;font-size:13px;line-height:1.45;color:var(--sub)}
+.qc-strip img{display:block;width:100%;height:auto;border-radius:18px;border:5px solid #111;box-shadow:0 14px 28px -20px rgba(0,0,0,.45);background:#111}
+.qc-strip b{display:block;margin-top:12px;font-family:var(--display);font-weight:700;font-size:15.5px;letter-spacing:-0.01em;color:var(--ink)}
+.qc-strip b::before{content:counter(sp,decimal-leading-zero) "  ";font-family:var(--mono);font-weight:400;font-size:11px;color:var(--accent);white-space:pre}
+.qc-strip li:nth-child(2) b{color:var(--alert)}
+.qc-strip li:nth-child(3) b{color:var(--accent)}
+.qc-rows{margin-top:40px;display:flex;flex-direction:column;gap:clamp(48px,6vw,72px)}
+.qc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:center}
+.qc-row--flip .qc-row__vis{order:2}
+.qc-row--wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.qc-row__vis{margin:0}
+.qc-row__txt .qc-k{color:var(--faint)}
+.qc-row__h{margin-top:10px;font-family:var(--display);font-weight:700;font-size:clamp(21px,2.2vw,25px);letter-spacing:-0.02em;line-height:1.15;color:var(--ink)}
+.qc-row__txt p{margin-top:10px;font-size:16px;line-height:1.6;color:var(--sub);max-width:40ch}
+.qc-row .dev{max-width:240px;background:#111;box-shadow:0 22px 44px -26px rgba(0,0,0,.5)}
+.qc-win{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 24px 50px -30px rgba(0,0,0,.45)}
+.qc-seg--c{display:flex;width:max-content;margin:18px auto 0}
+.qc-seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.qc-fig{margin:28px 0 0}
+.qc-ds{margin-top:40px}
+.qc-esc{box-shadow:0 30px 60px -36px rgba(0,0,0,.55)}
+.qc-dfi{grid-template-columns:repeat(3,1fr)}
+@media (max-width:980px){.qc-strip{grid-template-columns:repeat(3,1fr);row-gap:24px}}
+@media (max-width:840px){
+  .qc-row,.qc-row--wide{grid-template-columns:1fr;gap:22px}
+  .qc-row--flip .qc-row__vis{order:0}
+  .qc-dfi{grid-template-columns:1fr}
 }
-@media(max-width:560px){
-  .nums,.ba,.pair,.two,.meta2{grid-template-columns:1fr;gap:20px}
-  .det{grid-template-columns:1fr;gap:16px}
-  .det img{max-width:220px}
-  table{font-size:14px}
-  td,th{padding-right:10px}
+@media (max-width:600px){
+  .qc-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * clamp(20px,3vw,44px));padding-right:clamp(20px,3vw,44px);scrollbar-width:none}
+  .qc-strip::-webkit-scrollbar{display:none}
+  .qc-strip li{flex:0 0 46%;scroll-snap-align:start}
+  .qc-row .dev{max-width:210px}
 }
-/* left sidebar nav, same as Prruf */
-.nav .back,.nav .sb-foot{display:none}
-.nav .back::before{content:none}
-@media(min-width:961px){
-  .page{max-width:none;margin:0 0 0 280px;padding:0 64px 0 24px}
-  .page>*{max-width:920px}
-  .top a:first-child{visibility:hidden}
-  .layout{display:block;margin-top:0}
-  .nav{position:fixed;left:0;top:0;width:280px;height:100vh;box-sizing:border-box;padding:32px;display:flex;flex-direction:column;background:var(--bg);z-index:10;overflow-y:auto}
-  .nav .back{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);text-decoration:none;margin-bottom:32px;transition:color .2s}
-  .nav .back:hover{color:var(--ink)}
-  .nav .sb-foot{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--body)}
-  .nav .sb-foot span+span{font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:var(--mute)}
+
+.qc-row .dev{max-width:220px}
+.qc-row--wide{grid-template-columns:1fr;gap:22px}
+.qc-row--wide .qc-row__vis{order:2}
+.qc-row--wide .qc-row__txt p{max-width:60ch}
+
+/* v4: brief, team, features, gallery, system */
+.qc-brief{margin:30px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,36px)}
+.qc-brief div{border-top:1px solid var(--line);padding:14px 0 18px}
+.qc-brief dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.qc-brief dd{margin:8px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.qc-teamhd{margin-top:34px;border-top:1px solid var(--ink);padding-top:14px}
+.qc-team{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.qc-team li{display:flex;flex-direction:column;border-radius:16px;background:var(--panel);padding:16px}
+.qc-av{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e4e2dc;font-family:var(--mono);font-size:12px;color:var(--sub);margin-bottom:14px}
+.qc-team li.is-me .qc-av{background:var(--accent);color:#fff}
+.qc-team b{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-0.01em;color:var(--ink)}
+.qc-team em{font-style:normal;margin-top:2px;font-size:13.5px;font-weight:500;color:var(--ink)}
+.qc-team li.is-me em{color:var(--accent)}
+.qc-team small{margin-top:8px;font-size:13px;line-height:1.45;color:var(--sub)}
+.qc-f{margin-top:clamp(40px,5vw,60px);border-top:1px solid var(--ink);padding-top:20px}
+.qc-f__hd{display:flex;align-items:baseline;gap:16px}
+.qc-f__n{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.qc-f__h{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.4vw,28px);letter-spacing:-0.02em;line-height:1.15;color:var(--ink)}
+.qc-f__meta{margin:22px 0 0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.2fr);gap:clamp(14px,2vw,24px)}
+.qc-f__meta dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.qc-f__meta dd{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--sub)}
+.qc-f__meta dd b{color:var(--ink);font-weight:600}
+.qc-f__meta .is-why{border-left:2px solid var(--accent);padding-left:14px}
+.qc-f__meta .is-why dt{color:var(--accent)}
+.qc-f__meta .is-why dd{color:var(--ink)}
+.qc-f__vis{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center}
+.qc-f__vis:not(:has(.qc-f__esc)){grid-template-columns:1fr}
+.qc-ph3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
+.qc-f__vis:not(:has(.qc-f__esc)) .qc-ph3{max-width:600px}
+.qc-ph2{margin:0;min-width:0}
+.qc-ph2 .dev{max-width:none;background:#111;padding:6px;border-radius:26px;box-shadow:0 18px 36px -24px rgba(0,0,0,.5)}
+.qc-ph2 .dev img{border-radius:20px}
+.qc-ph2 figcaption{margin-top:12px;text-align:center;font-size:13px;color:var(--sub)}
+.qc-seg--s{padding:3px}.qc-seg--s button{padding:6px 12px;font-size:13px}
+.qc-f__esc .qc-k{display:block;margin-bottom:10px;color:var(--faint)}
+.qc-f__esc .qc-esc__chain{grid-template-columns:1fr 1fr}
+.qc-dt .qc-seg{margin-bottom:16px;flex-wrap:wrap}
+.qc-dt .cap{margin-top:12px}
+.qc-gal{margin-top:30px;display:flex;flex-direction:column;gap:clamp(28px,4vw,40px)}
+.qc-gal__row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(16px,3vw,36px);border-top:1px solid var(--line);padding-top:18px}
+.qc-gal__who b{display:block;margin-top:8px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-0.015em;color:var(--ink)}
+.qc-gal__who small{display:block;margin-top:6px;font-size:13.5px;line-height:1.45;color:var(--sub)}
+.qc-gal ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
+.qc-gal img{display:block;width:100%;height:auto;border-radius:16px;border:4px solid #111;background:#111}
+.qc-gal li span{display:block;margin-top:8px;font-size:12.5px;color:var(--sub)}
+.qc-dgrid{margin-top:clamp(36px,5vw,52px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.qc-dgrid figure{margin:0}
+.qc-dgrid figcaption{margin-top:10px;font-size:13.5px;color:var(--sub)}
+.qc-dgrid figcaption b{color:var(--ink);font-weight:600;margin-right:6px}
+.qc-dsb{background:#000}
+@media (max-width:980px){
+  .qc-brief{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qc-team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qc-f__meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qc-f__vis{grid-template-columns:1fr}
+  .qc-gal__row{grid-template-columns:1fr}
 }
+@media (max-width:620px){
+  .qc-brief{grid-template-columns:1fr}
+  .qc-f__meta{grid-template-columns:1fr}
+  .qc-ph3{gap:8px}
+  .qc-ph2 .dev{padding:4px;border-radius:18px}.qc-ph2 .dev img{border-radius:14px}
+  .qc-ph2 figcaption{font-size:11.5px}
+  .qc-gal ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qc-dgrid{grid-template-columns:1fr}
+}
+
+/* v5 */
+.qc-f__vis:has(.qc-f__esc){align-items:stretch}
+.qc-f__esc{display:flex;flex-direction:column}
+.qc-f__esc .qc-esc{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-radius:26px}
+.qc-f__esc .qc-esc .qc-k{display:block;margin:0;color:var(--dk-sub)}
+.qc-f__esc .qc-esc__chain{margin:0}
+.qc-f__esc .qc-esc input{margin:0}
+.qc-f__escCap{margin-top:12px;text-align:center;font-size:13px;color:var(--sub)}
+.qc-ph2 figcaption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qc-ch{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qc-ch li{min-width:0}
+.qc-ch button{position:relative;overflow:hidden;width:100%;height:100%;text-align:left;border:0;cursor:pointer;border-radius:14px;background:var(--panel);padding:14px 16px 16px;font:inherit;color:var(--sub);transition:background .25s ease,color .25s ease}
+.qc-ch button:hover{background:#ebe9e3}
+.qc-ch__n{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.qc-ch b{display:block;margin-top:6px;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-0.01em;color:var(--ink)}
+.qc-ch button>span:last-of-type{display:block;margin-top:4px;font-size:13.5px;line-height:1.45}
+.qc-ch i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.qc-ch button.is-on{background:#0b0b0c;color:#c9c9d1}
+.qc-ch button.is-on b{color:#fff}
+.qc-ch button.is-on .qc-ch__n{color:var(--dk-lime)}
+.qc-sc{margin-top:28px}
+.qc-sc .qc-seg{flex-wrap:wrap}
+.qc-sc__p{margin-top:22px;border-radius:20px;background:var(--panel);padding:clamp(18px,3vw,30px)}
+.qc-sc__who{font-size:15px;line-height:1.5;color:var(--sub);margin-bottom:20px}
+.qc-sc__who b{color:var(--ink);font-weight:600}
+.qc-sc__ph{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
+.qc-sc__ph img{display:block;width:100%;height:auto;border-radius:18px;border:5px solid #111;background:#111;box-shadow:0 18px 30px -22px rgba(0,0,0,.5)}
+.qc-sc__ph li span{display:block;margin-top:10px;text-align:center;font-size:13px;color:var(--sub)}
+.qc-sc .qc-dgrid{margin-top:0}
+@media (max-width:980px){.qc-ch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.qc-ch{grid-template-columns:1fr}.qc-sc__ph{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qc-f__vis:has(.qc-f__esc){grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px)}
+.qc-f__esc .qc-esc{gap:10px;padding:18px}
+.qc-f__esc .qc-esc__clock b{font-size:clamp(38px,3.6vw,48px)}
+.qc-f__esc .qc-esc__clock p{margin-top:6px;font-size:12.5px;min-height:2.9em}
+.qc-f__esc .qc-esc__chain{gap:5px}
+.qc-f__esc .qc-esc__chain li{padding:7px 9px;font-size:12px;border-radius:12px}
+.qc-f__esc .qc-esc__chain span{margin-bottom:3px;font-size:10px}
+.qc-f__esc .qc-esc__own{margin-top:0;padding:10px;font-size:13.5px}
+@media (max-width:980px){.qc-f__vis:has(.qc-f__esc){grid-template-columns:1fr}.qc-f__esc .qc-esc{min-height:0}}
+@media (max-width:620px){.qc-ph2 figcaption{white-space:normal}}
+
+/* v6 design system band */
+.qc-dsx{--x-bg:#000;--x-card:#19191c;--x-card2:#242428;--x-ink:#f5f5f7;--x-sub:#9b9ba5;--x-line:#2a2a30;--x-lime:#d4ff3a;--x-onlime:#0b0b0c;--x-vio:#7b5cff;--x-red:#ef6b63;--x-redbg:#2a1c1b;
+  font-family:"DM Sans",var(--sans);background:var(--x-bg);color:var(--x-ink);border-top:0;margin-right:calc(-1 * clamp(20px,3vw,44px));padding:clamp(34px,5vw,64px) clamp(20px,4vw,56px) clamp(34px,5vw,56px);border-radius:32px 0 0 32px;transition:background .5s ease,color .5s ease}
+.qc-dsx[data-mode="day"]{--x-bg:#f2f2f5;--x-card:#ffffff;--x-card2:#e7e7ec;--x-ink:#0b0b0c;--x-sub:#5d5d66;--x-line:#dcdce2;--x-lime:#c6f432;--x-vio:#6a46ff;--x-red:#d9473c;--x-redbg:#fbe7e5}
+.qc-dsx *{transition:background-color .5s ease,color .5s ease,border-color .5s ease}
+.qc-dsx__top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.qc-dsx .eyebrow{color:var(--x-lime)}
+.qc-dsx[data-mode="day"] .eyebrow{color:var(--x-vio)}
+.qc-dsx__mode{display:inline-flex;padding:4px;border-radius:999px;background:var(--x-card)}
+.qc-dsx__mode button{border:0;background:none;font:500 13.5px "DM Sans",var(--sans);color:var(--x-sub);padding:8px 16px;border-radius:999px;cursor:pointer}
+.qc-dsx__mode button[aria-pressed="true"]{background:var(--x-ink);color:var(--x-bg)}
+.qc-dsx__h{margin-top:22px;font-weight:600;font-size:clamp(38px,6.2vw,84px);line-height:.98;letter-spacing:-0.045em;max-width:13ch}
+.qc-dsx__h em{font-style:normal;color:var(--x-sub)}
+.qc-dsx__lede{margin-top:22px;max-width:56ch;font-size:16.5px;line-height:1.55;color:var(--x-sub)}
+.qc-dsx__k{margin-top:clamp(48px,6vw,72px);margin-bottom:18px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--x-sub);display:flex;align-items:center;gap:14px}
+.qc-dsx__k::after{content:"";flex:1;height:1px;background:var(--x-line)}
+.qc-sw{display:flex;gap:10px;height:clamp(240px,26vw,300px)}
+.qc-sw__i{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;border:0;cursor:pointer;border-radius:26px;background:var(--c);color:var(--o);padding:20px;overflow:hidden;transition:flex .55s cubic-bezier(.2,.8,.2,1),background-color .5s ease}
+.qc-sw__i.is-on{flex:3.2}
+.qc-sw__i b{font-weight:600;font-size:clamp(18px,1.8vw,24px);letter-spacing:-0.02em}
+.qc-sw__m{font-size:clamp(28px,3.4vw,46px);font-weight:600;letter-spacing:-0.04em;line-height:1;margin-top:4px;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease;max-height:0}
+.qc-sw__i small{font-size:14px;line-height:1.45;max-width:34ch;margin-top:10px;opacity:0;max-height:0;transition:opacity .4s ease}
+.qc-sw__i code{position:absolute;top:20px;left:20px;font-family:var(--mono);font-size:11.5px;opacity:.75}
+.qc-sw__i.is-on .qc-sw__m{opacity:1;transform:none;max-height:2em;margin-bottom:2px}
+.qc-sw__i.is-on small{opacity:.85;max-height:6em}
+.qc-sw__i:last-child{box-shadow:inset 0 0 0 1px var(--x-line)}
+.qc-ty{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.qc-ty__big span{display:block;font-weight:500;font-size:clamp(110px,15vw,210px);line-height:.85;letter-spacing:-0.06em;font-variant-numeric:tabular-nums}
+.qc-ty__big small{display:block;margin-top:18px;max-width:34ch;font-size:14.5px;line-height:1.5;color:var(--x-sub)}
+.qc-ty__scale{margin:0;padding:0;list-style:none}
+.qc-ty__scale li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--x-line);line-height:1.2}
+.qc-ty__scale li span{flex:none;font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:.06em;color:var(--x-sub)}
+.qc-pg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.qc-pg__col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.qc-pg__row{display:flex;flex-wrap:wrap;gap:10px}
+.qc-pill{height:48px;border:0;border-radius:999px;padding:0 22px;font:500 15px "DM Sans",var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .15s ease}
+.qc-pill:active{transform:scale(.96)}
+.qc-pill--ink{background:var(--x-ink);color:var(--x-bg)}
+.qc-pill--lime{background:var(--x-lime);color:#0b0b0c}
+.qc-pill--red{background:var(--x-red);color:#0b0b0c}
+.qc-pill--red i{width:7px;height:7px;border-radius:50%;background:#0b0b0c}
+.qc-pg__chips{display:flex;flex-wrap:wrap;gap:8px}
+.qc-pg__chips button{width:48px;height:48px;border-radius:14px;border:1px solid var(--x-line);background:var(--x-card);color:var(--x-ink);font:500 15px "DM Sans",var(--sans);cursor:pointer}
+.qc-pg__chips button.is-on{background:var(--x-lime);border-color:var(--x-lime);color:#0b0b0c}
+.qc-pg__ans{display:flex;flex-direction:column;gap:8px}
+.qc-pg__ans button{min-height:48px;text-align:left;border-radius:14px;border:1px solid var(--x-line);background:var(--x-card);color:var(--x-ink);padding:0 16px;font:400 15px "DM Sans",var(--sans);cursor:pointer}
+.qc-pg__ans button.is-on{background:var(--x-ink);color:var(--x-bg);border-color:var(--x-ink)}
+.qc-al{border-radius:26px;background:var(--x-redbg);padding:22px 24px 24px;transition:background-color .4s ease}
+.qc-al__k{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--x-sub)}
+.qc-al__k i{width:8px;height:8px;border-radius:50%;background:var(--x-red)}
+.qc-al__n{margin-top:10px;font-weight:500;font-size:84px;line-height:.9;letter-spacing:-0.05em}
+.qc-al__t{margin-top:10px;font-size:15px;color:var(--x-sub);font-variant-numeric:tabular-nums}
+.qc-al__bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:20px}
+.qc-al__bar i{height:4px;border-radius:4px;background:var(--x-card2)}
+.qc-al__bar i:first-child{background:var(--x-red)}
+.qc-al.is-owned{background:var(--x-card)}
+.qc-al.is-owned .qc-al__k i,.qc-al.is-owned .qc-al__bar i:first-child,.qc-al.is-owned .qc-al__bar i:nth-child(2){background:var(--x-lime)}
+.qc-pg__note{font-size:13.5px;line-height:1.5;color:var(--x-sub)}
+.qc-pr{margin:clamp(48px,6vw,72px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--x-line)}
+.qc-pr li{position:relative;padding:22px 18px 0 0}
+.qc-pr li+li{padding-left:18px;border-left:1px solid var(--x-line)}
+.qc-pr b{display:block;font-weight:500;font-size:clamp(34px,3.6vw,52px);letter-spacing:-0.045em;line-height:1;color:var(--x-lime)}
+.qc-dsx[data-mode="day"] .qc-pr b{color:var(--x-vio)}
+.qc-pr b small{font-size:.45em;letter-spacing:-0.01em;margin-left:2px}
+.qc-pr span{display:block;margin-top:10px;font-size:14px;line-height:1.5;color:var(--x-sub)}
+.qc-dsx__foot{margin-top:36px}
+.qc-dsx__foot a{color:var(--x-ink);font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:980px){.qc-pr{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.qc-pr li:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:720px){
+  .qc-dsx{margin-left:calc(-1 * clamp(20px,3vw,44px));border-radius:0}
+  .qc-sw{flex-direction:column;height:auto}
+  .qc-sw__i{flex:none;min-height:64px;justify-content:center}
+  .qc-sw__i.is-on{flex:none;min-height:190px;justify-content:flex-end}
+  .qc-sw__i code{top:auto;bottom:auto;right:20px;left:auto}
+  .qc-sw__i.is-on code{top:20px}
+  .qc-ty,.qc-pg{grid-template-columns:1fr}
+}
+.qc-sw__i{font-family:"DM Sans",var(--sans)}
+.qc-dsx__h em:first-of-type{color:var(--x-lime)}
+.qc-dsx__h em:last-of-type{color:var(--x-vio)}
+.qc-dsx[data-mode="day"] .qc-dsx__h em:first-of-type{color:#5a7d00}
+.qc-al__bar i{background:rgba(255,255,255,.12)}
+.qc-dsx[data-mode="day"] .qc-al__bar i{background:rgba(0,0,0,.1)}
+
+/* v7 compact */
+.qc-dsx{padding:clamp(28px,3.6vw,44px) clamp(20px,3.4vw,44px)}
+.qc-dsx__h{margin-top:16px;font-size:clamp(30px,3.6vw,48px);line-height:1.02;letter-spacing:-0.04em;max-width:none}
+.qc-dsx__lede{margin-top:12px;font-size:15px}
+.qc-dsx__k{margin-top:34px;margin-bottom:14px}
+.qc-sw{height:clamp(150px,15vw,180px);gap:8px}
+.qc-sw__i{border-radius:20px;padding:16px}
+.qc-sw__i code{top:16px;left:16px;font-size:10.5px}
+.qc-sw__i b{font-size:clamp(15px,1.4vw,18px)}
+.qc-sw__m{font-size:clamp(22px,2.4vw,30px)}
+.qc-sw__i small{font-size:13px;margin-top:6px}
+.qc-sw__i.is-on{flex:2.6}
+.qc-dsx__two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.qc-ty{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.qc-ty__big span{font-size:clamp(64px,7vw,96px);line-height:.9}
+.qc-ty__scale li{padding:8px 0;gap:8px}
+.qc-ty__scale li:first-child{border-top:0}
+.qc-ty__scale li span{font-size:10px}
+.qc-dsx__two .qc-pg__row{gap:8px}
+.qc-dsx__two .qc-pill{height:44px;padding:0 18px;font-size:14px}
+.qc-dsx__two .qc-pg__chips{margin-top:10px;gap:6px}
+.qc-dsx__two .qc-pg__chips button{width:44px;height:44px;border-radius:12px;font-size:14px}
+.qc-al{margin-top:10px;border-radius:18px;padding:14px 16px}
+.qc-al__k{font-size:13.5px;color:var(--x-ink);font-weight:500}
+.qc-al__k em{margin-left:auto;font-style:normal;font-weight:400;color:var(--x-sub);font-variant-numeric:tabular-nums}
+.qc-al__t{margin-top:4px;font-size:13px}
+.qc-al__bar{margin-top:12px}
+.qc-pr{margin-top:34px}
+.qc-pr li{padding-top:16px}
+.qc-pr b{font-size:clamp(24px,2.4vw,32px)}
+.qc-pr span{margin-top:6px;font-size:13px;line-height:1.45}
+.qc-dsx__foot{margin-top:24px}
+@media (max-width:980px){.qc-dsx__two{grid-template-columns:1fr}}
+@media (max-width:720px){.qc-sw__i.is-on{min-height:140px}.qc-sw__i{min-height:52px}.qc-ty{grid-template-columns:1fr}}
+.qc-ty__scale li{white-space:nowrap}
+.qc-ty__big span{font-size:clamp(60px,6vw,84px)}
+@media (max-width:720px){
+  .qc-sw{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:8px}
+  .qc-sw__i,.qc-sw__i.is-on{min-height:118px;justify-content:flex-end;flex:none}
+  .qc-sw__i code,.qc-sw__i.is-on code{top:14px;left:14px;right:auto;bottom:auto;width:auto}
+  .qc-sw__i .qc-sw__m{opacity:1;transform:none;max-height:2em;font-size:16px;letter-spacing:-0.01em;font-weight:500;margin-top:2px}
+  .qc-sw__i small,.qc-sw__i.is-on small{display:none}
+}
+
+/* v8 Splunk-style structure */
+.qc-meta{margin-top:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-radius:18px;background:var(--accent);color:#fff;padding:22px 24px}
+.qc-meta span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.qc-meta p{margin-top:8px;font-size:14.5px;line-height:1.55;color:#fff}
+.qc-imp{margin-top:28px}
+.qc-imp__g{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.qc-imp__g div{border-radius:14px;background:var(--panel);padding:16px 18px 18px}
+.qc-imp__g div::before{content:"";display:block;width:22px;height:2px;background:var(--accent);margin-bottom:14px}
+.qc-imp__g b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(24px,2.4vw,30px);letter-spacing:-0.03em;color:var(--ink)}
+.qc-imp__g span{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.5;color:var(--sub)}
+.qc-band{margin-top:28px;border-radius:18px;background:var(--accent);padding:22px clamp(20px,4vw,48px) 26px;text-align:center}
+.qc-band span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.qc-band p{margin:10px auto 0;max-width:46ch;font-family:var(--display);font-weight:500;font-size:clamp(18px,2vw,23px);line-height:1.35;letter-spacing:-0.015em;color:#fff}
+.qc-mt{margin-top:44px}
+.qc-sol{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.qc-sol figure{margin:0;height:220px;overflow:hidden;border-radius:16px;background:linear-gradient(160deg,#ebe9f4,#f3efe6);display:flex;justify-content:center;padding-top:26px}
+.qc-sol figure img{width:62%;height:auto;align-self:flex-start;border-radius:16px 16px 0 0;border:5px solid #111;border-bottom:0;background:#111;box-shadow:0 18px 34px -20px rgba(0,0,0,.5)}
+.qc-sol h4{margin-top:14px;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-0.01em;color:var(--ink)}
+.qc-sol p{margin-top:6px;font-size:14.5px;line-height:1.55;color:var(--sub)}
+.qc-dq{margin-top:clamp(56px,7vw,84px)}
+.qc-dq__hd .qc-k{color:var(--accent)}
+.qc-dq__hd h3{margin-top:8px;font-family:var(--display);font-weight:700;font-size:clamp(22px,2.4vw,28px);letter-spacing:-0.02em;line-height:1.2;color:var(--ink)}
+.qc-dq__hd p{margin-top:10px;max-width:62ch;font-size:16px;line-height:1.6;color:var(--sub)}
+.qc-ex{margin-top:26px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3.4vw,40px);align-items:center}
+.qc-ex__vis{margin:0;border-radius:18px;background:linear-gradient(140deg,#e7e5f2,#f3eee3);padding:clamp(18px,3vw,30px);display:flex;justify-content:center;align-items:center;gap:14px}
+.qc-ex__vis img{display:block;max-height:380px;max-width:48%;width:auto;height:auto;border-radius:14px;box-shadow:0 18px 34px -22px rgba(0,0,0,.45);background:#fff}
+.qc-ex__vis.is-wide img{max-height:none;max-width:100%;min-width:0;flex:1 1 0;width:0}
+.qc-ex__vis.is-wide img:only-child{flex:none;width:100%}
+.qc-ex__tag{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.qc-ex__txt h4{margin-top:8px;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+.qc-pc{margin:12px 0 0;padding:0;list-style:none}
+.qc-pc li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;line-height:1.5;color:var(--sub)}
+.qc-pc li::before{position:absolute;left:2px;top:5px;font-family:var(--mono);font-weight:500}
+.qc-pc li.is-p::before{content:"+";color:#3f7d00}
+.qc-pc li.is-c::before{content:"−";color:var(--alert)}
+.qc-pick{margin-top:28px;border-radius:22px;background:var(--v-soft);padding:clamp(20px,3.4vw,36px);text-align:center}
+.qc-pick__k{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.qc-pick h4{margin-top:8px;font-family:var(--display);font-weight:700;font-size:clamp(18px,2vw,22px);letter-spacing:-0.015em;color:var(--ink)}
+.qc-pick__vis{margin:20px 0 0;border-radius:18px;padding:clamp(18px,3vw,30px);display:flex;justify-content:center;align-items:center;gap:clamp(12px,2vw,22px);background:radial-gradient(80% 90% at 0% 100%,rgba(123,92,255,.9),transparent 62%),radial-gradient(70% 80% at 100% 0%,rgba(185,168,255,.5),transparent 60%),#121216}
+.qc-pick__vis img{display:block;height:clamp(300px,34vw,440px);width:auto;max-width:44%;border-radius:20px;border:5px solid #0b0b0c;background:#0b0b0c;box-shadow:0 24px 44px -24px rgba(0,0,0,.7)}
+.qc-pick__vis.is-wide img{height:auto;width:0;flex:1 1 0;max-width:none;border-radius:12px;border-width:3px}
+.qc-pick .qc-pc{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 26px;margin-top:18px}
+.qc-pick .qc-pc li{color:var(--ink)}
+.qc-pick__lang{display:flex;width:max-content;margin:16px auto 0;background:#fff}
+.qc-cons{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,36px);align-items:center;border-radius:22px;background:var(--panel);padding:clamp(20px,3vw,32px)}
+.qc-cons h4{margin-top:8px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-0.015em;color:var(--ink)}
+.qc-cons p{margin-top:8px;font-size:15px;line-height:1.55;color:var(--sub)}
+.qc-cons .qc-pick__k{text-align:left}
+.qc-flows{margin-top:clamp(44px,6vw,64px);display:flex;flex-direction:column;gap:clamp(16px,2.4vw,24px)}
+.qc-flow{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3.4vw,40px);align-items:center}
+.qc-flow__vis{margin:0;height:clamp(300px,32vw,420px);overflow:hidden;border-radius:20px;display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,2vw,22px);padding:clamp(26px,3.4vw,40px) clamp(20px,3vw,40px) 0;background:radial-gradient(80% 100% at 0% 100%,rgba(123,92,255,.95),transparent 60%),radial-gradient(70% 80% at 100% 0%,rgba(185,168,255,.55),transparent 60%),radial-gradient(60% 70% at 100% 100%,rgba(239,107,99,.55),transparent 60%),#121216}
+.qc-flow:nth-child(even) .qc-flow__vis{background:radial-gradient(80% 100% at 100% 100%,rgba(123,92,255,.95),transparent 60%),radial-gradient(70% 80% at 0% 0%,rgba(239,107,99,.5),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(185,168,255,.45),transparent 60%),#121216}
+.qc-flow__vis img{width:36%;height:auto;border-radius:22px 22px 0 0;border:5px solid #0b0b0c;border-bottom:0;background:#0b0b0c;box-shadow:0 24px 44px -20px rgba(0,0,0,.7)}
+.qc-flow.is-wide .qc-flow__vis img{width:100%;border-radius:12px 12px 0 0;border-width:3px}
+.qc-flow__txt h4{margin-top:8px;font-family:var(--display);font-weight:700;font-size:clamp(18px,1.9vw,21px);letter-spacing:-0.015em;color:var(--ink)}
+.qc-flow__txt p{margin-top:8px;font-size:15px;line-height:1.55;color:var(--sub);max-width:34ch}
+.qc-refl{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.qc-refl div{border-radius:16px;background:var(--panel);padding:18px 20px 20px}
+.qc-refl h4{font-family:var(--display);font-weight:700;font-size:16.5px;letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+.qc-refl p{margin-top:8px;font-size:14px;line-height:1.55;color:var(--sub)}
+#result .qc-video{margin-top:22px}
+@media (max-width:980px){
+  .qc-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qc-ex,.qc-flow,.qc-cons{grid-template-columns:1fr}
+  .qc-ex__txt,.qc-flow__txt{order:2}
+}
+@media (max-width:620px){
+  .qc-imp__g,.qc-sol,.qc-refl{grid-template-columns:1fr}
+  .qc-sol figure{height:180px}
+  .qc-sol figure img{width:46%}
+  .qc-ex__vis{padding:14px;gap:10px}
+  .qc-ex__vis img{max-height:300px}
+  .qc-pick__vis{padding:14px;gap:10px}
+  .qc-pick__vis img{height:auto;width:0;flex:1 1 0;max-width:none;border-width:3px;border-radius:14px}
+  .qc-pick__vis img:only-child{flex:none;width:62%}
+  .qc-pick .qc-pc{display:block;text-align:left}
+  .qc-flow__vis{height:300px;padding:22px 16px 0}
+  .qc-flow__vis img{width:44%;border-width:4px;border-radius:16px 16px 0 0}
+}
+
+.qc-flow__vis{height:clamp(260px,26vw,340px)}
+@media (max-width:620px){.qc-flow__vis{height:260px}}
+
+/* v9 */
+.qc-pick{background:none;padding:0;border-radius:0;border-top:1px solid var(--ink);padding-top:20px;text-align:left}
+.qc-pick__vis,.qc-pick__vis.is-wide{background:none;padding:0;margin-top:18px;justify-content:flex-start;gap:clamp(14px,2.4vw,28px)}
+.qc-pick__vis img{height:auto;width:0;flex:0 1 260px;max-width:none;border-radius:28px;border:6px solid #111;box-shadow:0 26px 50px -28px rgba(0,0,0,.55)}
+.qc-pick__vis.is-wide img{flex:1 1 0;border-radius:12px;border-width:3px}
+.qc-pick .qc-pc{display:block;margin-top:18px}
+.qc-pick__lang{margin:14px 0 0;background:var(--panel)}
+.qc-cons{display:block;background:none;padding:0;border-radius:0;margin-top:40px}
+.qc-cons__txt{max-width:60ch}
+.qc-cons__g{margin-top:18px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+.qc-cons__dash{margin:0}
+.qc-cons__dash img{display:block;width:100%;height:auto;border-radius:14px;background:#000;box-shadow:0 24px 50px -30px rgba(0,0,0,.55)}
+.qc-cons__dash figcaption{margin-top:10px;font-size:13px;color:var(--sub)}
+.qc-esc__chain li.is-ping{animation:qcPing .7s ease}
+@keyframes qcPing{0%{transform:scale(1)}35%{transform:scale(1.06);box-shadow:0 0 0 4px rgba(239,107,99,.35)}100%{transform:scale(1)}}
+.qc-flows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,44px) clamp(14px,2vw,22px)}
+.qc-flow{display:block}
+.qc-flow__vis{height:clamp(240px,24vw,320px);padding:clamp(20px,2.6vw,30px) clamp(16px,2vw,24px) 0;gap:clamp(10px,1.4vw,16px)}
+.qc-flow__vis img{width:40%}
+.qc-flow.is-wide .qc-flow__vis{align-items:flex-start}
+.qc-flow__txt{margin-top:14px}
+.qc-flow__txt h4{margin-top:4px;font-size:17px}
+.qc-flow__txt p{margin-top:4px;font-size:14px}
+@media (max-width:980px){.qc-cons__g{grid-template-columns:1fr}}
+@media (max-width:620px){.qc-flows{grid-template-columns:1fr}.qc-pick__vis img{flex:1 1 0}}
+
+/* v10 why ladder */
+.qc-why{margin:30px 0 0;padding:0;list-style:none;max-width:760px}
+.qc-why__s{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:24px;row-gap:4px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.qc-why.is-in .qc-why__s,.qc-why.is-in .qc-why__q{opacity:1;transform:none}
+.qc-why__k{grid-row:span 2;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding-top:6px}
+.qc-why__t{font-family:var(--display);font-weight:700;font-size:clamp(19px,2vw,24px);letter-spacing:-0.02em;line-height:1.25;color:var(--ink)}
+.qc-why__e{font-size:14px;line-height:1.5;color:var(--sub)}
+.qc-why__q{display:flex;padding:0 0 0 144px;margin:-2px 0;opacity:0;transition:opacity .5s ease}
+.qc-why__q span{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--v-soft);border-radius:999px;padding:4px 10px 4px 9px}
+.qc-why__q span::before{content:"↑";font-size:12px}
+.qc-why__s.is-origin{border-top:0;margin-top:6px;border-radius:16px;background:var(--accent);padding:18px 20px;column-gap:20px}
+.qc-why__s.is-origin .qc-why__k{color:rgba(255,255,255,.75)}
+.qc-why__s.is-origin .qc-why__t{color:#fff}
+.qc-why__s.is-origin .qc-why__e{color:rgba(255,255,255,.8)}
+.qc-why li:nth-child(1){transition-delay:0s}.qc-why li:nth-child(2){transition-delay:.15s}.qc-why li:nth-child(3){transition-delay:.3s}.qc-why li:nth-child(4){transition-delay:.45s}.qc-why li:nth-child(5){transition-delay:.6s}.qc-why li:nth-child(6){transition-delay:.75s}.qc-why li:nth-child(7){transition-delay:.9s}.qc-why li:nth-child(8){transition-delay:1.05s}.qc-why li:nth-child(9){transition-delay:1.2s}
+#began .qc-band{margin-top:30px}
+#journey .qc-map{margin-top:40px}
+@media (max-width:620px){.qc-why__s{grid-template-columns:1fr}.qc-why__k{grid-row:auto;padding-top:0}.qc-why__q{padding-left:0}}
+@media (prefers-reduced-motion:reduce){.qc-why__s,.qc-why__q{opacity:1;transform:none;transition:none}}
+/* v10b: just UI, no panels; final pick as two columns */
+.qc-ex__vis{background:none;padding:0;border-radius:0;justify-content:flex-start;gap:clamp(12px,2vw,20px)}
+.qc-ex__vis img{max-height:none;width:0;flex:0 1 220px;max-width:none;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 18px 26px rgba(0,0,0,.18))}
+.qc-ex__vis.is-wide img{flex:1 1 0;border-radius:10px;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 18px 34px -22px rgba(0,0,0,.4);filter:none;background:#fff}
+.qc-ex__vis.is-wide img:only-child{flex:1 1 auto;width:100%}
+.qc-pick{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr auto;grid-template-areas:"vis ." "vis k" "vis h" "vis ul" "vis ." "lang .";column-gap:clamp(20px,3.4vw,40px);align-items:start}
+.qc-pick__k{grid-area:k}
+.qc-pick h4{grid-area:h}
+.qc-pick__vis{grid-area:vis;margin-top:18px}
+.qc-pick__lang{grid-area:lang}
+.qc-pick .qc-pc{grid-area:ul}
+.qc-pick__vis img{flex:0 1 240px}
+.qc-pick:has(.qc-pick__vis.is-wide){display:block}
+@media (max-width:980px){.qc-pick{display:block}}
+.qc-ex:not(:has(.is-wide)){grid-template-columns:auto minmax(0,1fr)}
+.qc-ex:not(:has(.is-wide)) .qc-ex__vis img{flex:none;width:clamp(150px,17vw,220px)}
+.qc-pick:not(:has(.is-wide)){grid-template-columns:auto minmax(0,1fr)}
+.qc-pick:not(:has(.is-wide)) .qc-pick__vis img{flex:none;width:clamp(160px,18vw,240px)}
+.qc-ex__txt,.qc-pick .qc-pc{max-width:46ch}
+@media (max-width:980px){.qc-ex:not(:has(.is-wide)){grid-template-columns:1fr}}
+@media (max-width:620px){.qc-ex:not(:has(.is-wide)) .qc-ex__vis img,.qc-pick:not(:has(.is-wide)) .qc-pick__vis img{flex:1 1 0;width:0;max-width:200px}}
+.qc-why__q span::before{content:"↓"}
+#began{margin-top:clamp(52px,8vw,92px)}
+/* zigzag */
+.qc-ex.is-flip{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.qc-ex.is-flip:not(:has(.is-wide)){grid-template-columns:minmax(0,1fr) auto}
+.qc-ex.is-flip .qc-ex__vis{order:2;justify-content:flex-end}
+.qc-pick.is-flip:not(:has(.is-wide)){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:". vis" "k vis" "h vis" "ul vis" ". vis" ". lang"}
+.qc-pick.is-flip .qc-pick__vis{justify-content:flex-end}
+.qc-pick.is-flip .qc-pick__lang{justify-self:end}
+.qc-ex__vis,.qc-ex__vis.is-wide{background:none!important;padding:0!important}
+@media (max-width:980px){.qc-ex.is-flip,.qc-ex.is-flip:not(:has(.is-wide)){grid-template-columns:1fr}.qc-ex.is-flip .qc-ex__vis{order:0;justify-content:flex-start}}
+
+/* v11 solid dominoes */
+.qc-dom__stage{height:clamp(220px,24vw,260px);display:flex;align-items:flex-end;justify-content:center;padding-bottom:40px}
+.qc-dom__row{position:relative;height:150px;width:calc(4 * 28px + 3 * 64px + 150px)}
+.qc-dom__row::after{content:"";position:absolute;left:-30px;right:-10px;bottom:-1px;height:2px;border-radius:2px;background:rgba(0,0,0,.08)}
+.qc-d{position:absolute;bottom:0;left:calc(var(--i) * 92px);width:28px;height:140px;border-radius:6px;background:var(--fc,#fff);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),9px -7px 0 0 var(--sc,#d9d8d2),9px -7px 0 1px rgba(0,0,0,.05);transform-origin:100% 100%;transition:transform .42s cubic-bezier(.55,0,.8,.45);transition-delay:calc(var(--i) * .34s)}
+.qc-d::before,.qc-d::after{content:"";position:absolute;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--pip,#2b2a28)}
+.qc-d::before{top:28%}.qc-d::after{top:66%}
+.qc-d:nth-child(1){--fc:#6A46FF;--sc:#4b2bd0;--pip:#fff}
+.qc-d:nth-child(4){--fc:#f7d9d6;--sc:#e3aea8;--pip:#c9261b}
+.qc-dom.is-fall .qc-d{transform:rotate(27deg)}
+.qc-dom.is-fall .qc-d:nth-child(4){transform:rotate(90deg)}
+@media (max-width:620px){.qc-dom__row{transform:scale(.78);transform-origin:50% 100%}}
+/* v11 why ladder: one compact row */
+.qc-why{display:flex;align-items:stretch;max-width:none;margin-top:26px}
+.qc-why__s{flex:1 1 0;min-width:0;display:block;border-top:0;padding:14px 14px 16px;border-radius:14px;background:var(--panel)}
+.qc-why__k{display:block;padding-top:0;font-size:10px}
+.qc-why__t{margin-top:8px;font-size:clamp(14.5px,1.25vw,16.5px);line-height:1.3;letter-spacing:-0.01em}
+.qc-why__e{display:block;margin-top:6px;font-size:12.5px;line-height:1.45}
+.qc-why__s.is-origin{margin-top:0;padding:14px 14px 16px;flex-grow:1.35}
+.qc-why__q{flex:none;align-items:center;padding:0 4px;margin:0}
+.qc-why__q span{padding:3px 7px;font-size:10px;letter-spacing:.06em;text-transform:none}
+.qc-why__q span::before{content:none}
+.qc-why__q span::after{content:"→"}
+@media (max-width:900px){.qc-why{flex-direction:column}.qc-why__q{justify-content:flex-start;padding:4px 0 4px 14px}.qc-why__q span::after{content:"↓"}}
+.qc-dom.is-fall .qc-d{transform:rotate(33deg)}
+.qc-d{transition:transform .42s cubic-bezier(.55,0,.8,.45),box-shadow .42s ease;transition-delay:calc(var(--i) * .34s)}
+.qc-dom.is-fall .qc-d:nth-child(4){transform:rotate(90deg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),-7px -9px 0 0 var(--sc),-7px -9px 0 1px rgba(0,0,0,.05)}
+/* v12 why row: quiet */
+.qc-why{align-items:center;gap:0;margin-top:28px}
+.qc-why__s{background:none;padding:0;border-radius:0;flex:1 1 0}
+.qc-why__k{font-size:10px;color:var(--faint)}
+.qc-why__t{margin-top:6px;font-size:clamp(15px,1.3vw,17px);line-height:1.3}
+.qc-why__s.is-origin{background:none;padding:0 0 0 14px;border-left:2px solid var(--accent);flex-grow:1.2}
+.qc-why__s.is-origin .qc-why__k{color:var(--accent)}
+.qc-why__s.is-origin .qc-why__t{color:var(--accent)}
+.qc-why__q{flex:none;padding:0 clamp(8px,1.4vw,16px)}
+.qc-why__q span{background:none;padding:0;border-radius:0;font-size:10px;color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:2px}
+.qc-why__q span::after{content:"→";font-size:14px;color:var(--faint)}
+@media (max-width:900px){.qc-why{align-items:flex-start;gap:10px}.qc-why__q{padding:0}.qc-why__q span{flex-direction:row;gap:6px}.qc-why__q span::after{content:"↓"}}
+.qc-why__s.is-origin{border-radius:0}
+
+/* v13 */
+.qc-three{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.qc-three div{border-top:1px solid var(--ink);padding-top:14px}
+.qc-three .qc-k{color:var(--accent)}
+.qc-three h4{margin-top:8px;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)}
+.qc-three p{margin-top:8px;font-size:14.5px;line-height:1.55;color:var(--sub)}
+.qc-insight{margin-top:34px;font-family:var(--display);font-weight:700;font-size:clamp(22px,2.6vw,30px);letter-spacing:-0.02em;line-height:1.2;color:var(--ink)}
+.qc-insight em{font-style:normal;color:var(--accent)}
+.qc-p__q{display:none}
+.qc-p__say{display:block;margin-top:4px;font-family:var(--display);font-weight:700;font-size:clamp(15px,1.4vw,17px);letter-spacing:-0.01em;line-height:1.3;color:var(--ink)}
+.qc-ppl__end{margin-top:22px;font-size:15.5px;color:var(--sub)}
+.qc-res{margin-top:24px;width:100%;border-collapse:collapse;font-size:15px}
+.qc-res th{text-align:left;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:0 12px 10px 0}
+.qc-res td{padding:14px 12px 14px 0;border-top:1px solid var(--line);color:var(--sub);vertical-align:top}
+.qc-res td:first-child{color:var(--ink);font-weight:500;width:34%}
+.qc-res td:last-child{color:var(--accent);font-weight:600}
+.qc-res tbody tr:last-child td{border-bottom:1px solid var(--line)}
+#outcome .cap{margin-top:14px}
+.qc-refl .qc-k{display:block;margin-bottom:8px;color:var(--faint)}
+.qc-refl--next{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qc-refl--next .qc-k{color:var(--accent)}
+@media (max-width:620px){.qc-three,.qc-refl--next{grid-template-columns:1fr}.qc-res{font-size:13.5px}.qc-res td:first-child{width:auto}}
+.qc-p,.qc-p.is-on,.qc-p .qc-p__img,.qc-p.is-on .qc-p__img{transform:none!important}
+.qc-ppl{align-items:start}
+/* v14 second iteration */
+.qc-ba2{margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.qc-ba2 figure{margin:0}
+.qc-ba2 figcaption{margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.qc-ba2 figure:last-child figcaption{color:var(--accent)}
+.qc-res--fix td:first-child{width:38%}
+.qc-res--fix td:last-child{color:var(--sub);font-weight:400}
+@media (max-width:620px){.qc-ba2{grid-template-columns:1fr}}
+/* v15 impact: whatsapp feedback + tiles */
+.wa-avatar{width:38px;height:38px;border-radius:50%;background:#0a7d6e;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:#d9f2ec;letter-spacing:.02em}
+.wa-bubble.out{background:#d9fdd3;border-radius:10px 0 10px 10px;margin:10px 0 0 auto}
+.wa-bubble{position:relative;background:#fff;border-radius:0 10px 10px 10px;padding:8px 12px 6px;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.wa-card{border-radius:16px;overflow:hidden;box-shadow:0 4px 20px -8px rgba(0,0,0,.14),0 1px 4px rgba(0,0,0,.05);border:1px solid #e2dcd2}
+.wa-chat{background:#efe7dd;padding:18px 16px 22px;min-height:150px}
+.wa-header{background:#075e54;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.wa-name{font-size:14px;font-weight:600;color:#fff}
+.wa-status{font-size:11px;color:rgba(255,255,255,.72);margin-top:1px}
+.wa-text{margin:0;font-size:14px;line-height:1.5;color:#111b21}
+.wa-ticks{color:#53bdeb;margin-left:3px}
+.wa-time{margin:4px 0 0;font-size:10px;color:#8696a0;text-align:right}
+.wa-avatar{color:#d9f2ec}
+.wa-chat .wa-bubble+.wa-bubble{margin-top:8px}
+.wa-chat .wa-bubble.out{margin-top:12px}
+.qc-imp2{margin-top:26px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3.4vw,40px);align-items:center}
+.qc-imp2__ans h3{margin-top:8px;font-family:var(--display);font-weight:700;font-size:clamp(19px,2vw,22px);letter-spacing:-0.015em;line-height:1.25;color:var(--ink)}
+.qc-imp2__ans .qc-k{color:var(--accent)}
+.qc-tiles{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.qc-tiles div{border-radius:16px;background:var(--panel);padding:16px 18px 18px}
+.qc-tiles b{display:block;margin-top:10px;font-family:var(--display);font-weight:700;font-size:clamp(26px,3vw,36px);letter-spacing:-0.03em;line-height:1;color:var(--accent)}
+.qc-tiles small{display:block;margin-top:8px;font-size:13px;line-height:1.45;color:var(--sub)}
+#outcome .cap{margin-top:14px}
+@media (max-width:820px){.qc-imp2,.qc-tiles{grid-template-columns:1fr}}
+.qc-ask{margin:24px 0 0;padding:0;list-style:none;counter-reset:q;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,4vw,48px)}
+.qc-ask li{counter-increment:q;display:flex;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:clamp(17px,1.7vw,20px);letter-spacing:-0.015em;line-height:1.3;color:var(--ink)}
+.qc-ask li::before{content:counter(q,decimal-leading-zero);font-family:var(--mono);font-weight:400;font-size:11px;color:var(--accent)}
+@media (max-width:620px){.qc-ask{grid-template-columns:1fr}}
+
+.qc-dash{font-family:var(--sans);font-weight:500;margin:0 .04em}
+.qc-phx{aspect-ratio:21/8;border:0;border-radius:16px}
+
 </style>
+<link rel="stylesheet" href="cursors.css">
 </head>
 <body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a href="index.html" class="topbar__mark">Thishya Mannur</a>
+    <nav class="topbar__links" aria-label="Portfolio">
+      <a href="index.html#projects">Work</a><span class="dot" aria-hidden="true">·</span>
+      <a href="index.html#about">About</a><span class="dot" aria-hidden="true">·</span>
+      <a href="index.html#gallery">Gallery</a>
+    </nav>
+  </div>
+</header>
 <div class="page">
+  <header class="qc-cover">
+    <div class="qc-cover__txt">
+      <div class="qc-cover__eye"><i></i>Case study · Maral Overseas</div>
+      <div class="qc-cover__title">QC Alert</div>
+      <p class="qc-cover__pitch">Maral Overseas kept paying for late deliveries. <span>We traced the delay back to where it starts.</span></p>
+    </div>
+    <div class="qc-cover__vis">
+      <figure class="qc-cover__phone"><img src="assets/qc/scr-takeover.webp" alt="QC Alert full-screen critical alert on a supervisor's phone: count test failed on Frame 12"></figure>
+      <div class="qc-cover__chip"><b>0:01</b><span>to “I’m fixing it”</span></div>
+    </div>
+  </header>
+  <div class="layout">
 
-<header class="top"><a href="index.html#projects">← All work</a><a href="https://tanzolo96.github.io/Studio-3/">Live app ↗</a></header>
-
-<section class="intro">
-  <h1>QC Alert</h1>
-  <p class="sub">A phone app and a dashboard that give every failed yarn test one owner, a timer and a record.</p>
-  <dl class="meta">
-    <div><dt>Client</dt><dd>Maral Overseas, yarn spinning mill, India</dd></div>
-    <div><dt>Focus</dt><dd>UX research, service design, enterprise UX</dd></div>
-  </dl>
-</section>
-
-<figure class="cover"><img src="assets/qc/scr-d-overview.webp" alt="QC Alert dashboard for the QC manager: time to I'm fixing, alerts per frame and the open alert on frame 12"><figcaption class="cap">QC manager's dashboard</figcaption></figure>
-
-<div class="layout">
-  <nav class="nav" aria-label="Sections">
-    <a class="back" href="index.html#projects"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M9 11L5 7l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</a>
-    <p>On this page</p>
-    <ol id="nav">
-      <li><a href="#overview">In short</a></li>
-      <li><a href="#challenge">The problem</a></li>
-      <li><a href="#research">How we learned</a></li>
-      <li><a href="#people">The people</a></li>
-      <li><a href="#findings">What we found</a></li>
-      <li><a href="#friction">Where it gets stuck</a></li>
-      <li><a href="#solution">What we made</a></li>
-      <li><a href="#roles">Each person’s screen</a></li>
-      <li><a href="#process">Sketch to final</a></li>
-      <li><a href="#feedback">What we changed</a></li>
-      <li><a href="#details">Small details</a></li>
-      <li><a href="#impact">The result</a></li>
-      <li><a href="#lessons">What’s next</a></li>
-    </ol>
-    <div class="sb-foot"><span id="sbClock"></span><span>Hyderabad, IN</span></div>
-  </nav>
-
-  <main class="content">
-
-    <section id="overview" class="sec">
-      <p class="label"><b>01</b>In short</p>
-      <h2>When a yarn test fails, the right person should know in minutes.</h2>
-      <p>Today that news travels by phone calls and paper, while the machine keeps making bad yarn. QC Alert is a phone app for the mill floor and a dashboard for managers. It tells the right supervisor, makes one person own the fix, and closes the case only when the yarn passes a re-test.</p>
-    </section>
-
-    <section id="challenge" class="sec">
-      <p class="label"><b>02</b>The problem</p>
-      <h2>The lab finds the fault on time. The news reaches the machine late.</h2>
-      <p>When a test fails, someone has to find the supervisor and tell him. Calls get missed, nobody owns the fix, and nobody checks that it was fixed. <mark>Until someone acts, the machine keeps making bad yarn.</mark></p>
-      <div class="nums">
-        <div><b>200–300<small> kg</small></b><p>of bad yarn one machine can make before it is fixed</p></div>
-        <div><b>8<small> hours</small></b><p>between two lab tests of the same machine</p></div>
-        <div><b>0</b><p>records of who was told, or who fixed it</p></div>
+    <aside class="side">
+      <h1 class="side__title">QC Alert</h1>
+      <div class="side__rt">Case study · Maral Overseas</div>
+      <div class="side__tags">
+        <span>UX research</span>
+        <span>Service design</span>
+        <span>Enterprise UX</span>
       </div>
-    </section>
+      <p class="side__sum">A failed yarn test used to travel by phone, paper and memory. QC Alert gives every fault one owner, a timer and a record.</p>
+      <div class="side__navlabel">Navigation</div>
+      <nav class="side__nav" id="sideNav" aria-label="Sections">
+        <a href="#brief">Project brief</a>
+        <a href="#began">Where it began</a>
+        <a href="#field">The field</a>
+        <a href="#plan">What we asked</a>
+        <a href="#heard">What we heard</a>
+        <a href="#trace">Following the delay</a>
+        <a href="#journey">One failed test</a>
+        <a href="#synthesis">Synthesis</a>
+        <a href="#domino">The domino chain</a>
+        <a href="#hmw">How might we</a>
+        <a href="#turn">The turning point</a>
+        <a href="#idea">Solution</a>
+        <a href="#design">Design decisions</a>
+        <a href="#iteration">Second iteration</a>
+        <a href="#result">The final result</a>
+        <a href="#outcome">Impact</a>
+        <a href="#system">Design system</a>
+        <a href="#taught">What’s next</a>
+      </nav>
+      <a href="index.html" class="side__back">← Back to all projects</a>
+    </aside>
 
-    <section id="research" class="sec">
-      <p class="label"><b>03</b>How we learned</p>
-      <h2>We visited the mill, then followed one failed test.</h2>
-      <p>First we asked planning, QC and dispatch the same five questions. Then we went deep into QC and followed one real failed test, from the lab to the machine.</p>
-      <div class="photos">
-        <figure><img src="assets/qc/f-gate.webp" alt="The mill gate" loading="lazy"><figcaption class="cap">The mill</figcaption></figure>
-        <figure><img src="assets/qc/f-planning.webp" alt="Production planning desk" loading="lazy"><figcaption class="cap">Planning</figcaption></figure>
-        <figure><img src="assets/qc/f-qc.webp" alt="The QC lab's strength tester" loading="lazy"><figcaption class="cap">QC lab</figcaption></figure>
-        <figure><img src="assets/qc/f-logistics.webp" alt="Yarn cones ready to ship" loading="lazy"><figcaption class="cap">Dispatch</figcaption></figure>
-      </div>
-      <ol class="rows">
-        <li><div><b>We walked the mill</b><p>From the gate to dispatch, watching the work before asking about it.</p></div></li>
-        <li><div><b>We talked to people while they worked</b><p>At their own desk or machine, during a real shift.</p></div></li>
-        <li><div><b>We followed one failed test</b><p>At every step we asked: who knew, when, and how?</p></div></li>
-      </ol>
-    </section>
+    <div class="content">
 
-    <section id="people" class="sec">
-      <p class="label"><b>04</b>The people</p>
-      <h2>One failed test, told four ways.</h2>
-      <p>We asked each person what happened to the same failed test. Follow it from the lab to the top.</p>
-      <ol class="chain">
-        <li><p class="bub">“Frame 12 failed. I wrote it down and called Krish.”</p><div class="who"><img src="assets/qc/p-lab-tester.webp" alt="" loading="lazy"><div><b>Rohan</b><span>Lab tester</span><em class="duty">Tests each yarn sample and logs pass or fail.</em></div></div><p class="next">The call is missed. The machine keeps running.</p></li>
-        <li><p class="bub">“Nobody called me. I found out at the frame.”</p><div class="who"><img src="assets/qc/p-supervisor.webp" alt="" loading="lazy"><div><b>Krish</b><span>Shift supervisor</span><em class="duty">Runs the floor for his shift and starts the fix.</em></div></div><p class="next">A fitter fixes it. Nobody re-tests the yarn.</p></li>
-        <li><p class="bub">“Who is on it? Was it really fixed?”</p><div class="who"><img src="assets/qc/p-qc-manager.webp" alt="" loading="lazy"><div><b>Priya</b><span>QC manager</span><em class="duty">Owns quality across the mill and tracks every fault.</em></div></div><p class="next">The story reaches the top days later.</p></li>
-        <li><p class="bub">“I hear about it when an order is late.”</p><div class="who"><img src="assets/qc/p-plant-head.webp" alt="" loading="lazy"><div><b>Mohit</b><span>Plant head</span><em class="duty">Runs the whole plant and answers for output.</em></div></div><p class="next" aria-hidden="true"></p></li>
-      </ol>
-      <p class="insight">Everyone did their part. The news still got lost between them.</p>
-    </section>
-
-    <section id="findings" class="sec">
-      <p class="label"><b>05</b>What we found</p>
-      <h2>Three things went wrong, every time.</h2>
-      <div class="finds">
-        <div class="fd">
-          <div class="viz"><div class="paper reg-slip">
-            <div class="rs-head">QC TEST LOG · SHIFT A</div>
-            <div class="rs-row"><span>Frame</span><b class="hand">12</b></div>
-            <div class="rs-row"><span>Count</span><b class="hand">23.0 Ne</b></div>
-            <div class="rs-row rs-fail"><span>Result</span><b class="stamp">FAIL</b></div>
-            <div class="rs-row rs-open"><span>Floor told?</span><b class="hand">— —</b></div>
-          </div></div>
-          <div><h3>The news is written down, not sent</h3><p>A failed test goes into a paper register. Telling the floor is a separate phone call. Miss the call, and the news stops.</p></div>
+      <!-- BRIEF -->
+      <section id="brief" class="sec qc-briefsec">
+        <div class="eyebrow">Project brief</div>
+        <h2 class="sec__h">“Why are our deliveries going out late?”</h2>
+        <p class="prose">That was the question Maral Overseas, a yarn spinning mill, brought to us. Every late order cost them a penalty, and nobody inside could say where the delay began. We investigated the whole plant, followed the delay upstream to its origin, and designed a system to stop it there.</p>
+        <div class="qc-meta">
+          <div><span>Role</span><p>Research, interaction and UI design, design system, coded prototype</p></div>
+          <div><span>Team</span><p>Thishya Mannur (me)<br>Tanish Maheshwari<br>Yagna Khandelwal<br>Ishita Sharma</p></div>
+          <div><span>Client</span><p>Maral Overseas<br>Yarn spinning mill, India</p></div>
+          <div><span>Skills</span><p>Field research<br>Service design<br>Mobile and dashboard UI<br>Prototyping in code</p></div>
         </div>
-        <div class="fd">
-          <div class="viz"><div class="paper memo">
-            <div class="memo-h">★ WHILE YOU WERE OUT</div>
-            <div class="memo-row"><span class="box"></span>Message delivered</div>
-            <span class="hand">lab: "I called it in"<br>floor: "no call came"</span>
-          </div></div>
-          <div><h3>Nobody owns the fix</h3><p>The lab says it passed the news on. The supervisor says it never came. Neither can prove it.</p></div>
-        </div>
-        <div class="fd">
-          <div class="viz"><div class="tag">
-            <div class="tag-l">Machine repair</div>
-            <div class="tag-t">Fixed · 10:42</div>
-            <div class="tag-gap">bad yarn runs →</div>
-            <div class="tag-l">Re-test due</div>
-            <div class="tag-next">14:15 routine</div>
-          </div></div>
-          <div><h3>Nobody checks the fix</h3><p>The machine is repaired, but the yarn is not tested again until the next routine sample, hours later.</p></div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="friction" class="sec">
-      <p class="label"><b>06</b>Where it gets stuck</p>
-      <h2>Today the news passes from hand to hand. It can stop in three places.</h2>
-      <p>Every step below is one person passing the news to the next. The orange gaps are where we saw it stop.</p>
-      <div class="flows">
-        <div class="flow">
-          <span class="k">Today</span>
-          <ol>
-            <li>Test fails, written in the register</li>
-            <li class="gap"><em>Stuck: who tells the floor?</em></li>
-            <li>Someone finds the supervisor’s number</li>
-            <li>Calls him, if he picks up</li>
-            <li class="gap"><em>Stuck: the call is missed</em></li>
-            <li>Supervisor walks to the machine</li>
-            <li>Finds a fitter, who fixes it</li>
-            <li class="gap"><em>Stuck: nobody re-tests</em></li>
+      <!-- 01 -->
+      <section id="began" class="hook">
+        <div class="eyebrow">01 · Where it all began</div>
+        <h2 class="hook__h">Late deliveries. Penalties. Nobody knew why.</h2>
+        <p class="prose">Maral Overseas spins yarn for garment brands. Yarn is the first step of every garment, so <mark class="hl">when a yarn order is late, everything after it waits</mark>. Their ask to us: stop the delays.</p>
+        <ol class="qc-chain" aria-label="Cotton to clothing">
+          <li>Cotton</li><li class="is-on">Yarn</li><li>Fabric</li><li>Garment</li><li>You</li>
+        </ol>
+        <div class="qc-band"><span>The first question</span><p>Not “what should we build?”, but “where does the delay actually start?”</p></div>
+      </section>
+
+      <!-- 02 -->
+      <section id="field" class="sec">
+        <div class="eyebrow">02 · The field</div>
+        <h2 class="sec__h">We went into the plant to find out.</h2>
+        <p class="prose">We didn’t know where the delay started, so we walked the whole plant: planning, QC and logistics. Before a single interview, four things stood out.</p>
+        <div class="qc-field">
+          <figure class="qc-ph qc-ph--gate"><img src="assets/qc/f-gate.webp" alt="The gate of the spinning mill we visited" loading="lazy"><figcaption>The mill</figcaption></figure>
+          <figure class="qc-ph"><img src="assets/qc/f-planning.webp" alt="Production planning, at a lab machine" loading="lazy"><figcaption>Planning</figcaption></figure>
+          <figure class="qc-ph"><img src="assets/qc/f-qc.webp" alt="QC, the yarn strength tester" loading="lazy"><figcaption>QC</figcaption></figure>
+          <figure class="qc-ph"><img src="assets/qc/f-logistics.webp" alt="Logistics, trolleys of yarn cones ready to ship" loading="lazy"><figcaption>Logistics</figcaption></figure>
+        </div>
+        <ul class="qc-four">
+          <li><b>Tonnes of yarn</b>Every shelf and trolley full; a lot rides on each lot.</li>
+          <li><b>Results by hand</b>Test results go into paper registers, not a system.</li>
+          <li><b>A fixed rhythm</b>The lab tests a sample every eight hours.</li>
+          <li><b>Many people</b>Each person sees only their own part.</li>
+        </ul>
+      </section>
+
+      <!-- 03 -->
+      <section id="plan" class="sec">
+        <div class="eyebrow">03 · What we asked</div>
+        <h2 class="sec__h">The same questions, at every desk.</h2>
+        <ol class="qc-ask">
+          <li>What goes wrong most often?</li>
+          <li>When a test fails, what happens next?</li>
+          <li>Who do you tell, and how do they hear?</li>
+          <li>How long before someone starts the fix?</li>
+          <li>How do you know it was really fixed?</li>
+          <li>Where is any of this written down?</li>
+        </ol>
+      </section>
+
+      <!-- 04 -->
+      <section id="heard" class="sec">
+        <div class="eyebrow">04 · What we heard</div>
+        <h2 class="sec__h">Every desk pointed one step back.</h2>
+        <p class="prose">Logistics blamed planning. Planning blamed late quality news. QC said nobody owns the alert, and <mark class="hl">everyone heard about problems by phone</mark>.</p>
+        <div class="qc-ppl" id="qcPpl">
+          <button type="button" class="qc-p"><span class="qc-p__img"><img src="assets/qc/p-lab-tester.webp" alt="The lab tester" loading="lazy"></span><span class="qc-p__n">Lab tester</span><span class="qc-p__say">“I did tell him.”</span></button>
+          <button type="button" class="qc-p"><span class="qc-p__img"><img src="assets/qc/p-supervisor.webp" alt="The shift supervisor" loading="lazy"></span><span class="qc-p__n">Shift supervisor</span><span class="qc-p__say">“Nobody called me.”</span></button>
+          <button type="button" class="qc-p"><span class="qc-p__img"><img src="assets/qc/p-qc-manager.webp" alt="The QC manager" loading="lazy"></span><span class="qc-p__n">QC manager</span><span class="qc-p__say">“I can see neither side.”</span></button>
+          <button type="button" class="qc-p"><span class="qc-p__img"><img src="assets/qc/p-plant-head.webp" alt="Mohit Maheshwari, plant head" loading="lazy"></span><span class="qc-p__n">Plant head</span><span class="qc-p__say">“I find out when it’s already late.”</span></button>
+        </div>
+        <p class="qc-ppl__end">Everyone did their part. The news still got lost between them.</p>
+        <div class="qc-depts">
+          <div><span class="qc-k">Logistics</span>Orders leave late. Penalties, no warning.</div>
+          <div><span class="qc-k">Planning</span>Plans keep breaking. Surprised by quality news.</div>
+          <div><span class="qc-k">QC</span>Faults keep coming. Nobody owns the alert.</div>
+        </div>
+      </section>
+
+      <!-- TRACE -->
+      <section id="trace" class="sec">
+        <div class="eyebrow">05 · Following the delay</div>
+        <h2 class="sec__h">We kept asking “why?”, one step upstream.</h2>
+        <p class="prose">Every answer pointed further back in the plant, until there was nothing behind it.</p>
+        <ol class="qc-why" id="qcWhy">
+          <li class="qc-why__s"><span class="qc-why__k">Logistics</span><p class="qc-why__t">Order ships late</p></li>
+          <li class="qc-why__q" aria-hidden="true"><span>why?</span></li>
+          <li class="qc-why__s"><span class="qc-why__k">Planning</span><p class="qc-why__t">Plan breaks</p></li>
+          <li class="qc-why__q" aria-hidden="true"><span>why?</span></li>
+          <li class="qc-why__s"><span class="qc-why__k">QC</span><p class="qc-why__t">Lot comes out off-spec</p></li>
+          <li class="qc-why__q" aria-hidden="true"><span>why?</span></li>
+          <li class="qc-why__s"><span class="qc-why__k">The frame</span><p class="qc-why__t">Machine kept running</p></li>
+          <li class="qc-why__q" aria-hidden="true"><span>why?</span></li>
+          <li class="qc-why__s is-origin"><span class="qc-why__k">Origin · the lab</span><p class="qc-why__t">Failed test reached nobody in time</p></li>
+        </ol>
+        <div class="qc-band"><span>Where the delay starts</span><p>Not at dispatch. It starts the moment a lab test fails and nobody owns it.</p></div>
+      </section>
+
+      <!-- 05 -->
+      <section id="journey" class="sec">
+        <div class="eyebrow">06 · Following one failed test</div>
+        <h2 class="sec__h">We traced one failed test from the lab to the floor.</h2>
+        <p class="prose">Every step where time was lost is marked. <mark class="hl">Nobody owned the fault in between.</mark></p>
+        <div class="qc-jt" id="qcJourney">
+          <div class="qc-seg" role="tablist" aria-label="Journey">
+            <button type="button" role="tab" aria-selected="true" data-j="today">Today</button>
+            <button type="button" role="tab" aria-selected="false" data-j="with">With QC Alert</button>
+          </div>
+          <ol class="qc-steps" data-j="today">
+            <li><span class="ln">Floor</span><span class="tx">The frame runs non-stop. Often 3–4 frames make the same yarn.</span></li>
+            <li class="pain"><span class="ln">Floor</span><span class="tx"><b>Yarn drifts too thick. Nobody knows.</b></span><em>Blind spot</em></li>
+            <li class="pain"><span class="ln">Floor</span><span class="tx"><b>It keeps running for up to 8 hours.</b></span><em>8 h lost</em></li>
+            <li><span class="ln">Lab</span><span class="tx">A sample is taken and tested for count.</span></li>
+            <li class="pain"><span class="ln">Lab</span><span class="tx"><b>The result is written on paper.</b></span><em>Scattered</em></li>
+            <li class="pain"><span class="ln">Phone</span><span class="tx"><b>Someone is told by phone, paper or in person.</b></span><em>Slow handoff</em></li>
+            <li class="pain"><span class="ln">Floor</span><span class="tx"><b>The fitter fixes it. Sister frames aren’t checked.</b></span><em>Spreads</em></li>
+            <li class="pain"><span class="ln">Office</span><span class="tx"><b>200–300 kg of bad yarn is already made.</b></span><em>Waste</em></li>
+          </ol>
+          <ol class="qc-steps" data-j="with" hidden>
+            <li class="good"><span class="ln">Lab</span><span class="tx">The lab tester reports the failed test on the phone.</span></li>
+            <li class="good"><span class="ln">Phone</span><span class="tx">A full-screen alert reaches that frame’s supervisor, with sound.</span></li>
+            <li class="good"><span class="ln">Floor</span><span class="tx">One tap, “I’m fixing it”, claims it and starts a timer.</span></li>
+            <li class="good"><span class="ln">Phone</span><span class="tx">Nobody answers? It climbs to the backup, then QC, then the plant head.</span></li>
+            <li class="good"><span class="ln">Floor</span><span class="tx">“Fixed” asks one question: what did you fix?</span></li>
+            <li class="good"><span class="ln">Lab</span><span class="tx">The lab re-tests. A pass closes it; a fail reopens it.</span></li>
+            <li class="good"><span class="ln">Office</span><span class="tx">Every step is on the record, with no one writing it.</span></li>
           </ol>
         </div>
-        <div class="flow new">
-          <span class="k">With QC Alert</span>
-          <ol>
-            <li>Lab taps “Report”: machine, test, reading</li>
-            <li>The supervisor’s phone rings, full screen</li>
-            <li>He taps “I’m fixing it”. A timer starts</li>
-            <li>The lab re-tests. A pass closes it</li>
-          </ol>
+        <figure class="qc-map" aria-label="Stakeholder map: who calls whom when a test fails">
+          <div class="qc-map__hd"><div><span class="qc-k">Stakeholder map</span><h3 class="qc-t">Who hears about a failed test</h3></div><span class="qc-map__key">Every arrow is a phone call. Nothing is written down.</span></div>
+          <div class="qc-map__g">
+            <div class="qc-map__n " style="grid-area:a"><b>Lab tester</b><small>Finds it</small></div>
+            <span class="qc-map__a " style="grid-area:ab"><em>calls</em></span>
+            <div class="qc-map__n is-hub" style="grid-area:b"><b>Supervisor</b><small>Owns the frame</small></div>
+            <span class="qc-map__a " style="grid-area:bc"><em>calls</em></span>
+            <div class="qc-map__n " style="grid-area:c"><b>Fitter</b><small>Fixes it</small></div>
+            <span class="qc-map__a is-v" style="grid-area:bd"><em>maybe</em></span>
+            <div class="qc-map__n " style="grid-area:d"><b>QC manager</b><small>Owns quality</small></div>
+            <span class="qc-map__a " style="grid-area:de"><em>later</em></span>
+            <div class="qc-map__n " style="grid-area:e"><b>Plant head</b><small>Hears it last</small></div>
+          </div>
+        </figure>
+      </section>
+
+      <!-- 06 -->
+      <section id="synthesis" class="sec">
+        <div class="eyebrow">07 · Synthesis</div>
+        <h2 class="sec__h">Three things went wrong, every time.</h2>
+        <div class="qc-three">
+          <div><span class="qc-k">01</span><h4>The news is written down, not sent</h4><p>A failed test goes into a paper register. Telling the floor is a separate phone call. Miss the call, and the news stops.</p></div>
+          <div><span class="qc-k">02</span><h4>Nobody owns the fix</h4><p>The lab says it passed the news on. The supervisor says it never came. Neither can prove it.</p></div>
+          <div><span class="qc-k">03</span><h4>Nobody checks the fix</h4><p>The machine is repaired, but the yarn isn’t tested again until the next routine sample, hours later.</p></div>
         </div>
-      </div>
-    </section>
+        <p class="qc-insight">Faults weren’t found late. <em>They were owned late.</em></p>
+      </section>
 
-    <section id="solution" class="sec">
-      <p class="label"><b>07</b>What we made</p>
-      <h2>An app that tells the right person, and follows the fix to the end.</h2>
-      <p>The lab and the floor use the phone app. Managers see the record on a dashboard.</p>
-      <ol class="sol">
-        <li>
-          <div><span class="n">1</span><h3>The lab reports it</h3><p>Three taps. The app shows who was told.</p></div>
-          <div class="ui">
-            <div class="mini"><div class="mrow"><span>Frame 12 · Count test</span><b class="hot">23.0 Ne</b></div><div class="pill hot">Too fine</div></div>
-            <div class="toast"><i class="ok"></i>Sent to Krish Patel, supervisor</div>
+      <!-- 07 -->
+      <section id="domino" class="sec">
+        <div class="eyebrow">08 · The domino chain</div>
+        <h2 class="sec__h">Played forward: one failed test ends as a late order.</h2>
+        <p class="prose">Bad yarn breaks the plan, the order ships late, and QC takes the blame.</p>
+        <figure class="qc-dom" id="qcDomino">
+          <div class="qc-dom__stage" aria-hidden="true">
+            <div class="qc-dom__row"><span class="qc-d" style="--i:0"></span><span class="qc-d" style="--i:1"></span><span class="qc-d" style="--i:2"></span><span class="qc-d" style="--i:3"></span></div>
           </div>
-        </li>
-        <li>
-          <div><span class="n">2</span><h3>The supervisor owns it</h3><p>His phone takes over with sound. One tap says “it’s mine”. No tap, and it goes up the line.</p></div>
-          <div class="ui">
-            <div class="alert"><div class="ah">Count test failed<small>Frame 12 · 09:40</small></div><div class="ab"><span class="t">0:32</span><span class="btn2">I’m fixing it</span></div></div>
-            <div class="climb"><span>No tap? It goes up:</span> <i><b>5 min</b> backup</i> <i><b>10 min</b> QC manager</i> <i><b>20 min</b> plant head</i></div>
+          <ol class="qc-dom__labels">
+            <li><b>QC</b>bad yarn, rework</li>
+            <li><b>Planning</b>schedule broken</li>
+            <li><b>Logistics</b>delivery late</li>
+            <li class="is-end"><b>The mill</b>penalties, air freight</li>
+          </ol>
+          <button type="button" class="qc-dom__re">Knock them again ↻</button>
+        </figure>
+      </section>
+
+      <!-- 09 -->
+      <section id="hmw" class="sec">
+        <div class="eyebrow">09 · Reframing</div>
+        <h2 class="sec__h">How might we…</h2>
+        <ol class="qc-hmw">
+          <li><span>01</span>Alert the right person fast?</li>
+          <li><span>02</span>Give every fault one owner?</li>
+          <li><span>03</span>Close it only after a re-test?</li>
+        </ol>
+      </section>
+
+      <!-- 10 -->
+      <section id="turn" class="sec">
+        <div class="eyebrow">10 · The turning point</div>
+        <h2 class="sec__h">“Zoom out before you zoom in.”</h2>
+        <p class="prose">The jury called our first story too narrow: it opened on an alert app. So we <mark class="hl">retold it from the whole mill down to QC</mark>, and let the alert arrive last.</p>
+        <div class="qc-ba">
+          <div class="qc-ba__row"><span class="qc-k">Before</span><ol><li>Failed test</li><li>Alert app</li></ol></div>
+          <div class="qc-ba__row is-after"><span class="qc-k">After</span><ol><li>Cotton to cloth</li><li>The mill</li><li>The domino chain</li><li>One failed test</li><li>The alert</li></ol></div>
+        </div>
+        <div class="ph qc-gap qc-phx"><span>Photo placeholder · jury review</span></div>
+      </section>
+
+      <!-- 11 -->
+      <section id="idea" class="sec">
+        <div class="eyebrow">11 · Solution</div>
+        <div class="qc-band"><span>Problem statement</span><p>How might we get a failed test to one owner, fast, without adding work on the floor?</p></div>
+        <h2 class="sec__h qc-mt">A system that…</h2>
+        <div class="qc-sol">
+          <div><figure><img src="assets/qc/scr-takeover.webp" alt="Full-screen critical alert" loading="lazy"></figure><h4>Alerts the right person</h4><p>A failed test reaches the frame’s supervisor in seconds: full screen, with sound.</p></div>
+          <div><figure><img src="assets/qc/scr-fixing.webp" alt="Supervisor owns the alert, timer running" loading="lazy"></figure><h4>Makes one person own it</h4><p>One tap claims it. If nobody taps, it climbs: 5, 10, then 20 minutes.</p></div>
+          <div><figure><img src="assets/qc/scr-closed.webp" alt="Re-test within limit, alert closed" loading="lazy"></figure><h4>Closes only on proof</h4><p>A one-question fix report, then a lab re-test. Every step lands in the record.</p></div>
+        </div>
+      </section>
+
+      <!-- 12 -->
+      <section id="design" class="sec">
+        <div class="eyebrow">12 · Design decisions</div>
+        <h2 class="sec__h">Three questions shaped the product.</h2>
+        <p class="prose">Each one went through versions: a first build, lo-fi rework after testing, and the final pick.</p>
+        <div class="qc-band"><span>My goal</span><p>Give every failed test one owner within five minutes, without asking anyone on the floor to do more than they do today.</p></div>
+
+        <article class="qc-dq">
+          <header class="qc-dq__hd"><span class="qc-k">Decision 01 · Ownership</span><h3>How does a supervisor say “this one is mine”?</h3><p>In the first build, the alert asked the supervisor to confirm he had seen it. A status bar then tracked Alert, Seen, Working, Fixed.</p></header>
+          <div class="qc-ex">
+            <figure class="qc-ex__vis"><img src="assets/qc/old-takeover.webp" alt="v1 alert with a Seen, I’m on it button" loading="lazy"><img src="assets/qc/old-seen.webp" alt="v1 supervisor view with four status steps" loading="lazy"></figure>
+            <div class="qc-ex__txt"><span class="qc-ex__tag">v1 · First build</span><h4>“Seen, I’m on it” and four states</h4><ul class="qc-pc"><li class="is-p">A familiar acknowledge pattern</li><li class="is-c">Seeing is not owning: nobody knew who was fixing</li><li class="is-c">Four states for one busy person to manage</li></ul></div>
           </div>
-        </li>
-        <li>
-          <div><span class="n">3</span><h3>A passing re-test closes it</h3><p>He answers one question, “what did you fix?”. Then the lab tests the yarn again. A fail opens it again.</p></div>
-          <div class="ui">
-            <div class="mini"><div class="mq">What did you fix?</div><div class="chips"><span>Drafting zone</span><span class="on">Top rollers</span><span>Spindles</span></div></div>
-            <div class="toast good"><i class="ok"></i>Re-test 20.0 Ne · within limit · closed</div>
+          <div class="qc-ex is-flip">
+            <figure class="qc-ex__vis"><img src="assets/qc/wf-alert.webp" alt="Lo-fi alert with I’m fixing it and Later" loading="lazy"></figure>
+            <div class="qc-ex__txt"><span class="qc-ex__tag">Lo-fi · After testing</span><h4>One verb: “I’m fixing it”</h4><ul class="qc-pc"><li class="is-p">The button says what it means: ownership</li><li class="is-p">“Later” only for people it escalated to</li><li class="is-c">No urgency yet: a fault looks like any other screen</li></ul></div>
           </div>
-        </li>
-      </ol>
-    </section>
+          <div class="qc-pick">
+            <span class="qc-pick__k">Final pick</span>
+            <h4>A full-screen alert, one tap to own it, and a timer</h4>
+            <figure class="qc-pick__vis"><img src="assets/qc/scr-takeover.webp" alt="Final full-screen alert" loading="lazy"><img src="assets/qc/scr-fixing.webp" alt="Final fixing screen with timer" loading="lazy"></figure>
+            <ul class="qc-pc"><li class="is-p">One moment of ownership: the escalation stops, a timer starts</li><li class="is-p">Every timing in the record is measured from that tap</li><li class="is-p">Red takes over the screen only for critical fails</li></ul>
+          </div>
+          <div class="qc-cons">
+            <div class="qc-cons__txt"><span class="qc-pick__k">Design consideration</span><h4>What if nobody taps?</h4><p>The alert climbs the chain the mill already uses by phone, only timed and automatic. Every hop lands in the dashboard’s message log.</p></div>
+            <div class="qc-cons__g">
+              <div class="qc-cons__vis"><div class="qc-esc" id="qcEsc">
+                <div class="qc-esc__clock"><b id="qcEscT">0<span>:00</span></b><p id="qcEscW">Nobody has tapped yet. Alerted: Krish, the shift supervisor.</p></div>
+                <input type="range" min="0" max="25" step="1" value="0" id="qcEscR" aria-label="Minutes since the alert">
+                <ol class="qc-esc__chain">
+                  <li data-at="0"><span>0 min</span>Supervisor</li>
+                  <li data-at="5"><span>5 min</span>Backup</li>
+                  <li data-at="10"><span>10 min</span>QC manager</li>
+                  <li data-at="20"><span>20 min</span>Plant head</li>
+                </ol>
+                <button type="button" class="qc-esc__own" id="qcEscOwn">Krish taps “I’m fixing it”</button>
+</div></div>
+              <figure class="qc-cons__dash"><img src="assets/qc/scr-d-esc.webp" alt="Dashboard message log: the alert went to Krish at 09:40, Farhan at 09:45, Priya at 09:50 and Mohit at 10:00" loading="lazy"><figcaption>The same climb on the dashboard: Krish, Farhan, Priya, then Mohit with a call.</figcaption></figure>
+            </div>
+          </div>
+        </article>
 
-    <section id="roles" class="sec">
-      <p class="label"><b>08</b>Each person’s screen</p>
-      <h2>Each person opens the app to their own job.</h2>
-      <p>Nobody picks a view. The app opens to what that person does next: the floor gets actions on the phone, the desk gets the picture on the dashboard.</p>
-      <div class="roles">
-        <div><div class="shot"><img src="assets/qc/scr-lab-home.webp" alt="Lab tester's phone home screen" loading="lazy"></div><h3>Lab tester</h3><span class="k">Phone</span><p>One big action: report a failed test. Then who was told, live.</p></div>
-        <div><div class="shot"><img src="assets/qc/scr-takeover.webp" alt="Supervisor's full-screen alert" loading="lazy"></div><h3>Supervisor</h3><span class="k">Phone</span><p>His frames only. A fail takes over the screen.</p></div>
-        <div><div class="shot"><img src="assets/qc/scr-d-overview.webp" alt="QC manager's dashboard overview" loading="lazy"></div><h3>QC manager</h3><span class="k">Dashboard</span><p>What is open, who it waits on, and the month’s numbers.</p></div>
-        <div><div class="shot"><img src="assets/qc/scr-d-report.webp" alt="Plant head's monthly report" loading="lazy"></div><h3>Plant head</h3><span class="k">Dashboard</span><p>The week’s top alerts as short stories, and the monthly report.</p></div>
-      </div>
-    </section>
+        <article class="qc-dq">
+          <header class="qc-dq__hd"><span class="qc-k">Decision 02 · The fix report</span><h3>How much should a fix report ask?</h3><p>The report turns every fix into data: which parts fail, and why. The first version asked for a lot.</p></header>
+          <div class="qc-ex">
+            <figure class="qc-ex__vis"><img src="assets/qc/old-cause.webp" alt="v1 fix report: what caused it, eight options and a note" loading="lazy"></figure>
+            <div class="qc-ex__txt"><span class="qc-ex__tag">v1 · First build</span><h4>“What caused it?” with eight causes and a note</h4><ul class="qc-pc"><li class="is-p">Rich data on every fault</li><li class="is-c">A long list of small targets, in English only</li><li class="is-c">Asks for a cause a supervisor often can’t name yet</li></ul></div>
+          </div>
+          <div class="qc-band"><span>User insight</span><p>Floor staff skip anything that looks like a form, and many would rather read Hindi.</p></div>
+          <div class="qc-ex is-flip">
+            <figure class="qc-ex__vis"><img src="assets/qc/wf-fix.webp" alt="Lo-fi fix report with one question and six large answers" loading="lazy"></figure>
+            <div class="qc-ex__txt"><span class="qc-ex__tag">Lo-fi · After testing</span><h4>One question, six large answers</h4><ul class="qc-pc"><li class="is-p">“What did you fix?” is something he always knows</li><li class="is-p">Cause, yarn affected, note and photo folded away</li><li class="is-c">Still English only</li></ul></div>
+          </div>
+          <div class="qc-pick">
+            <span class="qc-pick__k">Final pick</span>
+            <h4>One question, in English or Hindi</h4>
+            <figure class="qc-pick__vis"><img id="qcFixImg" src="assets/qc/scr-fix-en.webp" data-en="qc/scr-fix-en.webp?v=2" data-hi="qc/scr-fix-hi.webp?v=2" alt="Fix report: what did you fix? with six large options" loading="lazy"></figure><div class="qc-seg qc-seg--s qc-pick__lang" id="qcLang"><button type="button" aria-pressed="true" data-l="en">English</button><button type="button" aria-pressed="false" data-l="hi">हिंदी</button></div>
+            <ul class="qc-pc"><li class="is-p">Fewer taps, so the report actually gets filled in</li><li class="is-p">A Hindi switch on every phone screen</li><li class="is-p">The lab re-test, not the report, closes the alert</li></ul>
+          </div>
+        </article>
 
-    <section id="process" class="sec">
-      <p class="label"><b>09</b>Sketch to final</p>
-      <h2>We tested the steps in grey before adding colour.</h2>
-      <p>Lo-fi wireframes fixed the main path first: the lab reports, the supervisor is alerted, fixes, and answers one question.</p>
-      <figure class="fig"><img src="assets/qc/lofi-phone.webp" alt="Lo-fi wireframes of the phone app: lab home, report a failed test, full-screen alert, fixing, fix report" loading="lazy"><figcaption class="cap">Phone app, lo-fi</figcaption></figure>
-      <figure class="fig"><img src="assets/qc/lofi-dash.webp" alt="Lo-fi wireframes of the dashboard: QC manager overview and one alert from start to finish" loading="lazy"><figcaption class="cap">Dashboard, lo-fi</figcaption></figure>
-      <h3 class="subh">The final phone flow</h3>
-      <p class="cap" style="margin-top:6px">One failed test, from report to closed, across two phones.</p>
-      <ol class="screens">
-        <li><img src="assets/qc/scr-lab-report.webp" alt="Lab: report a failed test" loading="lazy"><b>1 · Report</b><span>Lab: frame, test, reading</span></li>
-        <li><img src="assets/qc/scr-takeover.webp" alt="Supervisor: full-screen alert" loading="lazy"><b>2 · Alert</b><span>Supervisor: full screen, with sound</span></li>
-        <li><img src="assets/qc/scr-fixing.webp" alt="Supervisor: fixing with a timer" loading="lazy"><b>3 · Own</b><span>Supervisor: “I’m fixing it”, timer runs</span></li>
-        <li><img src="assets/qc/scr-fix-en.webp" alt="Supervisor: fix report" loading="lazy"><b>4 · Fix report</b><span>Supervisor: one question</span></li>
-        <li><img src="assets/qc/scr-closed.webp" alt="Lab: re-test passed, closed" loading="lazy"><b>5 · Closed</b><span>Lab: only by a passing re-test</span></li>
-      </ol>
-    </section>
+        <article class="qc-dq">
+          <header class="qc-dq__hd"><span class="qc-k">Decision 03 · Scope</span><h3>Should the app decide what happens to bad yarn?</h3><p>The first build let the QC manager hold, release, reprocess or downgrade the yarn a fault had touched.</p></header>
+          <div class="qc-ex">
+            <figure class="qc-ex__vis is-wide"><img src="assets/qc/old-held.webp" alt="v1 held yarn page with hold, release, reprocess and downgrade" loading="lazy"></figure>
+            <div class="qc-ex__txt"><span class="qc-ex__tag">v1 · First build</span><h4>Decide the yarn’s fate in the app</h4><ul class="qc-pc"><li class="is-p">Puts a cost on every fault</li><li class="is-c">The mill already handles yarn its own way</li><li class="is-c">Extra steps and decisions nobody asked for</li></ul></div>
+          </div>
+          <div class="qc-pick is-flip">
+            <span class="qc-pick__k">Final pick</span>
+            <h4>Cut it, and focus on the alert reaching the right person</h4>
+            <figure class="qc-pick__vis"><img src="assets/qc/scr-lab-sent.webp" alt="Lab tester follows the report live" loading="lazy"><img src="assets/qc/scr-closed.webp" alt="Re-test closes the alert" loading="lazy"></figure>
+            <ul class="qc-pc"><li class="is-p">Fewer screens, one clear job</li><li class="is-p">Nothing closes on a promise: a lab re-test ends every alert</li><li class="is-p">Yarn affected is still estimated, as information</li></ul>
+          </div>
+        </article>
+      </section>
 
-    <section id="feedback" class="sec">
-      <p class="label"><b>10</b>What we changed</p>
-      <h2>The first dashboard was too text-heavy. We rebuilt it.</h2>
-      <p>The ownership and re-test model held up, but the first dashboard read like a message log. We kept the content and changed how it is shown.</p>
-      <div class="pair">
-        <figure><img src="assets/qc/dash-before.webp" alt="First dashboard: lists of messages" loading="lazy"><figcaption class="cap">QC manager's dashboard, before</figcaption></figure>
-        <figure><img src="assets/qc/dash-after.webp" alt="Rebuilt dashboard: cards, counts and charts" loading="lazy"><figcaption class="cap">QC manager's dashboard, rebuilt</figcaption></figure>
-      </div>
-      <table>
-        <thead><tr><th>What needed to change</th><th>What we did</th></tr></thead>
-        <tbody>
-          <tr><td>Reduce reading effort</td><td>Large counts, one chart per question, short labels instead of message lists</td></tr>
-          <tr><td>Clear severity, owner, age and next action</td><td>Each live alert shows a severity dot, its owner, a running timer and the next step</td></tr>
-          <tr><td>Move history into detail views</td><td>Overview shows today; each alert’s full story lives on its own page</td></tr>
-          <tr><td>No hover-only actions</td><td>Every action is a visible button</td></tr>
-          <tr><td>Rebalance dashboard space</td><td>Top navigation instead of a sidebar; Overview became a board of cards</td></tr>
-          <tr><td>Show missed-alert recovery and continued failure</td><td>No tap climbs the alert at 5, 10 and 20 min; a failed re-test reopens it</td></tr>
-        </tbody>
-      </table>
-    </section>
+      <!-- ITERATION -->
+      <section id="iteration" class="sec">
+        <div class="eyebrow">13 · Second iteration</div>
+        <h2 class="sec__h">The first dashboard was too text-heavy. We rebuilt it.</h2>
+        <p class="prose">The ownership and re-test model held up, but the first dashboard read like a message log. We kept the content and changed how it is shown.</p>
+        <div class="qc-ba2">
+          <figure><img class="qc-win" src="assets/qc/dash-before.webp" alt="First dashboard: lists of messages" loading="lazy"><figcaption>Before · first version</figcaption></figure>
+          <figure><img class="qc-win" src="assets/qc/dash-after.webp" alt="Rebuilt dashboard: cards, counts and charts" loading="lazy"><figcaption>After · rebuilt</figcaption></figure>
+        </div>
+        <table class="qc-res qc-res--fix">
+          <thead><tr><th>What needed to change</th><th>What we did</th></tr></thead>
+          <tbody>
+            <tr><td>Reduce reading effort</td><td>Large counts, one chart per question, short labels instead of message lists</td></tr>
+            <tr><td>Clear severity, owner, age and next action</td><td>Each live alert shows a severity dot, its owner, a running timer and the next step</td></tr>
+            <tr><td>Move history into detail views</td><td>Overview shows today; each alert’s full story lives on its own page</td></tr>
+            <tr><td>No hover-only actions</td><td>Every action is a visible button</td></tr>
+            <tr><td>Rebalance dashboard space</td><td>Top navigation instead of a sidebar; Overview became a board of cards</td></tr>
+            <tr><td>Show missed-alert recovery and continued failure</td><td>No tap climbs the alert at 5, 10 and 20 min; a failed re-test reopens it</td></tr>
+          </tbody>
+        </table>
+      </section>
 
-    <section id="details" class="sec">
-      <p class="label"><b>11</b>Small details</p>
-      <h2>Small details that make it work on a loud floor.</h2>
-      <div class="det"><img src="assets/qc/scr-takeover.webp" alt="Supervisor: full-screen alert" loading="lazy"><div><span class="k">For a loud floor</span><h3>The alert takes the whole screen</h3><p>A banner is missed on a spinning floor. A full red screen, sound and vibration are not. One button, “I’m fixing it”, is the only thing to do.</p></div></div>
-      <div class="det"><img src="assets/qc/scr-fix-hi.webp" alt="Supervisor: fix report in Hindi" loading="lazy"><div><span class="k">For busy hands</span><h3>One question, six big answers, in Hindi too</h3><p>“What did you fix?” is the only required field. Supervisors can switch the app to Hindi with one tap.</p></div></div>
-      <div class="det"><img src="assets/qc/scr-fixing.webp" alt="Supervisor: fixing with timer" loading="lazy"><div><span class="k">For accountability</span><h3>A timer, not a reminder</h3><p>The clock starts when the alert lands and stops on the first tap. If nobody taps, the alert climbs: backup at 5 min, QC manager at 10, plant head at 20.</p></div></div>
-    </section>
+      <!-- 13 -->
+      <section id="result" class="sec">
+        <div class="eyebrow">14 · The final result</div>
+        <h2 class="sec__h">One failed test, from the lab to closed.</h2>
+        <video class="qc-video" id="qcVid" src="assets/qc/qc-flow.mp4" poster="assets/qc/qc-flow-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the live prototype: a failed test is reported, alerted, fixed, re-tested and recorded"></video>
+        <p class="cap">The working prototype, from the lab report to the dashboard record. <a class="qc-link" href="https://tanzolo96.github.io/Studio-3/#demo" target="_blank" rel="noopener">Try the prototype ↗</a></p>
+        <div class="qc-flows">
+          <div class="qc-flow"><figure class="qc-flow__vis"><img src="assets/qc/scr-lab-home.webp" alt="Lab home" loading="lazy"><img src="assets/qc/scr-lab-report.webp" alt="Report a failed test" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">Lab tester</span><h4>Report a failed test</h4><p>Frame, test, reading. Sent.</p></div></div>
+          <div class="qc-flow"><figure class="qc-flow__vis"><img src="assets/qc/scr-takeover.webp" alt="Full-screen alert" loading="lazy"><img src="assets/qc/scr-fixing.webp" alt="Fixing with timer" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">Shift supervisor</span><h4>Get the alert, own it</h4><p>One tap. The clock starts.</p></div></div>
+          <div class="qc-flow"><figure class="qc-flow__vis"><img src="assets/qc/scr-fix-en.webp" alt="Fix report in English" loading="lazy"><img src="assets/qc/scr-fix-hi.webp" alt="Fix report in Hindi" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">Shift supervisor</span><h4>Report the fix</h4><p>One question, English or Hindi.</p></div></div>
+          <div class="qc-flow"><figure class="qc-flow__vis"><img src="assets/qc/scr-lab-sent.webp" alt="Lab follows it live" loading="lazy"><img src="assets/qc/scr-closed.webp" alt="Re-test passes" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">Lab tester</span><h4>Close it with a re-test</h4><p>A pass closes it. A fail reopens it.</p></div></div>
+          <div class="qc-flow is-wide"><figure class="qc-flow__vis"><img src="assets/qc/scr-d-overview.webp" alt="QC manager overview" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">QC manager</span><h4>See what is open</h4><p>The live alert, and who it waits on.</p></div></div>
+          <div class="qc-flow is-wide"><figure class="qc-flow__vis"><img src="assets/qc/scr-d-plant.webp" alt="Plant head overview" loading="lazy"></figure><div class="qc-flow__txt"><span class="qc-k">Plant head</span><h4>Read the week as stories</h4><p>Top alerts in plain sentences.</p></div></div>
+        </div>
+      </section>
 
-    <section id="impact" class="sec">
-      <p class="label"><b>12</b>The result</p>
-      <h2>Every failed test now has an owner, a clock and proof it was fixed.</h2>
-      <div class="imp">
-        <div class="ir"><span class="il">Who owns the fault</span><span class="old">Unclear</span><span class="arr">→</span><span class="nw">One person, named by a tap</span></div>
-        <div class="ir"><span class="il">Time until someone starts fixing</span><span class="old">Not tracked</span><span class="arr">→</span><span class="nw">3 min, typical</span></div>
-        <div class="ir"><span class="il">Proof it was fixed</span><span class="old">None</span><span class="arr">→</span><span class="nw">A passing re-test, every time</span></div>
-      </div>
-      <p class="cap">From our interviews and the one failed test we followed; the prototype’s numbers are simulated. QC Alert doesn’t catch bad yarn sooner — it gets the fix started in minutes, not hours.</p>
-    </section>
+      <!-- OUTCOME -->
+      <section id="outcome" class="sec">
+        <div class="eyebrow">15 · Impact</div>
+        <h2 class="sec__h">“This brings accountability back.”</h2>
+        <p class="prose">We haven’t run QC Alert in the mill yet. We walked Maral Overseas through the working prototype and asked what they thought.</p>
+        <div class="qc-imp2">
+          <div class="wa-card">
+            <div class="wa-header"><div class="wa-avatar">MO</div><div><p class="wa-name">Maral Overseas</p><p class="wa-status">After the prototype walkthrough</p></div></div>
+            <div class="wa-chat">
+              <div class="wa-bubble"><p class="wa-text">This will definitely bring accountability back. Everyone can see who owns the fault.</p><p class="wa-time">4:12 PM</p></div>
+              <div class="wa-bubble"><p class="wa-text">It also looks easy to fit into the system we already run.</p><p class="wa-time">4:13 PM</p></div>
+              <div class="wa-bubble"><p class="wa-text">One thing: people on the floor don’t always have their phone with them. What happens then?</p><p class="wa-time">4:14 PM</p></div>
+              <div class="wa-bubble out"><p class="wa-text">Good point. We’ll design for that next.</p><p class="wa-time">4:16 PM<span class="wa-ticks">✓✓</span></p></div>
+            </div>
+          </div>
+          <div class="qc-imp2__ans">
+            <span class="qc-k">Their concern, our answer</span>
+            <h3>What if the supervisor has no phone on him?</h3>
+            <ul class="qc-pc">
+              <li class="is-p">The climb already covers it: no tap in 5 minutes reaches the backup supervisor, then the QC manager</li>
+              <li class="is-p">Next: a light and buzzer at the frame, so the alert is seen even without a phone</li>
+              <li class="is-p">Next: a shared screen at the supervisor’s desk that shows every open alert on the floor</li>
+            </ul>
+          </div>
+        </div>
+        <div class="qc-tiles">
+          <div><span class="qc-k">Time until someone starts fixing</span><b>3 min*</b><small>Today: not tracked</small></div>
+          <div><span class="qc-k">Bad yarn before the fix</span><b>142 kg*</b><small>Today: about 250 kg</small></div>
+          <div><span class="qc-k">Proof it was fixed</span><b>Every time</b><small>Today: none. A passing re-test closes it</small></div>
+        </div>
+        <p class="cap">Client feedback is paraphrased from our review with Maral Overseas. *Simulated in the working prototype, not measured in the mill. A trial at Maral is the next step.</p>
+      </section>
 
-    <section id="lessons" class="sec">
-      <p class="label"><b>13</b>What’s next</p>
-      <h2>What comes next, and what this taught me.</h2>
-      <div class="two">
-        <div><span class="k">Next</span><h3>Trial it in the mill</h3><p>Measure acknowledgement, repair and re-test times on real failed tests, and test alerts at frame-side noise.</p></div>
-        <div><span class="k">Next</span><h3>Fit the mill’s systems</h3><p>Draw the line between QC Alert and the mill’s ERP, and hand open alerts over at shift change.</p></div>
-        <div><span class="k">Lesson</span><h3>Follow one real event end to end</h3><p>One failed test showed more than any survey.</p></div>
-        <div><span class="k">Lesson</span><h3>Cutting is designing</h3><p>Held yarn, sensors and half the dashboard were cut. The product got clearer each time.</p></div>
-      </div>
-    </section>
+      <!-- SYSTEM -->
+      <section id="system" class="sec">
+        <div class="eyebrow">16 · Design system</div>
+        <h2 class="sec__h">One language for the floor and the desk.</h2>
+        <p class="prose">24 colour tokens with night and day modes, 9 text styles and 12 components, shared by the phone and the dashboard. <mark class="hl">Red appears only when something on the floor is wrong.</mark></p>
+        <figure class="qc-fig"><img class="qc-win qc-dsb" src="assets/qc/ds-board.webp" alt="QC Alert design system: colour, typography, actions, navigation, content and four principles" loading="lazy">
+          <figcaption class="cap">Lime means now, violet means data, red means a fault. <a class="qc-link" href="https://www.figma.com/design/gvZvoffoiIbH3P771YH0II" target="_blank" rel="noopener">See the file in Figma ↗</a></figcaption></figure>
+      </section>
 
-  </main>
+      <!-- CLOSE -->
+      <section id="taught" class="sec sec--close">
+        <div class="eyebrow">17 · What’s next</div>
+        <h2 class="sec__h">What comes next, and what this taught me.</h2>
+        <div class="qc-refl qc-refl--next">
+          <div><span class="qc-k">Next</span><h4>Trial it in the mill</h4><p>Measure time to “I’m fixing it”, repair and re-test on real failed tests, and test the alert at frame-side noise.</p></div>
+          <div><span class="qc-k">Next</span><h4>Reach people without a phone</h4><p>A frame-side light and buzzer, and a shared floor screen, so an alert never depends on one phone.</p></div>
+          <div><span class="qc-k">Next</span><h4>Fit the mill’s systems</h4><p>Connect QC Alert to the mill’s ERP, and hand open alerts over at shift change.</p></div>
+        </div>
+        <div class="qc-refl">
+          <div><span class="qc-k">Lesson</span><h4>Follow one real event, end to end</h4><p>One failed test, traced from the lab to the floor and back, showed more than any survey.</p></div>
+          <div><span class="qc-k">Lesson</span><h4>Cutting is designing</h4><p>Held yarn, sensors and half the dashboard didn’t make it, and the product got clearer each time.</p></div>
+          <div><span class="qc-k">Lesson</span><h4>The story is part of the design</h4><p>The jury didn’t change the app much. It changed how we explained it, and that changed the dashboard.</p></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
 </div>
 
-<footer class="end">
-  <p class="cap">Team · Mannur Thishya, Yagna Khandelwal, Ishita Sharma, Tanish Maheshwari. Client: Maral Overseas.</p>
-  <a class="btn" href="https://tanzolo96.github.io/Studio-3/">Open the live app ↗</a>
+<footer id="contact" class="site-foot">
+  <div class="site-foot__in">
+    <div class="contact">
+      <p class="contact__lead">Let's build<br>something.</p>
+      <nav class="contact__links" aria-label="Contact" style="margin-left:auto">
+        <a href="mailto:thishya14@gmail.com" data-email>Email<span class="ar">↗</span></a>
+        <a href="https://www.linkedin.com/in/thishya-mannur" target="_blank" rel="noopener">LinkedIn<span class="ar">↗</span></a>
+      </nav>
+    </div>
+    <div class="colophon">
+      <span>Thishya Mannur · Product designer</span>
+      <span>A team project with Tanish Maheshwari, Yagna Khandelwal and Ishita Sharma · © 2026</span>
+    </div>
+  </div>
 </footer>
 
-</div>
 <script>
+/* Contact → this page's footer. Images below load lazily and grow the page mid-scroll,
+   so keep re-aiming until the footer is actually reached. */
 (function(){
-  var links=[].slice.call(document.querySelectorAll('#nav a'));
-  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
-  var last=null;
-  function spy(){
-    var y=window.scrollY+window.innerHeight*0.3,cur=null;
-    secs.forEach(function(s){if(s&&s.offsetTop<=y)cur=s});
-    links.forEach(function(a){a.setAttribute('aria-current',String(!!cur&&a.getAttribute('href')==='#'+cur.id))});
-    var on=document.querySelector('#nav a[aria-current=true]');
-    if(on&&on!==last&&window.innerWidth<=960){var ol=on.closest('ol');ol.scrollTo({left:on.parentNode.offsetLeft-20,behavior:'smooth'})}
-    last=on;
-  }
-  window.addEventListener('scroll',spy,{passive:true});spy();
+  var foot=document.getElementById('contact'); if(!foot) return;
+  var smooth=!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches);
+  document.querySelectorAll('a[href="#contact"]').forEach(function(a){
+    a.addEventListener('click',function(ev){
+      ev.preventDefault();
+      if(history.replaceState) history.replaceState(null,'','#contact');
+      var tries=0,last=-1,still=0;
+      function aim(){ foot.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'}); }
+      aim();
+      var t=setInterval(function(){
+        var y=window.scrollY;
+        if(Math.abs(y-last)<1){ still++; } else { still=0; last=y; }
+        if(still<2) return;                       // wait until scrolling has settled
+        var atBottom=window.innerHeight+y>=document.documentElement.scrollHeight-2;
+        if(foot.getBoundingClientRect().top<=80||atBottom||++tries>6){ clearInterval(t); return; }
+        still=0; aim();
+      },150);
+    });
+  });
 })();
 </script>
 <script>
-(function(){var el=document.getElementById('sbClock');if(!el)return;function t(){el.textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).toUpperCase()}t();setInterval(t,30000)})();
+/* Email: Gmail compose on desktop/laptop, default mail app on phones/tablets */
+if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+  document.querySelectorAll('[data-email]').forEach(function(a){
+    var to = a.getAttribute('href').replace(/^mailto:/,'');
+    a.href = 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    // Open compose in a compact window, like Gmail's compose widget; fall back to a new tab if blocked.
+    a.addEventListener('click', function(ev){
+      var w = 620, h = 640;
+      var left = window.screenX + Math.max(0, window.outerWidth - w - 40);
+      var top = window.screenY + Math.max(0, window.outerHeight - h - 40);
+      var win = window.open(a.href, 'gmail-compose', 'popup,width='+w+',height='+h+',left='+left+',top='+top);
+      if(win){ ev.preventDefault(); try{ win.opener = null; }catch(e){} }
+    });
+  });
+}
+</script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // side-nav scroll spy
+  var navlinks=[].slice.call(document.querySelectorAll('#sideNav a'));
+  var secs=navlinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function spy(){
+    var y=window.scrollY+120, cur=0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop<=y) cur=i; });
+    navlinks.forEach(function(a,i){ a.setAttribute('aria-current',String(i===cur)); });
+  }
+  window.addEventListener('scroll',spy,{passive:true}); spy();
+
+  // highlighter + domino: act once when they enter view
+  var io='IntersectionObserver' in window;
+  var hls=[].slice.call(document.querySelectorAll('.hl'));
+  if(io){
+    var ho=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-lit'); ho.unobserve(e.target); } }); },{rootMargin:'0px 0px -18% 0px',threshold:0.9});
+    hls.forEach(function(h){ ho.observe(h); });
+  } else hls.forEach(function(h){ h.classList.add('is-lit'); });
+  var dom=document.getElementById('qcDomino');
+  if(dom){
+    if(io && !reduce){
+      var dobs=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ setTimeout(function(){dom.classList.add('is-fall');},250); dobs.disconnect(); } }); },{threshold:0.6});
+      dobs.observe(dom);
+    } else dom.classList.add('is-fall');
+    var re=dom.querySelector('.qc-dom__re');
+    if(re) re.addEventListener('click',function(){ dom.classList.remove('is-fall'); setTimeout(function(){dom.classList.add('is-fall');},1500); });
+  }
+
+  // 04 people: hover / tap to read
+  var ppl=document.getElementById('qcPpl');
+  if(ppl){
+    var ps=[].slice.call(ppl.querySelectorAll('.qc-p'));
+    function act(p){ ps.forEach(function(x){ x.classList.toggle('is-on',x===p); }); }
+    ps.forEach(function(p){
+      p.addEventListener('mouseenter',function(){ act(p); });
+      p.addEventListener('mouseleave',function(){ act(null); });
+      p.addEventListener('focus',function(){ act(p); p._t=Date.now(); });
+      p.addEventListener('blur',function(){ act(null); });
+      p.addEventListener('click',function(){ if(Date.now()-(p._t||0)<500) return; act(p.classList.contains('is-on')?null:p); });
+    });
+  }
+
+  // 05 journey toggle
+  var jt=document.getElementById('qcJourney');
+  if(jt){
+    var jb=[].slice.call(jt.querySelectorAll('.qc-seg button')), jl=[].slice.call(jt.querySelectorAll('.qc-steps'));
+    jb.forEach(function(b){ b.addEventListener('click',function(){
+      jb.forEach(function(x){ x.setAttribute('aria-selected',String(x===b)); });
+      jl.forEach(function(l){ l.hidden=l.dataset.j!==b.dataset.j; });
+    }); });
+  }
+
+  // 08 matrix
+  var mx=document.getElementById('qcMatrix');
+  if(mx){
+    var tip=mx.querySelector('.qc-mx__tip'), pts=[].slice.call(mx.querySelectorAll('.qc-pt'));
+    function show(p){ pts.forEach(function(x){ x.classList.toggle('is-on',x===p); }); tip.textContent=p.dataset.t; }
+    pts.forEach(function(p){ ['mouseenter','focus','click'].forEach(function(ev){ p.addEventListener(ev,function(){ show(p); }); }); });
+  }
+
+  // 12 language switch on the fix report
+  var lang=document.getElementById('qcLang'), fimg=document.getElementById('qcFixImg');
+  if(lang&&fimg){
+    var lb=[].slice.call(lang.querySelectorAll('button'));
+    lb.forEach(function(b){ b.addEventListener('click',function(){
+      lb.forEach(function(x){ x.setAttribute('aria-pressed',String(x===b)); });
+      fimg.src=fimg.dataset[b.dataset.l];
+      fimg.alt=b.dataset.l==='hi'?'Fix report in Hindi: आपने क्या ठीक किया?':'Fix report: what did you fix? with six large options';
+    }); });
+  }
+
+  // 12 dashboard tabs
+  var dt=document.getElementById('qcDash');
+  if(dt){
+    var di=document.getElementById('qcDashImg'), dc=document.getElementById('qcDashCap'), tb=[].slice.call(dt.querySelectorAll('[role=tab]'));
+    tb.forEach(function(b){ var im=new Image(); im.src=b.dataset.src; b.addEventListener('click',function(){
+      tb.forEach(function(x){ x.setAttribute('aria-selected',String(x===b)); });
+      di.src=b.dataset.src; di.alt='QC Alert dashboard: '+b.textContent; dc.textContent=b.dataset.cap;
+    }); });
+  }
+
+  // 13 screens tabs
+  var sc=document.getElementById('qcScreens');
+  if(sc){
+    var st=[].slice.call(sc.querySelectorAll('[role=tab]')), sp=[].slice.call(sc.querySelectorAll('.qc-sc__p'));
+    st.forEach(function(b){ b.addEventListener('click',function(){
+      st.forEach(function(x){ x.setAttribute('aria-selected',String(x===b)); });
+      sp.forEach(function(p){ p.hidden=p.dataset.p!==b.dataset.p; });
+    }); });
+  }
+
+  // 11 video chapters
+  var vid=document.getElementById('qcVid'), ch=document.getElementById('qcCh');
+  if(vid&&ch){
+    var cb=[].slice.call(ch.querySelectorAll('button'));
+    var tick=function(){ var t=vid.currentTime;
+      cb.forEach(function(b){ var a=+b.dataset.t, e=+b.dataset.e, on=t>=a&&t<e;
+        b.classList.toggle('is-on',on);
+        b.querySelector('i').style.transform='scaleX('+(on?Math.min(1,(t-a)/(e-a)):0)+')'; }); };
+    vid.addEventListener('timeupdate',tick);
+    cb.forEach(function(b){ b.addEventListener('click',function(){ vid.currentTime=+b.dataset.t+0.05; vid.play(); tick(); }); });
+  }
+
+  // 14 design system
+  var dsx=document.getElementById('system');
+  if(dsx&&dsx.classList.contains('qc-dsx')){
+    var mb=[].slice.call(dsx.querySelectorAll('.qc-dsx__mode button'));
+    mb.forEach(function(b){ b.addEventListener('click',function(){ mb.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));}); dsx.dataset.mode=b.dataset.m; }); });
+    var sw=[].slice.call(dsx.querySelectorAll('.qc-sw__i'));
+    sw.forEach(function(b){ ['mouseenter','focus','click'].forEach(function(ev){ b.addEventListener(ev,function(){ sw.forEach(function(x){x.classList.toggle('is-on',x===b);}); }); }); });
+    var pick=function(id){ var g=document.getElementById(id); if(!g)return; var bs=[].slice.call(g.querySelectorAll('button')); bs.forEach(function(b){ b.addEventListener('click',function(){ bs.forEach(function(x){x.classList.toggle('is-on',x===b);}); }); }); };
+    pick('qcPgChips');
+    var al=document.getElementById('qcPgAlert'), own=document.getElementById('qcPgOwn'), st=document.getElementById('qcPgState'), ago=document.getElementById('qcPgAgo'), sec=0, owned=false;
+    setInterval(function(){ sec=(sec+1)%600; ago.textContent=Math.floor(sec/60)+':'+('0'+sec%60).slice(-2); },1000);
+    own.addEventListener('click',function(){ owned=!owned; al.classList.toggle('is-owned',owned); st.textContent=owned?'Frame 9 · fixing · Krish':'Frame 9 · critical'; own.textContent=owned?'Undo':'I’m fixing it'; });
+  }
+
+  // 05 why ladder reveal
+  var why=document.getElementById('qcWhy');
+  if(why){ if('IntersectionObserver' in window){ var wo=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ why.classList.add('is-in'); wo.disconnect(); } }); },{threshold:.15}); wo.observe(why); } else why.classList.add('is-in'); }
+
+  // 12 escalation: plays by itself until someone touches it
+  var esc=document.getElementById('qcEsc');
+  if(esc){
+    var r=document.getElementById('qcEscR'), t=document.getElementById('qcEscT'), w=document.getElementById('qcEscW'), own=document.getElementById('qcEscOwn');
+    var steps=[].slice.call(esc.querySelectorAll('.qc-esc__chain li'));
+    var who=['Krish, the shift supervisor','Farhan, the backup supervisor','Priya, the QC manager','Mohit, the plant head, with a phone call'];
+    var owned=false, sec=0, auto=true, timer=null, lastLvl=-1, hold=0;
+    function paint(){
+      var m=Math.floor(sec/60), ss=Math.floor(sec%60), lvl=0;
+      r.value=Math.min(25,m);
+      steps.forEach(function(s,i){ var on=m>=+s.dataset.at; s.classList.toggle('is-on',on); if(on) lvl=i; });
+      if(lvl!==lastLvl&&lastLvl!==-1&&lvl>lastLvl){ var li=steps[lvl]; li.classList.remove('is-ping'); void li.offsetWidth; li.classList.add('is-ping'); }
+      lastLvl=lvl;
+      t.innerHTML=m+'<span>:'+('0'+ss).slice(-2)+'</span>';
+      w.textContent=owned?'Krish owns it. The climb stops, and the fixing timer runs.':(lvl===0?'Alert sent to Krish, the shift supervisor.':'No answer. Now alerting '+who[lvl]+'.');
+    }
+    function tick(){
+      if(owned) return;
+      if(sec>=21*60){ hold++; if(hold>18){ hold=0; sec=0; lastLvl=-1; } paint(); return; }
+      sec+=15; paint();
+    }
+    function stopAuto(){ auto=false; if(timer){ clearInterval(timer); timer=null; } }
+    var started=false;
+    function start(){ if(started||!auto) return; started=true; timer=setInterval(tick,110); }
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting) start(); }); },{threshold:.4}).observe(esc); } else start();
+    r.addEventListener('input',function(){ stopAuto(); if(owned){ owned=false; esc.classList.remove('is-owned'); own.textContent='Krish taps “I’m fixing it”'; } sec=+r.value*60; paint(); });
+    own.addEventListener('click',function(){
+      stopAuto(); owned=!owned; esc.classList.toggle('is-owned',owned);
+      own.textContent=owned?'Play it again':'Krish taps “I’m fixing it”';
+      if(!owned){ sec=0; lastLvl=-1; auto=true; started=false; start(); }
+      paint();
+    });
+    paint();
+  }
+})();
 </script>
 </body>
 </html>
