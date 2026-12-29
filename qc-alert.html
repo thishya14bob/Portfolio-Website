@@ -156,13 +156,27 @@ td:first-child{color:var(--mute)}
 .chain li{display:flex;flex-direction:column}
 .bub{position:relative;flex:1;padding:12px 14px;border-radius:14px 14px 14px 4px;background:var(--soft);font:400 14px/1.45 Inter,sans-serif;margin:0 0 14px}
 .bub::after{content:"";position:absolute;left:16px;bottom:-8px;border:8px solid transparent;border-top-color:var(--soft);border-bottom:0;border-left:0}
-.who{position:relative;display:flex;align-items:center;gap:10px}
-.who img{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;object-fit:cover;filter:grayscale(1);background:var(--soft);border:3px solid var(--bg);box-sizing:content-box}
+.who{position:relative;display:flex;align-items:flex-start;gap:10px}
+.duty{display:block;font-style:normal;font-size:11px;line-height:1.4;color:var(--mute);margin-top:4px;max-width:21ch}
+.who img{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--soft);border:3px solid var(--bg);box-sizing:content-box}
 .chain li:not(:last-child) .who::after{content:"";position:absolute;left:50px;right:-16px;top:25px;border-top:2px dashed var(--or)}
 .who div{position:relative;z-index:1;background:var(--bg);padding-right:8px}
 .who b{display:block;font-weight:500;font-size:14px;line-height:1.2}
 .who span{font-size:12px;color:var(--mute)}
 .next{margin-top:10px;font-size:12px;line-height:1.5;color:var(--or);font-weight:500;min-height:3em}
+/* escalation tint per stage: calm → warm → red */
+.chain li:nth-child(1) .bub{background:#eaf2fb}
+.chain li:nth-child(1) .bub::after{border-top-color:#eaf2fb}
+.chain li:nth-child(1) .who img{box-shadow:0 0 0 2px #a9c6e8}
+.chain li:nth-child(2) .bub{background:#fdf2e0}
+.chain li:nth-child(2) .bub::after{border-top-color:#fdf2e0}
+.chain li:nth-child(2) .who img{box-shadow:0 0 0 2px #f0c784}
+.chain li:nth-child(3) .bub{background:#fce7d8}
+.chain li:nth-child(3) .bub::after{border-top-color:#fce7d8}
+.chain li:nth-child(3) .who img{box-shadow:0 0 0 2px #f2a775}
+.chain li:nth-child(4) .bub{background:#fbe2df}
+.chain li:nth-child(4) .bub::after{border-top-color:#fbe2df}
+.chain li:nth-child(4) .who img{box-shadow:0 0 0 2px #e79b92}
 
 /* three findings, each with a tiny picture */
 .finds{display:grid;gap:14px;margin-top:28px}
@@ -381,10 +395,10 @@ td:first-child{color:var(--mute)}
       <h2>One failed test, told four ways.</h2>
       <p>We asked each person what happened to the same failed test. Follow it from the lab to the top.</p>
       <ol class="chain">
-        <li><p class="bub">“Frame 12 failed. I wrote it down and called Krish.”</p><div class="who"><img src="assets/qc/p-lab-tester.webp" alt="" loading="lazy"><div><b>Rohan</b><span>Lab tester</span></div></div><p class="next">The call is missed. The machine keeps running.</p></li>
-        <li><p class="bub">“Nobody called me. I found out at the frame.”</p><div class="who"><img src="assets/qc/p-supervisor.webp" alt="" loading="lazy"><div><b>Krish</b><span>Shift supervisor</span></div></div><p class="next">A fitter fixes it. Nobody re-tests the yarn.</p></li>
-        <li><p class="bub">“Who is on it? Was it really fixed?”</p><div class="who"><img src="assets/qc/p-qc-manager.webp" alt="" loading="lazy"><div><b>Priya</b><span>QC manager</span></div></div><p class="next">The story reaches the top days later.</p></li>
-        <li><p class="bub">“I hear about it when an order is late.”</p><div class="who"><img src="assets/qc/p-plant-head.webp" alt="" loading="lazy"><div><b>Mohit</b><span>Plant head</span></div></div><p class="next" aria-hidden="true"></p></li>
+        <li><p class="bub">“Frame 12 failed. I wrote it down and called Krish.”</p><div class="who"><img src="assets/qc/p-lab-tester.webp" alt="" loading="lazy"><div><b>Rohan</b><span>Lab tester</span><em class="duty">Tests each yarn sample and logs pass or fail.</em></div></div><p class="next">The call is missed. The machine keeps running.</p></li>
+        <li><p class="bub">“Nobody called me. I found out at the frame.”</p><div class="who"><img src="assets/qc/p-supervisor.webp" alt="" loading="lazy"><div><b>Krish</b><span>Shift supervisor</span><em class="duty">Runs the floor for his shift and starts the fix.</em></div></div><p class="next">A fitter fixes it. Nobody re-tests the yarn.</p></li>
+        <li><p class="bub">“Who is on it? Was it really fixed?”</p><div class="who"><img src="assets/qc/p-qc-manager.webp" alt="" loading="lazy"><div><b>Priya</b><span>QC manager</span><em class="duty">Owns quality across the mill and tracks every fault.</em></div></div><p class="next">The story reaches the top days later.</p></li>
+        <li><p class="bub">“I hear about it when an order is late.”</p><div class="who"><img src="assets/qc/p-plant-head.webp" alt="" loading="lazy"><div><b>Mohit</b><span>Plant head</span><em class="duty">Runs the whole plant and answers for output.</em></div></div><p class="next" aria-hidden="true"></p></li>
       </ol>
       <p class="insight">Everyone did their part. The news still got lost between them.</p>
     </section>
