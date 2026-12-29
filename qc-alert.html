@@ -18,11 +18,11 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://thishya14bob.github.io/Portfolio-Website/assets/og-image.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
 <style>
   :root{
     --ground:#FBFBFA; --ink:#2B2A28; --body:#3A3A34; --sub:#6A6A62; --faint:#A3A29B;
-    --line:#E6E5E0; --panel:#F1F0EC; --accent:#0040ff;
+    --line:#E6E5E0; --panel:#F1F0EC; --accent:#2200ff;
     --display:"DM Sans","Inter","Helvetica Neue",Arial,sans-serif;
     --sans:"Inter","Helvetica Neue",Arial,sans-serif;
     --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
@@ -68,7 +68,7 @@
 
   /* highlighter - draws across as the line enters view */
   .hl{color:var(--ink);padding:0.08em 3px;border-radius:2px;background-color:transparent;
-    background-image:linear-gradient(rgba(0,64,255,.16),rgba(0,64,255,.16));
+    background-image:linear-gradient(rgba(34,0,255,.16),rgba(34,0,255,.16));
     background-repeat:no-repeat;background-position:0 50%;background-size:0% 92%;
     -webkit-box-decoration-break:clone;box-decoration-break:clone;
     transition:background-size 1.5s cubic-bezier(.22,.61,.36,1)}
@@ -230,9 +230,9 @@
 
 
 /* ---------- QC Alert · violet from the dashboard, lime = good, red = alerts only ---------- */
-:root{--accent:#6A46FF;--v-soft:#EFEAFF;--lime:#C6F432;--alert:#C9261B;--alert-soft:#FDF1F0;
-  --dk:#000;--dk-card:#19191c;--dk-2:#242428;--dk-ink:#F5F5F7;--dk-sub:#9B9BA5;--dk-v:#7B5CFF;--dk-v5:#B9A8FF;--dk-lime:#D4FF3A;--dk-red:#EF6B63}
-.hl{background-image:linear-gradient(rgba(106,70,255,.16),rgba(106,70,255,.16))}
+:root{--accent:#2200FF;--v-soft:#EFEAFF;--lime:#C6F432;--alert:#C9261B;--alert-soft:#FDF1F0;
+  --dk:#000;--dk-card:#19191c;--dk-2:#242428;--dk-ink:#F5F5F7;--dk-sub:#9B9BA5;--dk-v:#5B45FF;--dk-v5:#B9A8FF;--dk-lime:#D4FF3A;--dk-red:#EF6B63}
+.hl{background-image:linear-gradient(rgba(34,0,255,.16),rgba(34,0,255,.16))}
 .qc-k{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
 .qc-t{margin-top:6px;font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:-0.015em;line-height:1.25;color:var(--ink)}
 .qc-gap{margin-top:22px}
@@ -241,7 +241,7 @@
 .qc-cover{position:relative;margin-top:clamp(20px,4vw,40px);border-radius:24px;overflow:hidden;background:var(--dk);
   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px;
   padding:clamp(32px,5vw,64px) clamp(24px,5vw,72px) 0;min-height:clamp(360px,40vw,500px)}
-.qc-cover::before{content:"";position:absolute;right:-10%;top:-30%;width:70%;height:130%;background:radial-gradient(closest-side,rgba(123,92,255,.38),transparent 70%);pointer-events:none}
+.qc-cover::before{content:"";position:absolute;right:-10%;top:-30%;width:70%;height:130%;background:radial-gradient(closest-side,rgba(91,69,255,.38),transparent 70%);pointer-events:none}
 .qc-cover__txt{position:relative;align-self:center;padding-bottom:clamp(32px,5vw,64px)}
 .qc-cover__eye{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dk-sub)}
 .qc-cover__eye i{width:8px;height:8px;border-radius:50%;background:var(--dk-lime);box-shadow:0 0 0 4px rgba(212,255,58,.15)}
@@ -249,7 +249,7 @@
 .qc-cover__pitch{margin-top:22px;max-width:28ch;font-family:var(--display);font-weight:500;font-size:clamp(19px,2vw,26px);line-height:1.25;letter-spacing:-0.015em;color:var(--dk-ink)}
 .qc-cover__pitch span{color:var(--dk-sub)}
 .qc-cover__vis{position:relative;width:clamp(200px,22vw,270px)}
-.qc-cover__phone{margin:0;border-radius:34px 34px 0 0;background:#1c1c1f;padding:10px 10px 0;box-shadow:0 -10px 60px rgba(123,92,255,.25)}
+.qc-cover__phone{margin:0;border-radius:34px 34px 0 0;background:#1c1c1f;padding:10px 10px 0;box-shadow:0 -10px 60px rgba(91,69,255,.25)}
 .qc-cover__phone img{display:block;width:100%;height:auto;border-radius:26px 26px 0 0;aspect-ratio:600/1000;object-fit:cover;object-position:top}
 .qc-cover__chip{position:absolute;left:-46px;top:46%;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:18px;background:var(--dk-card);box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .qc-cover__chip b{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-0.03em;color:var(--dk-ink);line-height:1}
@@ -363,7 +363,7 @@
 .qc-db .f::before{left:26%}.qc-db .f::after{left:68%}
 .qc-db .s{width:var(--W);height:var(--H);background:var(--sc);top:var(--D);transform-origin:0 0;transform:rotateX(90deg)}
 .qc-db .t{width:var(--W);height:var(--D);background:var(--tc);transform:translateZ(var(--H))}
-.qc-db:nth-child(1){--fc:#6A46FF;--sc:#4F2FD6;--tc:#8A6EFF;--pip:#fff}
+.qc-db:nth-child(1){--fc:#2200FF;--sc:#4F2FD6;--tc:#8A6EFF;--pip:#fff}
 .qc-db:nth-child(4){--fc:#F7D9D6;--sc:#E7B5B0;--tc:#FBE8E6;--pip:#C9261B}
 .qc-dom.is-fall .qc-db{transform:rotateY(36deg)}
 .qc-dom.is-fall .qc-db:nth-child(4){transform:rotateY(90deg)}
@@ -386,7 +386,7 @@
 .qc-pt::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--faint);flex:none}
 .qc-pt:hover,.qc-pt.is-on{color:var(--ink)}
 .qc-pt.is-pick{color:var(--accent);font-weight:600}
-.qc-pt.is-pick::before{background:var(--accent);box-shadow:0 0 0 5px rgba(106,70,255,.16)}
+.qc-pt.is-pick::before{background:var(--accent);box-shadow:0 0 0 5px rgba(34,0,255,.16)}
 .qc-mx__tip{font-family:var(--display);font-weight:700;font-size:clamp(18px,1.9vw,22px);line-height:1.3;letter-spacing:-0.015em;color:var(--ink)}
 .qc-pull{margin-top:clamp(36px,5vw,52px);border-top:1px solid var(--ink);padding-top:18px}
 .qc-strike{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-family:var(--display);font-weight:700;font-size:clamp(22px,2.8vw,32px);color:var(--ink);letter-spacing:-0.025em}
@@ -544,7 +544,7 @@
 .stat small{font-size:.42em;letter-spacing:-0.01em;color:var(--sub);font-weight:500}
 .qc-link{color:var(--accent);border-bottom:1px solid transparent}
 .qc-link:hover{border-color:var(--accent)}
-.qc-video{display:block;width:100%;aspect-ratio:16/9;margin-top:26px;border-radius:16px;background:#0b0b0c;object-fit:cover;box-shadow:0 24px 50px -30px rgba(0,0,0,.45)}
+.qc-video{display:block;width:100%;aspect-ratio:16/9;margin-top:26px;border-radius:16px;background:#1c1917;object-fit:cover;box-shadow:0 24px 50px -30px rgba(0,0,0,.45)}
 .qc-strip{margin:34px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.6vw,18px);counter-reset:sp}
 .qc-strip li{counter-increment:sp;font-size:13px;line-height:1.45;color:var(--sub)}
 .qc-strip img{display:block;width:100%;height:auto;border-radius:18px;border:5px solid #111;box-shadow:0 14px 28px -20px rgba(0,0,0,.45);background:#111}
@@ -670,7 +670,7 @@
 .qc-ch b{display:block;margin-top:6px;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-0.01em;color:var(--ink)}
 .qc-ch button>span:last-of-type{display:block;margin-top:4px;font-size:13.5px;line-height:1.45}
 .qc-ch i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
-.qc-ch button.is-on{background:#0b0b0c;color:#c9c9d1}
+.qc-ch button.is-on{background:#1c1917;color:#c9c9d1}
 .qc-ch button.is-on b{color:#fff}
 .qc-ch button.is-on .qc-ch__n{color:var(--dk-lime)}
 .qc-sc{margin-top:28px}
@@ -696,9 +696,9 @@
 @media (max-width:620px){.qc-ph2 figcaption{white-space:normal}}
 
 /* v6 design system band */
-.qc-dsx{--x-bg:#000;--x-card:#19191c;--x-card2:#242428;--x-ink:#f5f5f7;--x-sub:#9b9ba5;--x-line:#2a2a30;--x-lime:#d4ff3a;--x-onlime:#0b0b0c;--x-vio:#7b5cff;--x-red:#ef6b63;--x-redbg:#2a1c1b;
+.qc-dsx{--x-bg:#000;--x-card:#19191c;--x-card2:#242428;--x-ink:#f5f5f7;--x-sub:#9b9ba5;--x-line:#2a2a30;--x-lime:#d4ff3a;--x-onlime:#1c1917;--x-vio:#5b45ff;--x-red:#ef6b63;--x-redbg:#2a1c1b;
   font-family:"DM Sans",var(--sans);background:var(--x-bg);color:var(--x-ink);border-top:0;margin-right:calc(-1 * clamp(20px,3vw,44px));padding:clamp(34px,5vw,64px) clamp(20px,4vw,56px) clamp(34px,5vw,56px);border-radius:32px 0 0 32px;transition:background .5s ease,color .5s ease}
-.qc-dsx[data-mode="day"]{--x-bg:#f2f2f5;--x-card:#ffffff;--x-card2:#e7e7ec;--x-ink:#0b0b0c;--x-sub:#5d5d66;--x-line:#dcdce2;--x-lime:#c6f432;--x-vio:#6a46ff;--x-red:#d9473c;--x-redbg:#fbe7e5}
+.qc-dsx[data-mode="day"]{--x-bg:#f2f2f5;--x-card:#ffffff;--x-card2:#e7e7ec;--x-ink:#1c1917;--x-sub:#5d5d66;--x-line:#dcdce2;--x-lime:#c6f432;--x-vio:#2200ff;--x-red:#d9473c;--x-redbg:#fbe7e5}
 .qc-dsx *{transition:background-color .5s ease,color .5s ease,border-color .5s ease}
 .qc-dsx__top{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .qc-dsx .eyebrow{color:var(--x-lime)}
@@ -733,12 +733,12 @@
 .qc-pill{height:48px;border:0;border-radius:999px;padding:0 22px;font:500 15px "DM Sans",var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .15s ease}
 .qc-pill:active{transform:scale(.96)}
 .qc-pill--ink{background:var(--x-ink);color:var(--x-bg)}
-.qc-pill--lime{background:var(--x-lime);color:#0b0b0c}
-.qc-pill--red{background:var(--x-red);color:#0b0b0c}
-.qc-pill--red i{width:7px;height:7px;border-radius:50%;background:#0b0b0c}
+.qc-pill--lime{background:var(--x-lime);color:#1c1917}
+.qc-pill--red{background:var(--x-red);color:#1c1917}
+.qc-pill--red i{width:7px;height:7px;border-radius:50%;background:#1c1917}
 .qc-pg__chips{display:flex;flex-wrap:wrap;gap:8px}
 .qc-pg__chips button{width:48px;height:48px;border-radius:14px;border:1px solid var(--x-line);background:var(--x-card);color:var(--x-ink);font:500 15px "DM Sans",var(--sans);cursor:pointer}
-.qc-pg__chips button.is-on{background:var(--x-lime);border-color:var(--x-lime);color:#0b0b0c}
+.qc-pg__chips button.is-on{background:var(--x-lime);border-color:var(--x-lime);color:#1c1917}
 .qc-pg__ans{display:flex;flex-direction:column;gap:8px}
 .qc-pg__ans button{min-height:48px;text-align:left;border-radius:14px;border:1px solid var(--x-line);background:var(--x-card);color:var(--x-ink);padding:0 16px;font:400 15px "DM Sans",var(--sans);cursor:pointer}
 .qc-pg__ans button.is-on{background:var(--x-ink);color:var(--x-bg);border-color:var(--x-ink)}
@@ -861,8 +861,8 @@
 .qc-pick{margin-top:28px;border-radius:22px;background:var(--v-soft);padding:clamp(20px,3.4vw,36px);text-align:center}
 .qc-pick__k{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .qc-pick h4{margin-top:8px;font-family:var(--display);font-weight:700;font-size:clamp(18px,2vw,22px);letter-spacing:-0.015em;color:var(--ink)}
-.qc-pick__vis{margin:20px 0 0;border-radius:18px;padding:clamp(18px,3vw,30px);display:flex;justify-content:center;align-items:center;gap:clamp(12px,2vw,22px);background:radial-gradient(80% 90% at 0% 100%,rgba(123,92,255,.9),transparent 62%),radial-gradient(70% 80% at 100% 0%,rgba(185,168,255,.5),transparent 60%),#121216}
-.qc-pick__vis img{display:block;height:clamp(300px,34vw,440px);width:auto;max-width:44%;border-radius:20px;border:5px solid #0b0b0c;background:#0b0b0c;box-shadow:0 24px 44px -24px rgba(0,0,0,.7)}
+.qc-pick__vis{margin:20px 0 0;border-radius:18px;padding:clamp(18px,3vw,30px);display:flex;justify-content:center;align-items:center;gap:clamp(12px,2vw,22px);background:radial-gradient(80% 90% at 0% 100%,rgba(91,69,255,.9),transparent 62%),radial-gradient(70% 80% at 100% 0%,rgba(185,168,255,.5),transparent 60%),#121216}
+.qc-pick__vis img{display:block;height:clamp(300px,34vw,440px);width:auto;max-width:44%;border-radius:20px;border:5px solid #1c1917;background:#1c1917;box-shadow:0 24px 44px -24px rgba(0,0,0,.7)}
 .qc-pick__vis.is-wide img{height:auto;width:0;flex:1 1 0;max-width:none;border-radius:12px;border-width:3px}
 .qc-pick .qc-pc{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 26px;margin-top:18px}
 .qc-pick .qc-pc li{color:var(--ink)}
@@ -873,9 +873,9 @@
 .qc-cons .qc-pick__k{text-align:left}
 .qc-flows{margin-top:clamp(44px,6vw,64px);display:flex;flex-direction:column;gap:clamp(16px,2.4vw,24px)}
 .qc-flow{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3.4vw,40px);align-items:center}
-.qc-flow__vis{margin:0;height:clamp(300px,32vw,420px);overflow:hidden;border-radius:20px;display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,2vw,22px);padding:clamp(26px,3.4vw,40px) clamp(20px,3vw,40px) 0;background:radial-gradient(80% 100% at 0% 100%,rgba(123,92,255,.95),transparent 60%),radial-gradient(70% 80% at 100% 0%,rgba(185,168,255,.55),transparent 60%),radial-gradient(60% 70% at 100% 100%,rgba(239,107,99,.55),transparent 60%),#121216}
-.qc-flow:nth-child(even) .qc-flow__vis{background:radial-gradient(80% 100% at 100% 100%,rgba(123,92,255,.95),transparent 60%),radial-gradient(70% 80% at 0% 0%,rgba(239,107,99,.5),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(185,168,255,.45),transparent 60%),#121216}
-.qc-flow__vis img{width:36%;height:auto;border-radius:22px 22px 0 0;border:5px solid #0b0b0c;border-bottom:0;background:#0b0b0c;box-shadow:0 24px 44px -20px rgba(0,0,0,.7)}
+.qc-flow__vis{margin:0;height:clamp(300px,32vw,420px);overflow:hidden;border-radius:20px;display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,2vw,22px);padding:clamp(26px,3.4vw,40px) clamp(20px,3vw,40px) 0;background:radial-gradient(80% 100% at 0% 100%,rgba(91,69,255,.95),transparent 60%),radial-gradient(70% 80% at 100% 0%,rgba(185,168,255,.55),transparent 60%),radial-gradient(60% 70% at 100% 100%,rgba(239,107,99,.55),transparent 60%),#121216}
+.qc-flow:nth-child(even) .qc-flow__vis{background:radial-gradient(80% 100% at 100% 100%,rgba(91,69,255,.95),transparent 60%),radial-gradient(70% 80% at 0% 0%,rgba(239,107,99,.5),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(185,168,255,.45),transparent 60%),#121216}
+.qc-flow__vis img{width:36%;height:auto;border-radius:22px 22px 0 0;border:5px solid #1c1917;border-bottom:0;background:#1c1917;box-shadow:0 24px 44px -20px rgba(0,0,0,.7)}
 .qc-flow.is-wide .qc-flow__vis img{width:100%;border-radius:12px 12px 0 0;border-width:3px}
 .qc-flow__txt h4{margin-top:8px;font-family:var(--display);font-weight:700;font-size:clamp(18px,1.9vw,21px);letter-spacing:-0.015em;color:var(--ink)}
 .qc-flow__txt p{margin-top:8px;font-size:15px;line-height:1.55;color:var(--sub);max-width:34ch}
@@ -991,7 +991,7 @@
 .qc-d{position:absolute;bottom:0;left:calc(var(--i) * 92px);width:28px;height:140px;border-radius:6px;background:var(--fc,#fff);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),9px -7px 0 0 var(--sc,#d9d8d2),9px -7px 0 1px rgba(0,0,0,.05);transform-origin:100% 100%;transition:transform .42s cubic-bezier(.55,0,.8,.45);transition-delay:calc(var(--i) * .34s)}
 .qc-d::before,.qc-d::after{content:"";position:absolute;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--pip,#2b2a28)}
 .qc-d::before{top:28%}.qc-d::after{top:66%}
-.qc-d:nth-child(1){--fc:#6A46FF;--sc:#4b2bd0;--pip:#fff}
+.qc-d:nth-child(1){--fc:#2200FF;--sc:#4b2bd0;--pip:#fff}
 .qc-d:nth-child(4){--fc:#f7d9d6;--sc:#e3aea8;--pip:#c9261b}
 .qc-dom.is-fall .qc-d{transform:rotate(27deg)}
 .qc-dom.is-fall .qc-d:nth-child(4){transform:rotate(90deg)}
@@ -1091,72 +1091,108 @@
 
 </style>
 <link rel="stylesheet" href="cursors.css">
+<style>
+/* ===== Portfolio case-study style (same as Biometric / Prruf) ===== */
+:root{--ground:#fbf9f5;--ink:#1c1917;--body:#57534e;--sub:#78716c;--faint:#a8a29e;--line:rgba(0,0,0,.08);--panel:#efebe4;
+  --accent:#2200ff;--v-soft:#efebe4;--display:"DM Sans",sans-serif;--sans:"Inter",sans-serif;--mono:"Inter",sans-serif}
+body{display:flex;min-height:100vh;background:var(--ground);color:var(--body);font-family:var(--sans);cursor:none}
+.cursor{position:fixed;width:10px;height:10px;background:#064e3b;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s,background .15s}
+.cursor.big{width:32px;height:32px;background:rgba(6,78,59,.15);border:1.5px solid #064e3b}
+#sidebar{position:sticky;top:0;height:100vh;width:280px;min-width:280px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:32px;z-index:10;overflow-y:auto;scrollbar-width:none}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:#78716c;margin-bottom:24px}
+.back-link:hover{color:#1c1917}
+.toc-label{font-size:13px;color:#78716c;margin:0 0 8px}
+.toc-list{list-style:none;margin:0;padding:0}
+.toc-list a{display:grid;grid-template-columns:28px 1fr;padding:3px 0;font-size:13.5px;line-height:1.4;color:#78716c}
+.toc-list .toc-n{font-size:12px;padding-top:1px}
+.toc-list a:hover{color:#1c1917}
+.toc-list a[aria-current="true"]{color:#1c1917;font-weight:500}
+.toc-list a[aria-current="true"] .toc-n{color:#e8590c;font-weight:600}
+.sidebar-bottom{border-top:1px solid rgba(0,0,0,.1);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+.clock-time{font-family:"JetBrains Mono",monospace;font-size:12px;color:#57534e;letter-spacing:.6px}
+.clock-location{font-family:"JetBrains Mono",monospace;font-size:10px;color:#a8a29e;letter-spacing:.4px;text-transform:uppercase}
+#main{flex:1;min-width:0;background-color:#fbf9f5;background-image:radial-gradient(circle,rgba(200,196,188,.35) 1px,transparent 1px);background-size:28px 28px;padding:80px 64px 120px}
+.content-wrap{max-width:860px}
+
+/* header */
+.qc-hero{position:relative;display:flex;justify-content:center;align-items:flex-end;aspect-ratio:16/8;border-radius:20px;overflow:hidden;background:#efebe4;border:1px solid #e2dcd2;margin-bottom:40px}
+.qc-hero img{height:90%;width:auto;border-radius:28px 28px 0 0;border:8px solid #1c1917;border-bottom:0}
+.qc-hero__chip{position:absolute;left:18%;top:42%;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid #e2dcd2;box-shadow:0 12px 30px -12px rgba(0,0,0,.25)}
+.qc-hero__chip b{display:block;font-family:var(--display);font-weight:300;font-size:28px;line-height:1;color:#1c1917}
+.qc-hero__chip span{font-size:11px;color:#78716c}
+.tags{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tag{font-size:10px;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;padding:5px 13px;border:1px solid #1c1917;border-radius:100px;color:#1c1917}
+.tag.muted{border-color:#a8a29e;color:#78716c}
+.cs-title{font-family:var(--display);font-weight:300;font-size:clamp(32px,4vw,52px);letter-spacing:-1.2px;line-height:1.08;color:#1c1917;margin:0 0 18px;display:flex;gap:12px}
+.cs-title-star{color:#2200ff;font-size:.85em;line-height:1.25}
+.qc-intro p{font-size:14px;line-height:1.75;color:#57534e;max-width:640px;margin:0 0 14px}
+#brief{margin:0;padding:0;border:0}
+#brief .qc-meta{background:#1c1917;border:0;border-radius:16px;padding:28px 32px;margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+#brief .qc-meta div{border:0;padding:0}
+#brief .qc-meta span{display:block;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:10px}
+#brief .qc-meta p{margin:0;font-size:12px;line-height:1.65;color:rgba(255,255,255,.8)}
+
+/* sections */
+.content .sec,.content .hook{margin-top:72px;padding-top:0;border-top:0}
+.content #brief{margin-top:0}
+.content .eyebrow{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#78716c;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(0,0,0,.08)}
+.content .sec__h,.content .hook__h{font-family:var(--display);font-weight:300;font-size:26px;letter-spacing:-.5px;line-height:1.3;margin:0 0 16px;color:#1c1917}
+.content .prose{font-size:14px;line-height:1.8;color:#57534e;max-width:640px}
+.content .lead{font-size:14px;line-height:1.8;color:#57534e}
+.content h3,.content h4,.content b,.content strong{font-weight:500}
+.content h3,.content h4{font-family:var(--display);letter-spacing:-.2px}
+.content .hl{background-image:linear-gradient(transparent 62%,#e6f59a 62%,#e6f59a 92%,transparent 92%);background-position:0 0;background-size:0% 100%;color:#1c1917;padding:0;border-radius:0}
+.content .hl.is-lit{background-size:100% 100%}
+.content .qc-band{background:#efebe4;border-left:3px solid #2200ff;border-radius:0 12px 12px 0;text-align:left;padding:18px 22px}
+.content .qc-band span{color:#78716c}
+.content .qc-band p{margin:8px 0 0;font-family:"Newsreader",serif;font-style:italic;font-weight:400;font-size:17px;line-height:1.6;color:#44403c;letter-spacing:0;max-width:none}
+.site-foot{border-top:1px solid rgba(0,0,0,.1);margin-top:96px;padding:48px 0 0}
+.site-foot__in{padding:0;max-width:none}
+.site-foot .contact__lead{font-weight:300}
+
+@media (max-width:1200px){#main{padding:56px 32px 96px}#sidebar{width:240px;min-width:240px;padding:28px 22px}}
+@media (max-width:900px){#sidebar{display:none}#main{padding:36px 24px 80px}#brief .qc-meta{grid-template-columns:1fr 1fr}.cursor{display:none}body{cursor:auto;display:block}.qc-hero__chip{left:5%}}
+</style>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar__inner">
-    <a href="index.html" class="topbar__mark">Thishya Mannur</a>
-    <nav class="topbar__links" aria-label="Portfolio">
-      <a href="index.html#projects">Work</a><span class="dot" aria-hidden="true">·</span>
-      <a href="index.html#about">About</a><span class="dot" aria-hidden="true">·</span>
-      <a href="index.html#gallery">Gallery</a>
-    </nav>
+<div class="cursor" id="cursor"></div>
+<nav id="sidebar">
+  <div>
+    <a href="index.html" class="back-link"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 11L5 7l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</a>
+    <p class="toc-label">On this page</p>
+    <ul class="toc-list" id="sideNav">
+      <li><a href="#began"><span class="toc-n">01</span>Where it began</a></li>
+      <li><a href="#field"><span class="toc-n">02</span>The field</a></li>
+      <li><a href="#plan"><span class="toc-n">03</span>What we asked</a></li>
+      <li><a href="#heard"><span class="toc-n">04</span>What we heard</a></li>
+      <li><a href="#trace"><span class="toc-n">05</span>Following the delay</a></li>
+      <li><a href="#journey"><span class="toc-n">06</span>One failed test</a></li>
+      <li><a href="#synthesis"><span class="toc-n">07</span>Synthesis</a></li>
+      <li><a href="#domino"><span class="toc-n">08</span>The domino chain</a></li>
+      <li><a href="#hmw"><span class="toc-n">09</span>How might we</a></li>
+      <li><a href="#turn"><span class="toc-n">10</span>The turning point</a></li>
+      <li><a href="#idea"><span class="toc-n">11</span>Solution</a></li>
+      <li><a href="#design"><span class="toc-n">12</span>Design decisions</a></li>
+      <li><a href="#iteration"><span class="toc-n">13</span>Second iteration</a></li>
+      <li><a href="#result"><span class="toc-n">14</span>The final result</a></li>
+      <li><a href="#outcome"><span class="toc-n">15</span>Impact</a></li>
+      <li><a href="#system"><span class="toc-n">16</span>Design system</a></li>
+      <li><a href="#taught"><span class="toc-n">17</span>What’s next</a></li>
+    </ul>
   </div>
-</header>
-<div class="page">
-  <header class="qc-cover">
-    <div class="qc-cover__txt">
-      <div class="qc-cover__eye"><i></i>Case study · Maral Overseas</div>
-      <div class="qc-cover__title">QC Alert</div>
-      <p class="qc-cover__pitch">Maral Overseas kept paying for late deliveries. <span>We traced the delay back to where it starts.</span></p>
-    </div>
-    <div class="qc-cover__vis">
-      <figure class="qc-cover__phone"><img src="assets/qc/scr-takeover.webp" alt="QC Alert full-screen critical alert on a supervisor's phone: count test failed on Frame 12"></figure>
-      <div class="qc-cover__chip"><b>0:01</b><span>to “I’m fixing it”</span></div>
-    </div>
-  </header>
-  <div class="layout">
-
-    <aside class="side">
-      <h1 class="side__title">QC Alert</h1>
-      <div class="side__rt">Case study · Maral Overseas</div>
-      <div class="side__tags">
-        <span>UX research</span>
-        <span>Service design</span>
-        <span>Enterprise UX</span>
-      </div>
-      <p class="side__sum">A failed yarn test used to travel by phone, paper and memory. QC Alert gives every fault one owner, a timer and a record.</p>
-      <div class="side__navlabel">Navigation</div>
-      <nav class="side__nav" id="sideNav" aria-label="Sections">
-        <a href="#brief">Project brief</a>
-        <a href="#began">Where it began</a>
-        <a href="#field">The field</a>
-        <a href="#plan">What we asked</a>
-        <a href="#heard">What we heard</a>
-        <a href="#trace">Following the delay</a>
-        <a href="#journey">One failed test</a>
-        <a href="#synthesis">Synthesis</a>
-        <a href="#domino">The domino chain</a>
-        <a href="#hmw">How might we</a>
-        <a href="#turn">The turning point</a>
-        <a href="#idea">Solution</a>
-        <a href="#design">Design decisions</a>
-        <a href="#iteration">Second iteration</a>
-        <a href="#result">The final result</a>
-        <a href="#outcome">Impact</a>
-        <a href="#system">Design system</a>
-        <a href="#taught">What’s next</a>
-      </nav>
-      <a href="index.html" class="side__back">← Back to all projects</a>
-    </aside>
-
+  <div class="sidebar-bottom"><span class="clock-time" id="cs-clock">--:-- --</span><span class="clock-location">Hyderabad, IN</span></div>
+</nav>
+<main id="main">
+  <div class="content-wrap">
     <div class="content">
+      <div class="qc-hero"><img src="assets/qc/scr-takeover.webp" alt="QC Alert full-screen critical alert on a supervisor's phone: count test failed on Frame 12"><div class="qc-hero__chip"><b>0:01</b><span>to “I’m fixing it”</span></div></div>
+      <div class="tags"><span class="tag">QC Alert</span><span class="tag">UX Research</span><span class="tag">Service Design</span><span class="tag muted">Enterprise UX</span></div>
+
 
       <!-- BRIEF -->
-      <section id="brief" class="sec qc-briefsec">
-        <div class="eyebrow">Project brief</div>
-        <h2 class="sec__h">“Why are our deliveries going out late?”</h2>
-        <p class="prose">That was the question Maral Overseas, a yarn spinning mill, brought to us. Every late order cost them a penalty, and nobody inside could say where the delay began. We investigated the whole plant, followed the delay upstream to its origin, and designed a system to stop it there.</p>
+      <section id="brief">
+        <h1 class="cs-title"><span class="cs-title-star">✳</span>“Why are our deliveries going out late?”</h1>
+        <div class="qc-intro"><p>That was the question Maral Overseas, a yarn spinning mill, brought to us. Every late order cost them a penalty, and nobody inside could say where the delay began. We investigated the whole plant, followed the delay upstream to its origin, and designed a system to stop it there.</p><p>Maral Overseas kept paying for late deliveries. We traced the delay back to where it starts.</p><p>A failed yarn test used to travel by phone, paper and memory. QC Alert gives every fault one owner, a timer and a record.</p></div>
         <div class="qc-meta">
           <div><span>Role</span><p>Research, interaction and UI design, design system, coded prototype</p></div>
           <div><span>Team</span><p>Thishya Mannur (me)<br>Tanish Maheshwari<br>Yagna Khandelwal<br>Ishita Sharma</p></div>
@@ -1167,7 +1203,7 @@
 
       <!-- 01 -->
       <section id="began" class="hook">
-        <div class="eyebrow">01 · Where it all began</div>
+        <div class="eyebrow">01. Where it all began</div>
         <h2 class="hook__h">Late deliveries. Penalties. Nobody knew why.</h2>
         <p class="prose">Maral Overseas spins yarn for garment brands. Yarn is the first step of every garment, so <mark class="hl">when a yarn order is late, everything after it waits</mark>. Their ask to us: stop the delays.</p>
         <ol class="qc-chain" aria-label="Cotton to clothing">
@@ -1178,7 +1214,7 @@
 
       <!-- 02 -->
       <section id="field" class="sec">
-        <div class="eyebrow">02 · The field</div>
+        <div class="eyebrow">02. The field</div>
         <h2 class="sec__h">We went into the plant to find out.</h2>
         <p class="prose">We didn’t know where the delay started, so we walked the whole plant: planning, QC and logistics. Before a single interview, four things stood out.</p>
         <div class="qc-field">
@@ -1197,7 +1233,7 @@
 
       <!-- 03 -->
       <section id="plan" class="sec">
-        <div class="eyebrow">03 · What we asked</div>
+        <div class="eyebrow">03. What we asked</div>
         <h2 class="sec__h">The same questions, at every desk.</h2>
         <ol class="qc-ask">
           <li>What goes wrong most often?</li>
@@ -1211,7 +1247,7 @@
 
       <!-- 04 -->
       <section id="heard" class="sec">
-        <div class="eyebrow">04 · What we heard</div>
+        <div class="eyebrow">04. What we heard</div>
         <h2 class="sec__h">Every desk pointed one step back.</h2>
         <p class="prose">Logistics blamed planning. Planning blamed late quality news. QC said nobody owns the alert, and <mark class="hl">everyone heard about problems by phone</mark>.</p>
         <div class="qc-ppl" id="qcPpl">
@@ -1230,7 +1266,7 @@
 
       <!-- TRACE -->
       <section id="trace" class="sec">
-        <div class="eyebrow">05 · Following the delay</div>
+        <div class="eyebrow">05. Following the delay</div>
         <h2 class="sec__h">We kept asking “why?”, one step upstream.</h2>
         <p class="prose">Every answer pointed further back in the plant, until there was nothing behind it.</p>
         <ol class="qc-why" id="qcWhy">
@@ -1249,7 +1285,7 @@
 
       <!-- 05 -->
       <section id="journey" class="sec">
-        <div class="eyebrow">06 · Following one failed test</div>
+        <div class="eyebrow">06. Following one failed test</div>
         <h2 class="sec__h">We traced one failed test from the lab to the floor.</h2>
         <p class="prose">Every step where time was lost is marked. <mark class="hl">Nobody owned the fault in between.</mark></p>
         <div class="qc-jt" id="qcJourney">
@@ -1295,7 +1331,7 @@
 
       <!-- 06 -->
       <section id="synthesis" class="sec">
-        <div class="eyebrow">07 · Synthesis</div>
+        <div class="eyebrow">07. Synthesis</div>
         <h2 class="sec__h">Three things went wrong, every time.</h2>
         <div class="qc-three">
           <div><span class="qc-k">01</span><h4>The news is written down, not sent</h4><p>A failed test goes into a paper register. Telling the floor is a separate phone call. Miss the call, and the news stops.</p></div>
@@ -1307,7 +1343,7 @@
 
       <!-- 07 -->
       <section id="domino" class="sec">
-        <div class="eyebrow">08 · The domino chain</div>
+        <div class="eyebrow">08. The domino chain</div>
         <h2 class="sec__h">Played forward: one failed test ends as a late order.</h2>
         <p class="prose">Bad yarn breaks the plan, the order ships late, and QC takes the blame.</p>
         <figure class="qc-dom" id="qcDomino">
@@ -1326,7 +1362,7 @@
 
       <!-- 09 -->
       <section id="hmw" class="sec">
-        <div class="eyebrow">09 · Reframing</div>
+        <div class="eyebrow">09. Reframing</div>
         <h2 class="sec__h">How might we…</h2>
         <ol class="qc-hmw">
           <li><span>01</span>Alert the right person fast?</li>
@@ -1337,7 +1373,7 @@
 
       <!-- 10 -->
       <section id="turn" class="sec">
-        <div class="eyebrow">10 · The turning point</div>
+        <div class="eyebrow">10. The turning point</div>
         <h2 class="sec__h">“Zoom out before you zoom in.”</h2>
         <p class="prose">The jury called our first story too narrow: it opened on an alert app. So we <mark class="hl">retold it from the whole mill down to QC</mark>, and let the alert arrive last.</p>
         <div class="qc-ba">
@@ -1349,7 +1385,7 @@
 
       <!-- 11 -->
       <section id="idea" class="sec">
-        <div class="eyebrow">11 · Solution</div>
+        <div class="eyebrow">11. Solution</div>
         <div class="qc-band"><span>Problem statement</span><p>How might we get a failed test to one owner, fast, without adding work on the floor?</p></div>
         <h2 class="sec__h qc-mt">A system that…</h2>
         <div class="qc-sol">
@@ -1361,7 +1397,7 @@
 
       <!-- 12 -->
       <section id="design" class="sec">
-        <div class="eyebrow">12 · Design decisions</div>
+        <div class="eyebrow">12. Design decisions</div>
         <h2 class="sec__h">Three questions shaped the product.</h2>
         <p class="prose">Each one went through versions: a first build, lo-fi rework after testing, and the final pick.</p>
         <div class="qc-band"><span>My goal</span><p>Give every failed test one owner within five minutes, without asking anyone on the floor to do more than they do today.</p></div>
@@ -1437,7 +1473,7 @@
 
       <!-- ITERATION -->
       <section id="iteration" class="sec">
-        <div class="eyebrow">13 · Second iteration</div>
+        <div class="eyebrow">13. Second iteration</div>
         <h2 class="sec__h">The first dashboard was too text-heavy. We rebuilt it.</h2>
         <p class="prose">The ownership and re-test model held up, but the first dashboard read like a message log. We kept the content and changed how it is shown.</p>
         <div class="qc-ba2">
@@ -1459,7 +1495,7 @@
 
       <!-- 13 -->
       <section id="result" class="sec">
-        <div class="eyebrow">14 · The final result</div>
+        <div class="eyebrow">14. The final result</div>
         <h2 class="sec__h">One failed test, from the lab to closed.</h2>
         <video class="qc-video" id="qcVid" src="assets/qc/qc-flow.mp4" poster="assets/qc/qc-flow-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the live prototype: a failed test is reported, alerted, fixed, re-tested and recorded"></video>
         <p class="cap">The working prototype, from the lab report to the dashboard record. <a class="qc-link" href="https://tanzolo96.github.io/Studio-3/#demo" target="_blank" rel="noopener">Try the prototype ↗</a></p>
@@ -1475,7 +1511,7 @@
 
       <!-- OUTCOME -->
       <section id="outcome" class="sec">
-        <div class="eyebrow">15 · Impact</div>
+        <div class="eyebrow">15. Impact</div>
         <h2 class="sec__h">“This brings accountability back.”</h2>
         <p class="prose">We haven’t run QC Alert in the mill yet. We walked Maral Overseas through the working prototype and asked what they thought.</p>
         <div class="qc-imp2">
@@ -1508,7 +1544,7 @@
 
       <!-- SYSTEM -->
       <section id="system" class="sec">
-        <div class="eyebrow">16 · Design system</div>
+        <div class="eyebrow">16. Design system</div>
         <h2 class="sec__h">One language for the floor and the desk.</h2>
         <p class="prose">24 colour tokens with night and day modes, 9 text styles and 12 components, shared by the phone and the dashboard. <mark class="hl">Red appears only when something on the floor is wrong.</mark></p>
         <figure class="qc-fig"><img class="qc-win qc-dsb" src="assets/qc/ds-board.webp" alt="QC Alert design system: colour, typography, actions, navigation, content and four principles" loading="lazy">
@@ -1517,7 +1553,7 @@
 
       <!-- CLOSE -->
       <section id="taught" class="sec sec--close">
-        <div class="eyebrow">17 · What’s next</div>
+        <div class="eyebrow">17. What’s next</div>
         <h2 class="sec__h">What comes next, and what this taught me.</h2>
         <div class="qc-refl qc-refl--next">
           <div><span class="qc-k">Next</span><h4>Trial it in the mill</h4><p>Measure time to “I’m fixing it”, repair and re-test on real failed tests, and test the alert at frame-side noise.</p></div>
@@ -1532,9 +1568,6 @@
       </section>
 
     </div>
-  </div>
-</div>
-
 <footer id="contact" class="site-foot">
   <div class="site-foot__in">
     <div class="contact">
@@ -1550,6 +1583,8 @@
     </div>
   </div>
 </footer>
+  </div>
+</main>
 
 <script>
 /* Contact → this page's footer. Images below load lazily and grow the page mid-scroll,
@@ -1754,5 +1789,15 @@ if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
   }
 })();
 </script>
+<script>
+(function(){
+  var cur=document.getElementById('cursor');
+  document.addEventListener('mousemove',function(e){cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+  document.querySelectorAll('a,button').forEach(function(el){el.addEventListener('mouseenter',function(){cur.classList.add('big')});el.addEventListener('mouseleave',function(){cur.classList.remove('big')});});
+  function tick(){var d=new Date(),h=d.getHours();document.getElementById('cs-clock').textContent=String((h%12)||12).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' '+(h>=12?'PM':'AM');}
+  tick();setInterval(tick,1000);
+})();
+</script>
+<script src="assets/mobile-nav.js"></script>
 </body>
 </html>
