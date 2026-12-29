@@ -10,7 +10,7 @@
 <meta name="claude:search" content="QC Alert case study in a minimal portfolio format with a sticky side navigation: overview, challenge, research, people, findings, workflow friction, solution, role views, wireframe to final, second iteration, interaction details, impact, next and lessons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* Same look as the portfolio case study: white, near-black, grey, small orange marks.
    Type matches the Prruf case study: DM Sans Light titles, Inter 14px body, small caps labels, Newsreader italic callouts.
@@ -169,24 +169,31 @@ td:first-child{color:var(--mute)}
 .fd{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:center;padding:22px;border:1px solid var(--line);border-radius:16px}
 .fd h3{font-size:15px}
 .fd p{color:var(--mute);font-size:13px;line-height:1.7;margin-top:8px;max-width:44ch}
-.viz{background:var(--soft);border-radius:12px;padding:18px;min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:14px}
-/* 1 · written down, not sent */
-.v-flow .fchip{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-weight:600;color:var(--ink);font-size:13px}
-.v-flow .fi{width:18px;height:18px;border-radius:50%;background:#2f8f5b;color:#fff;display:grid;place-items:center;font-size:11px;flex:none}
-.v-flow .fchip.off{color:var(--mute);background:transparent;border-style:dashed}
-.v-flow .fi.off{background:#c9c2b4}
-.v-flow .fx{color:var(--or);font:700 10.5px/1 "Courier New",monospace;letter-spacing:.5px;text-align:center;padding:3px 0}
-/* 2 · nobody owns the fix */
-.v-conflict .claim{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:12.5px;color:var(--ink);max-width:88%}
-.v-conflict .claim b{display:block;font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--mute);margin-bottom:2px;font-weight:700}
-.v-conflict .claim.r{align-self:flex-end;text-align:right}
-.v-conflict .vq{align-self:center;color:var(--or);font-weight:800;font-size:20px;line-height:.5;margin:-2px 0}
-/* 3 · nobody checks the fix */
-.v-timeline .tl{display:flex;align-items:center;gap:9px;font-weight:600;color:var(--ink);font-size:13px}
-.v-timeline .dot{width:11px;height:11px;border-radius:50%;background:var(--ink);flex:none}
-.v-timeline .dot.ok{background:#2f8f5b}
-.v-timeline .tl-gap{border-left:2px dashed var(--or);margin-left:5px;padding:5px 0 5px 15px;color:var(--or);font-size:10.5px;font-weight:600}
-.v-timeline em{font-style:normal;color:var(--or);font-size:11px;font-weight:600}
+/* findings: real paper artifacts on a desk */
+.fd .viz{background:#ece5d6;background-image:radial-gradient(#ddd4bf 1px,transparent 1.3px);background-size:11px 11px;border-radius:12px;padding:18px;min-height:152px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.paper{position:relative;background:#fdfaf0;box-shadow:0 8px 18px -6px rgba(0,0,0,.3),0 1px 0 rgba(0,0,0,.05);color:#2a2622}
+/* 1 · QC register slip */
+.reg-slip{width:190px;padding:10px 13px 11px;transform:rotate(-2deg);border-radius:2px;border:1px solid #ece3cc}
+.rs-head{font:700 7.5px 'JetBrains Mono',monospace;letter-spacing:1.2px;color:#a79c80;border-bottom:1.5px solid #1a1a1a;padding-bottom:4px;margin-bottom:2px}
+.rs-row{display:flex;justify-content:space-between;align-items:baseline;height:23px;border-bottom:1px solid #eadfc4}
+.rs-row:last-child{border-bottom:none}
+.rs-row span{font:600 8.5px 'JetBrains Mono',monospace;letter-spacing:.3px;text-transform:uppercase;color:#8a8068}
+.rs-row .hand{font-family:'Caveat',cursive;font-weight:700;font-size:18px;color:#143a86}
+.rs-fail .stamp{font-family:'Caveat',cursive;font-weight:700;font-size:17px;color:#c0271d;border:2px solid #c0271d;border-radius:4px;padding:0 7px;transform:rotate(-5deg);display:inline-block}
+.rs-open .hand{color:#c0271d;letter-spacing:3px}
+/* 2 · phone message slip */
+.memo{width:182px;background:#ffeef0;border:1px solid #f2c9cf;border-radius:2px;padding:10px 12px 11px;transform:rotate(-1.5deg);box-shadow:0 8px 16px -6px rgba(0,0,0,.25)}
+.memo-h{font:700 8px 'JetBrains Mono',monospace;letter-spacing:1px;color:#b76b74;border-bottom:1px dashed #e4a9b1;padding-bottom:5px;margin-bottom:7px}
+.memo-row{display:flex;gap:8px;align-items:center;font-size:11px;color:#5b4a4c;font-weight:500}
+.memo-row .box{width:14px;height:14px;border:1.5px solid #b76b74;border-radius:3px;flex:none}
+.memo .hand{font-family:'Caveat',cursive;font-weight:700;font-size:16px;color:#2a2622;display:block;margin-top:8px;line-height:1.2}
+/* 3 · repair tag */
+.tag{width:152px;background:#f1e4c6;border:1px solid #dac8a0;border-radius:7px;padding:17px 13px 12px;transform:rotate(2deg);position:relative;box-shadow:0 8px 16px -6px rgba(0,0,0,.3)}
+.tag::before{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;border:2px solid #b7a177;background:#ece5d6}
+.tag-l{font:700 7.5px 'JetBrains Mono',monospace;letter-spacing:1px;color:#9a8a60;text-transform:uppercase}
+.tag-t{font-family:'Caveat',cursive;font-weight:700;font-size:23px;color:#1a1a1a;line-height:1;margin-top:1px}
+.tag-gap{font-family:'Caveat',cursive;font-weight:700;font-size:13px;color:#c0271d;border-top:1px dashed #c6b588;border-bottom:1px dashed #c6b588;padding:5px 0;margin:7px 0}
+.tag-next{font-family:'Caveat',cursive;font-weight:700;font-size:17px;color:#143a86;line-height:1;margin-top:1px}
 
 /* where it gets stuck: two paths, gaps in orange */
 .flows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
@@ -387,27 +394,31 @@ td:first-child{color:var(--mute)}
       <h2>Three things went wrong, every time.</h2>
       <div class="finds">
         <div class="fd">
-          <div class="viz v-flow">
-            <div class="fchip"><span class="fi">✓</span>Failed test logged</div>
-            <div class="fx">✕ never handed off</div>
-            <div class="fchip off"><span class="fi off">?</span>Floor never told</div>
-          </div>
+          <div class="viz"><div class="paper reg-slip">
+            <div class="rs-head">QC TEST LOG · SHIFT A</div>
+            <div class="rs-row"><span>Frame</span><b class="hand">12</b></div>
+            <div class="rs-row"><span>Count</span><b class="hand">23.0 Ne</b></div>
+            <div class="rs-row rs-fail"><span>Result</span><b class="stamp">FAIL</b></div>
+            <div class="rs-row rs-open"><span>Floor told?</span><b class="hand">— —</b></div>
+          </div></div>
           <div><h3>The news is written down, not sent</h3><p>A failed test goes into a paper register. Telling the floor is a separate phone call. Miss the call, and the news stops.</p></div>
         </div>
         <div class="fd">
-          <div class="viz v-conflict">
-            <div class="claim"><b>Lab</b>"I passed it on."</div>
-            <div class="vq">?</div>
-            <div class="claim r"><b>Floor</b>"It never came."</div>
-          </div>
+          <div class="viz"><div class="paper memo">
+            <div class="memo-h">★ WHILE YOU WERE OUT</div>
+            <div class="memo-row"><span class="box"></span>Message delivered</div>
+            <span class="hand">lab: "I called it in"<br>floor: "no call came"</span>
+          </div></div>
           <div><h3>Nobody owns the fix</h3><p>The lab says it passed the news on. The supervisor says it never came. Neither can prove it.</p></div>
         </div>
         <div class="fd">
-          <div class="viz v-timeline">
-            <div class="tl"><span class="dot ok"></span>Machine fixed</div>
-            <div class="tl-gap">bad yarn keeps running</div>
-            <div class="tl"><span class="dot"></span>Re-tested <em>hours later</em></div>
-          </div>
+          <div class="viz"><div class="tag">
+            <div class="tag-l">Machine repair</div>
+            <div class="tag-t">Fixed · 10:42</div>
+            <div class="tag-gap">bad yarn runs →</div>
+            <div class="tag-l">Re-test due</div>
+            <div class="tag-next">14:15 routine</div>
+          </div></div>
           <div><h3>Nobody checks the fix</h3><p>The machine is repaired, but the yarn is not tested again until the next routine sample, hours later.</p></div>
         </div>
       </div>
